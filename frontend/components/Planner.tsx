@@ -46,8 +46,12 @@ export default function Planner() {
     }
     if (code && code.length <= 20) {
       window.history.replaceState(null, "", window.location.pathname);
-      getJSON<{ data: unknown }>(`/api/plan-codes/${encodeURIComponent(code)}`)
+      getJSON<{ kind: string; code: string; data: unknown }>(`/api/plan-codes/${encodeURIComponent(code)}`)
         .then((r) => {
+          if (r.kind === "trip") {
+            window.location.href = `/travel?code=${encodeURIComponent(r.code)}`;
+            return;
+          }
           const a = sanitizeAnswers(r.data);
           if (a) {
             openAnswers(a);

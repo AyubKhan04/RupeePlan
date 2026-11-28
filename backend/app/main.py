@@ -9,12 +9,16 @@ import os
 
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import ValidationError
 
 from . import admin, ai
 from .app_store import EVENT_NAMES, AppStore
 from .engine import scam, tools
 from .engine.planner import build_all, solve_goal
+from .engine import travel
 from .rates_store import RatesStore
+from .travel_schemas import TripRequest
+from .travel_store import TravelStore
 from .schemas import (
     EventRequest,
     FeedbackRequest,
@@ -23,6 +27,7 @@ from .schemas import (
     PlanCodeRequest,
     PlanRequest,
     RentBuyRequest,
+    SavedAnswers,
     RetirementRequest,
     ScamCheckRequest,
 )
@@ -31,7 +36,7 @@ from .security import SecurityHeadersMiddleware, SlidingWindowLimiter, client_ip
 PLAN_REQUESTS_PER_MINUTE = int(os.environ.get("PLAN_REQUESTS_PER_MINUTE", "120"))
 
 
-def create_app(store: RatesStore | None = None, app_store: AppStore | None = None) -> FastAPI:
+def create_app(store: RatesStore | None = None, app_store: AppStore | None = None, travel_store: TravelStore | None = None) -> FastAPI:
     docs = os.environ.get("ENABLE_API_DOCS") == "1"
     app = FastAPI(
         title="RupeeRoute API",
@@ -42,6 +47,7 @@ def create_app(store: RatesStore | None = None, app_store: AppStore | None = Non
     )
     app.state.rates_store = store or RatesStore()
     app.state.app_store = app_store or AppStore(app.state.rates_store.db_path)
+    app.state.travel_store = travel_store or TravelStore(app.state.rates_store.db_path)
     app.state.plan_limiter = SlidingWindowLimiter(limit=PLAN_REQUESTS_PER_MINUTE, window=60)
     app.state.code_create_limiter = SlidingWindowLimiter(limit=20, window=60 * 60)
     app.state.code_lookup_limiter = SlidingWindowLimiter(limit=30, window=60)
@@ -130,7 +136,15 @@ def create_app(store: RatesStore | None = None, app_store: AppStore | None = Non
     def make_code(req: PlanCodeRequest, request: Request) -> dict:
         if not request.app.state.code_create_limiter.hit(client_ip(request)):
             raise HTTPException(status_code=429, detail="Too many codes. Please try again later.")
-        data = req.data.model_dump(exclude_none=True)
+        try:
+            if req.kind == "plan":
+                data = SavedAnswers.model_validate(req.data).model_dump(exclude_none=True)
+            else:
+                trip = TripRequest.model_validate(req.data)
+                travel.plan_trip(trip, request.app.state.travel_store.current())  # unknown places are rejected
+                data = trip.model_dump()
+        except (ValidationError, ValueError) as exc:
+            raise HTTPException(status_code=422, detail="Invalid plan") from exc
         code = request.app.state.app_store.create_code(req.kind, data)
         return request.app.state.app_store.get_code(code)
 
@@ -160,6 +174,21 @@ def create_app(store: RatesStore | None = None, app_store: AppStore | None = Non
         if request.app.state.event_limiter.hit(client_ip(request)):
             request.app.state.app_store.count_event(req.name)
         return Response(status_code=204)
+
+    # ------------------------------------------------------------ Week 6: travel
+
+    @app.get("/api/travel/places")
+    def travel_places(request: Request) -> dict:
+        doc = request.app.state.travel_store.current()
+        return {"places": travel.places_list(doc), "updated_on": doc.updated_on.isoformat()}
+
+    @app.post("/api/travel/plan")
+    def travel_plan(req: TripRequest, request: Request) -> dict:
+        limited(request)
+        try:
+            return travel.plan_trip(req, request.app.state.travel_store.current())
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     @app.get("/api/about")
     def about(request: Request) -> dict:

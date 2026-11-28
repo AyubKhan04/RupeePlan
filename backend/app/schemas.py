@@ -208,9 +208,11 @@ class SavedAnswers(BaseModel):
 
 
 class PlanCodeRequest(BaseModel):
+    """kind "plan": investment answers. kind "trip": a trip request (checked against TripRequest)."""
+
     model_config = ConfigDict(extra="forbid")
-    kind: Literal["plan"] = "plan"
-    data: SavedAnswers
+    kind: Literal["plan", "trip"] = "plan"
+    data: dict
 
 
 class FeedbackRequest(BaseModel):

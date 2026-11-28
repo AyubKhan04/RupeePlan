@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}RupeeRoute admin · Travel estimates{% endblock %}
+{% block body %}
+<header>
+  <b>RupeeRoute admin · Travel estimates</b>
+  <nav style="display:flex;gap:16px;align-items:center">
+    <a href="/admin" style="color:#fff">Rates</a>
+    <a href="/admin/insights" style="color:#fff">Feedback and usage</a>
+    <form method="post" action="/admin/logout"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button class="ghost" type="submit">Sign out</button></form>
+  </nav>
+</header>
+<main>
+  {% if message %}<p class="msg ok" role="status">{{ message }}</p>{% endif %}
+  {% if error %}<p class="msg err" role="alert">{{ error }}</p>{% endif %}
+  <p class="muted">Last updated: <b>{{ doc.updated_on }}</b>. Review these every month against a few real bookings. The aim is to land within ±15% of what people actually spend.</p>
+  <form method="post" action="/admin/travel">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <section>
+      <h2>Costs at a place</h2>
+      <table>
+        {% for name, label, value in costs %}
+        <tr><td><label for="{{ name }}">{{ label }}</label></td><td><input id="{{ name }}" type="number" step="any" min="0" name="{{ name }}" value="{{ value }}" style="width:120px" required></td></tr>
+        {% endfor %}
+      </table>
+    </section>
+    <section>
+      <h2>Fares</h2>
+      <table>
+        {% for name, label, value in fares %}
+        <tr><td><label for="{{ name }}">{{ label }}</label></td><td><input id="{{ name }}" type="number" step="any" min="0" name="{{ name }}" value="{{ value }}" style="width:120px" required></td></tr>
+        {% endfor %}
+      </table>
+    </section>
+    <section>
+      <h2>Places</h2>
+      <p class="muted">Cost index: 1.0 is an average city, 1.3 is 30% dearer. Railway km: leave empty if there is no railway (e.g. Leh, islands). Months are numbers, e.g. "10, 11, 12". Avoid: month:reason, with reason monsoon, hot or snow.</p>
+      <div style="overflow-x:auto">
+      <table>
+        <tr><th>Place</th><th>Cost index</th><th>Tickets/day ₹</th><th>Airport km</th><th>Railway km</th><th>Best months</th><th>Busy months</th><th>Avoid</th></tr>
+        {% for cid, c in doc.cities.items() %}
+        <tr>
+          <td>{{ c.name }}<div class="muted">{{ c.state }}</div></td>
+          <td><input type="number" step="0.05" min="0.5" max="2.5" name="city.{{ cid }}.cost_index" value="{{ c.cost_index }}" aria-label="{{ c.name }} cost index" style="width:70px" required></td>
+          <td><input type="number" step="10" min="0" name="city.{{ cid }}.sights_per_day" value="{{ c.sights_per_day }}" aria-label="{{ c.name }} tickets per day" style="width:80px" required></td>
+          <td><input type="number" step="1" min="0" name="city.{{ cid }}.airport_km" value="{{ c.airport_km }}" aria-label="{{ c.name }} airport km" style="width:70px" required></td>
+          <td><input type="number" step="1" min="0" name="city.{{ cid }}.rail_km" value="{{ c.rail_km if c.rail_km is not none else '' }}" aria-label="{{ c.name }} railway km" style="width:70px"></td>
+          <td><input name="city.{{ cid }}.best_months" value="{{ months_text(c.best_months) }}" aria-label="{{ c.name }} best months" style="width:130px"></td>
+          <td><input name="city.{{ cid }}.peak_months" value="{{ months_text(c.peak_months) }}" aria-label="{{ c.name }} busy months" style="width:90px"></td>
+          <td><input name="city.{{ cid }}.avoid" value="{{ avoid_text(c.avoid) }}" aria-label="{{ c.name }} months to avoid" style="width:170px"></td>
+        </tr>
+        {% endfor %}
+      </table>
+      </div>
+      <p class="muted">To add a new place, add it to backend/data/travel.seed.json; it then appears here.</p>
+    </section>
+    <div class="sticky">
+      <label for="note">Note</label>
+      <input id="note" name="note" maxlength="200" placeholder="e.g. Goa hotel prices checked, Dec" style="flex:1">
+      <button type="submit">Save travel estimates</button>
+    </div>
+  </form>
+  <section>
+    <h2>History</h2>
+    <table>
+      <tr><th>Version</th><th>Saved (UTC)</th><th>Note</th><th></th></tr>
+      {% for v in history %}
+      <tr><td>{{ v.id }}</td><td>{{ v.saved_at }}</td><td>{{ v.note }}</td>
+        <td>{% if not loop.first %}<form method="post" action="/admin/travel/restore/{{ v.id }}"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button class="link" type="submit">Restore</button></form>{% else %}<span class="muted">current</span>{% endif %}</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+</main>
+{% endblock %}

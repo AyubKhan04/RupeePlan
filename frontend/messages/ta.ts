@@ -2,9 +2,11 @@
 // finance terms and the disclaimer before launch (plan section 6).
 import type { Messages } from "./en";
 import { ta5 } from "./week5/ta";
+import { ta6 } from "./week6/ta";
 
 export const ta: Messages = {
   ...ta5,
+  ...ta6,
   app: {
     name: "RupeeRoute",
     tagline: "எளிய சொற்களில் தெளிவான முதலீட்டுத் திட்டங்கள். பதிவு தேவையில்லை.",

@@ -1,0 +1,1316 @@
+{
+ "updated_on": "2026-11-28",
+ "note": "Curated estimates for planning only. Prices vary by date, demand and booking time. Review monthly.",
+ "costs": {
+  "stay_per_room_night": {
+   "budget": 1200,
+   "mid": 3000,
+   "comfort": 7000
+  },
+  "food_per_person_day": {
+   "budget": 450,
+   "mid": 900,
+   "comfort": 1800
+  },
+  "local_per_person_day": {
+   "budget": 150,
+   "mid": 400
+  },
+  "cab_per_day": 2800,
+  "sights_multiplier": {
+   "budget": 1.0,
+   "mid": 1.5,
+   "comfort": 2.5
+  },
+  "peak_stay_multiplier": 1.3,
+  "off_season_stay_multiplier": 0.85,
+  "small_extras_per_person_day": 100,
+  "buffer_pct": 10,
+  "hotel_gst_low_pct": 5,
+  "hotel_gst_high_pct": 18,
+  "hotel_gst_threshold": 7500
+ },
+ "fares": {
+  "train_per_km": {
+   "sleeper": 0.55,
+   "3ac": 1.45,
+   "2ac": 2.1
+  },
+  "train_min": {
+   "sleeper": 150,
+   "3ac": 500,
+   "2ac": 800
+  },
+  "bus_per_km": {
+   "ordinary": 1.2,
+   "ac_sleeper": 2.0
+  },
+  "flight_base": 2500,
+  "flight_per_km": 3.5,
+  "airport_transfer_per_km": 25,
+  "booking_fee_train": 40,
+  "booking_fee_bus": 50,
+  "booking_fee_flight": 400,
+  "road_factor": 1.3,
+  "train_kmph": 50,
+  "bus_kmph": 45,
+  "flight_kmph": 600,
+  "flight_overhead_hours": 3,
+  "bus_max_km": 1500
+ },
+ "cities": {
+  "chennai": {
+   "name": "Chennai",
+   "state": "Tamil Nadu",
+   "lat": 13.08,
+   "lon": 80.27,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 1.0,
+   "sights_per_day": 150,
+   "best_months": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "peak_months": [
+    12,
+    1
+   ],
+   "avoid": {
+    "4": "hot",
+    "5": "hot"
+   },
+   "highlights": [
+    "Marina Beach and Santhome",
+    "Kapaleeshwarar Temple and Mylapore",
+    "Fort St. George and Government Museum",
+    "DakshinaChitra and the ECR beaches"
+   ]
+  },
+  "mumbai": {
+   "name": "Mumbai",
+   "state": "Maharashtra",
+   "lat": 19.08,
+   "lon": 72.88,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 1.3,
+   "sights_per_day": 300,
+   "best_months": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "peak_months": [
+    12,
+    1
+   ],
+   "avoid": {
+    "6": "monsoon",
+    "7": "monsoon"
+   },
+   "highlights": [
+    "Gateway of India and Colaba",
+    "Elephanta Caves by ferry",
+    "Marine Drive and Girgaon Chowpatty",
+    "Kanheri Caves in Sanjay Gandhi National Park"
+   ]
+  },
+  "delhi": {
+   "name": "Delhi",
+   "state": "Delhi",
+   "lat": 28.61,
+   "lon": 77.21,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 1.15,
+   "sights_per_day": 300,
+   "best_months": [
+    10,
+    11,
+    2,
+    3
+   ],
+   "peak_months": [
+    12
+   ],
+   "avoid": {
+    "5": "hot",
+    "6": "hot"
+   },
+   "highlights": [
+    "Red Fort and Chandni Chowk",
+    "Qutub Minar and Mehrauli",
+    "Humayun's Tomb and Lodhi Garden",
+    "India Gate and the National Museum"
+   ]
+  },
+  "bengaluru": {
+   "name": "Bengaluru",
+   "state": "Karnataka",
+   "lat": 12.97,
+   "lon": 77.59,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 1.15,
+   "sights_per_day": 200,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "peak_months": [
+    12
+   ],
+   "avoid": {},
+   "highlights": [
+    "Lalbagh and Cubbon Park",
+    "Bangalore Palace and Tipu's Palace",
+    "Nandi Hills sunrise trip"
+   ]
+  },
+  "hyderabad": {
+   "name": "Hyderabad",
+   "state": "Telangana",
+   "lat": 17.39,
+   "lon": 78.49,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 1.05,
+   "sights_per_day": 250,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "peak_months": [
+    12
+   ],
+   "avoid": {
+    "4": "hot",
+    "5": "hot"
+   },
+   "highlights": [
+    "Charminar and Laad Bazaar",
+    "Golconda Fort",
+    "Salar Jung Museum and Chowmahalla Palace",
+    "Ramoji Film City"
+   ]
+  },
+  "kolkata": {
+   "name": "Kolkata",
+   "state": "West Bengal",
+   "lat": 22.57,
+   "lon": 88.36,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 0.95,
+   "sights_per_day": 200,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "peak_months": [
+    10,
+    12
+   ],
+   "avoid": {
+    "5": "hot",
+    "6": "hot"
+   },
+   "highlights": [
+    "Victoria Memorial and Maidan",
+    "Howrah Bridge and the flower market",
+    "Kumartuli and North Kolkata",
+    "Dakshineswar and Belur Math"
+   ]
+  },
+  "pune": {
+   "name": "Pune",
+   "state": "Maharashtra",
+   "lat": 18.52,
+   "lon": 73.86,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 1.05,
+   "sights_per_day": 150,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "peak_months": [
+    12
+   ],
+   "avoid": {},
+   "highlights": [
+    "Shaniwar Wada and the old city",
+    "Aga Khan Palace",
+    "Sinhagad Fort trek"
+   ]
+  },
+  "ahmedabad": {
+   "name": "Ahmedabad",
+   "state": "Gujarat",
+   "lat": 23.02,
+   "lon": 72.57,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 0.95,
+   "sights_per_day": 150,
+   "best_months": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "peak_months": [
+    1
+   ],
+   "avoid": {
+    "4": "hot",
+    "5": "hot"
+   },
+   "highlights": [
+    "Sabarmati Ashram",
+    "Old city heritage walk",
+    "Adalaj Stepwell and Sabarmati riverfront"
+   ]
+  },
+  "jaipur": {
+   "name": "Jaipur",
+   "state": "Rajasthan",
+   "lat": 26.91,
+   "lon": 75.79,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 1.05,
+   "sights_per_day": 400,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "peak_months": [
+    12,
+    1
+   ],
+   "avoid": {
+    "5": "hot",
+    "6": "hot"
+   },
+   "highlights": [
+    "Amer Fort",
+    "City Palace, Jantar Mantar and Hawa Mahal",
+    "Nahargarh Fort at sunset",
+    "Johari and Bapu Bazaar"
+   ]
+  },
+  "kochi": {
+   "name": "Kochi",
+   "state": "Kerala",
+   "lat": 9.93,
+   "lon": 76.27,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 1.05,
+   "sights_per_day": 150,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "peak_months": [
+    12,
+    1
+   ],
+   "avoid": {
+    "6": "monsoon",
+    "7": "monsoon"
+   },
+   "highlights": [
+    "Fort Kochi and the Chinese fishing nets",
+    "Mattancherry Palace and Jew Town",
+    "Kathakali show and Marine Drive"
+   ]
+  },
+  "coimbatore": {
+   "name": "Coimbatore",
+   "state": "Tamil Nadu",
+   "lat": 11.02,
+   "lon": 76.96,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 0.9,
+   "sights_per_day": 100,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "peak_months": [],
+   "avoid": {},
+   "highlights": [
+    "Marudamalai Temple",
+    "Adiyogi at Isha",
+    "Siruvani or Kovai Kutralam falls"
+   ]
+  },
+  "madurai": {
+   "name": "Madurai",
+   "state": "Tamil Nadu",
+   "lat": 9.93,
+   "lon": 78.12,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 0.85,
+   "sights_per_day": 150,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "peak_months": [
+    1
+   ],
+   "avoid": {
+    "5": "hot"
+   },
+   "highlights": [
+    "Meenakshi Amman Temple",
+    "Thirumalai Nayakkar Mahal",
+    "Gandhi Museum and the evening temple ceremony"
+   ]
+  },
+  "lucknow": {
+   "name": "Lucknow",
+   "state": "Uttar Pradesh",
+   "lat": 26.85,
+   "lon": 80.95,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 0.9,
+   "sights_per_day": 150,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "peak_months": [],
+   "avoid": {
+    "5": "hot",
+    "6": "hot"
+   },
+   "highlights": [
+    "Bara Imambara and Bhool Bhulaiya",
+    "Rumi Darwaza and Chowk food walk",
+    "Residency and Hazratganj"
+   ]
+  },
+  "chandigarh": {
+   "name": "Chandigarh",
+   "state": "Chandigarh",
+   "lat": 30.73,
+   "lon": 76.78,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 1.0,
+   "sights_per_day": 100,
+   "best_months": [
+    10,
+    11,
+    2,
+    3
+   ],
+   "peak_months": [],
+   "avoid": {
+    "5": "hot",
+    "6": "hot"
+   },
+   "highlights": [
+    "Rock Garden",
+    "Sukhna Lake",
+    "Capitol Complex and Rose Garden"
+   ]
+  },
+  "bhubaneswar": {
+   "name": "Bhubaneswar",
+   "state": "Odisha",
+   "lat": 20.3,
+   "lon": 85.82,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 0.85,
+   "sights_per_day": 150,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "peak_months": [],
+   "avoid": {
+    "5": "hot"
+   },
+   "highlights": [
+    "Lingaraj Temple and old town",
+    "Udayagiri and Khandagiri Caves",
+    "Konark Sun Temple and Puri day trip"
+   ]
+  },
+  "guwahati": {
+   "name": "Guwahati",
+   "state": "Assam",
+   "lat": 26.14,
+   "lon": 91.74,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 0.9,
+   "sights_per_day": 150,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "peak_months": [],
+   "avoid": {
+    "6": "monsoon",
+    "7": "monsoon"
+   },
+   "highlights": [
+    "Kamakhya Temple",
+    "Brahmaputra river cruise",
+    "Pobitora wildlife sanctuary"
+   ]
+  },
+  "thiruvananthapuram": {
+   "name": "Thiruvananthapuram",
+   "state": "Kerala",
+   "lat": 8.52,
+   "lon": 76.94,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 1.0,
+   "sights_per_day": 150,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "peak_months": [
+    12,
+    1
+   ],
+   "avoid": {
+    "6": "monsoon",
+    "7": "monsoon"
+   },
+   "highlights": [
+    "Padmanabhaswamy Temple",
+    "Kovalam beach",
+    "Napier Museum and Ponmudi"
+   ]
+  },
+  "goa": {
+   "name": "Goa",
+   "state": "Goa",
+   "lat": 15.5,
+   "lon": 73.83,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 1.35,
+   "sights_per_day": 200,
+   "best_months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "peak_months": [
+    12,
+    1
+   ],
+   "avoid": {
+    "6": "monsoon",
+    "7": "monsoon",
+    "8": "monsoon"
+   },
+   "highlights": [
+    "North Goa beaches: Calangute, Baga and Anjuna",
+    "Old Goa churches and Panaji's Fontainhas",
+    "South Goa: Colva and Palolem",
+    "Dudhsagar Falls trip"
+   ]
+  },
+  "mysuru": {
+   "name": "Mysuru",
+   "state": "Karnataka",
+   "lat": 12.3,
+   "lon": 76.64,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 0.95,
+   "sights_per_day": 250,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "peak_months": [
+    10
+   ],
+   "avoid": {},
+   "highlights": [
+    "Mysore Palace",
+    "Chamundi Hills",
+    "Brindavan Gardens and Srirangapatna"
+   ]
+  },
+  "ooty": {
+   "name": "Ooty",
+   "state": "Tamil Nadu",
+   "lat": 11.41,
+   "lon": 76.7,
+   "airport_km": 88,
+   "rail_km": 50,
+   "island": false,
+   "cost_index": 1.2,
+   "sights_per_day": 150,
+   "best_months": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "peak_months": [
+    4,
+    5
+   ],
+   "avoid": {
+    "7": "monsoon"
+   },
+   "highlights": [
+    "Nilgiri toy train ride",
+    "Botanical Garden and Ooty Lake",
+    "Doddabetta Peak and the tea factory",
+    "Pykara Lake and falls"
+   ]
+  },
+  "munnar": {
+   "name": "Munnar",
+   "state": "Kerala",
+   "lat": 10.09,
+   "lon": 77.06,
+   "airport_km": 110,
+   "rail_km": 110,
+   "island": false,
+   "cost_index": 1.2,
+   "sights_per_day": 200,
+   "best_months": [
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "peak_months": [
+    12,
+    1
+   ],
+   "avoid": {
+    "6": "monsoon",
+    "7": "monsoon"
+   },
+   "highlights": [
+    "Tea gardens and Tea Museum",
+    "Eravikulam National Park",
+    "Mattupetty Dam and Echo Point",
+    "Attukal and Lakkam waterfalls"
+   ]
+  },
+  "alleppey": {
+   "name": "Alleppey",
+   "state": "Kerala",
+   "lat": 9.49,
+   "lon": 76.33,
+   "airport_km": 85,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 1.25,
+   "sights_per_day": 150,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "peak_months": [
+    12,
+    1
+   ],
+   "avoid": {
+    "6": "monsoon",
+    "7": "monsoon"
+   },
+   "highlights": [
+    "Houseboat cruise on the backwaters",
+    "Alleppey beach and lighthouse",
+    "Kumarakom bird sanctuary"
+   ]
+  },
+  "kodaikanal": {
+   "name": "Kodaikanal",
+   "state": "Tamil Nadu",
+   "lat": 10.24,
+   "lon": 77.49,
+   "airport_km": 120,
+   "rail_km": 80,
+   "island": false,
+   "cost_index": 1.15,
+   "sights_per_day": 150,
+   "best_months": [
+    3,
+    4,
+    5,
+    9,
+    10
+   ],
+   "peak_months": [
+    4,
+    5
+   ],
+   "avoid": {
+    "11": "monsoon"
+   },
+   "highlights": [
+    "Kodai Lake and Bryant Park",
+    "Coaker's Walk and Pillar Rocks",
+    "Guna Caves and pine forest"
+   ]
+  },
+  "pondicherry": {
+   "name": "Puducherry",
+   "state": "Puducherry",
+   "lat": 11.94,
+   "lon": 79.81,
+   "airport_km": 150,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 1.15,
+   "sights_per_day": 100,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "peak_months": [
+    12,
+    1
+   ],
+   "avoid": {
+    "5": "hot"
+   },
+   "highlights": [
+    "French Quarter and Promenade Beach",
+    "Auroville and Matrimandir",
+    "Paradise Beach"
+   ]
+  },
+  "kanyakumari": {
+   "name": "Kanyakumari",
+   "state": "Tamil Nadu",
+   "lat": 8.08,
+   "lon": 77.54,
+   "airport_km": 90,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 0.95,
+   "sights_per_day": 100,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "peak_months": [
+    1
+   ],
+   "avoid": {},
+   "highlights": [
+    "Vivekananda Rock and Thiruvalluvar Statue",
+    "Sunrise and sunset point",
+    "Padmanabhapuram Palace"
+   ]
+  },
+  "rameswaram": {
+   "name": "Rameswaram",
+   "state": "Tamil Nadu",
+   "lat": 9.29,
+   "lon": 79.31,
+   "airport_km": 175,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 0.85,
+   "sights_per_day": 100,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "peak_months": [],
+   "avoid": {
+    "5": "hot"
+   },
+   "highlights": [
+    "Ramanathaswamy Temple",
+    "Dhanushkodi",
+    "Pamban Bridge and APJ Abdul Kalam memorial"
+   ]
+  },
+  "hampi": {
+   "name": "Hampi",
+   "state": "Karnataka",
+   "lat": 15.34,
+   "lon": 76.46,
+   "airport_km": 160,
+   "rail_km": 13,
+   "island": false,
+   "cost_index": 0.9,
+   "sights_per_day": 150,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "peak_months": [
+    12
+   ],
+   "avoid": {
+    "4": "hot",
+    "5": "hot"
+   },
+   "highlights": [
+    "Virupaksha Temple and Hampi Bazaar",
+    "Vittala Temple and the stone chariot",
+    "Matanga Hill sunrise and coracle ride"
+   ]
+  },
+  "coorg": {
+   "name": "Coorg",
+   "state": "Karnataka",
+   "lat": 12.42,
+   "lon": 75.74,
+   "airport_km": 100,
+   "rail_km": 120,
+   "island": false,
+   "cost_index": 1.15,
+   "sights_per_day": 150,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "peak_months": [
+    12
+   ],
+   "avoid": {
+    "6": "monsoon",
+    "7": "monsoon"
+   },
+   "highlights": [
+    "Abbey Falls and Raja's Seat",
+    "Dubare elephant camp",
+    "Coffee estate walk and Talakaveri"
+   ]
+  },
+  "udaipur": {
+   "name": "Udaipur",
+   "state": "Rajasthan",
+   "lat": 24.58,
+   "lon": 73.71,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 1.15,
+   "sights_per_day": 350,
+   "best_months": [
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "peak_months": [
+    12,
+    1
+   ],
+   "avoid": {
+    "5": "hot",
+    "6": "hot"
+   },
+   "highlights": [
+    "City Palace and Lake Pichola boat ride",
+    "Jag Mandir and Bagore ki Haveli show",
+    "Sajjangarh Monsoon Palace",
+    "Kumbhalgarh Fort day trip"
+   ]
+  },
+  "jaisalmer": {
+   "name": "Jaisalmer",
+   "state": "Rajasthan",
+   "lat": 26.91,
+   "lon": 70.92,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 1.0,
+   "sights_per_day": 300,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "peak_months": [
+    12,
+    1
+   ],
+   "avoid": {
+    "5": "hot",
+    "6": "hot"
+   },
+   "highlights": [
+    "Jaisalmer Fort and havelis",
+    "Sam sand dunes and camel ride",
+    "Gadisar Lake and Kuldhara village"
+   ]
+  },
+  "agra": {
+   "name": "Agra",
+   "state": "Uttar Pradesh",
+   "lat": 27.18,
+   "lon": 78.01,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 1.0,
+   "sights_per_day": 500,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "peak_months": [
+    12
+   ],
+   "avoid": {
+    "5": "hot",
+    "6": "hot"
+   },
+   "highlights": [
+    "Taj Mahal at sunrise",
+    "Agra Fort",
+    "Fatehpur Sikri"
+   ]
+  },
+  "varanasi": {
+   "name": "Varanasi",
+   "state": "Uttar Pradesh",
+   "lat": 25.32,
+   "lon": 82.97,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 0.95,
+   "sights_per_day": 150,
+   "best_months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "peak_months": [
+    11,
+    12
+   ],
+   "avoid": {
+    "5": "hot",
+    "6": "hot"
+   },
+   "highlights": [
+    "Boat ride on the Ganga at sunrise",
+    "Kashi Vishwanath Temple and the old lanes",
+    "Ganga Aarti at Dashashwamedh Ghat",
+    "Sarnath"
+   ]
+  },
+  "rishikesh": {
+   "name": "Rishikesh",
+   "state": "Uttarakhand",
+   "lat": 30.09,
+   "lon": 78.27,
+   "airport_km": 20,
+   "rail_km": 25,
+   "island": false,
+   "cost_index": 1.0,
+   "sights_per_day": 200,
+   "best_months": [
+    9,
+    10,
+    11,
+    2,
+    3,
+    4
+   ],
+   "peak_months": [],
+   "avoid": {
+    "7": "monsoon",
+    "8": "monsoon"
+   },
+   "highlights": [
+    "Laxman Jhula and Ram Jhula",
+    "River rafting",
+    "Triveni Ghat aarti",
+    "Neer Garh waterfall and the Beatles Ashram"
+   ]
+  },
+  "manali": {
+   "name": "Manali",
+   "state": "Himachal Pradesh",
+   "lat": 32.24,
+   "lon": 77.19,
+   "airport_km": 50,
+   "rail_km": 300,
+   "island": false,
+   "cost_index": 1.25,
+   "sights_per_day": 250,
+   "best_months": [
+    3,
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "peak_months": [
+    5,
+    6
+   ],
+   "avoid": {
+    "7": "monsoon",
+    "8": "monsoon",
+    "1": "snow"
+   },
+   "highlights": [
+    "Hadimba Temple and Old Manali",
+    "Solang Valley",
+    "Atal Tunnel and Sissu",
+    "Naggar Castle"
+   ]
+  },
+  "shimla": {
+   "name": "Shimla",
+   "state": "Himachal Pradesh",
+   "lat": 31.1,
+   "lon": 77.17,
+   "airport_km": 115,
+   "rail_km": 90,
+   "island": false,
+   "cost_index": 1.2,
+   "sights_per_day": 200,
+   "best_months": [
+    3,
+    4,
+    5,
+    6,
+    10,
+    11
+   ],
+   "peak_months": [
+    5,
+    6
+   ],
+   "avoid": {
+    "7": "monsoon",
+    "8": "monsoon"
+   },
+   "highlights": [
+    "The Ridge and Mall Road",
+    "Kalka–Shimla toy train",
+    "Jakhoo Temple",
+    "Kufri"
+   ]
+  },
+  "darjeeling": {
+   "name": "Darjeeling",
+   "state": "West Bengal",
+   "lat": 27.04,
+   "lon": 88.26,
+   "airport_km": 70,
+   "rail_km": 70,
+   "island": false,
+   "cost_index": 1.15,
+   "sights_per_day": 200,
+   "best_months": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "peak_months": [
+    5,
+    10
+   ],
+   "avoid": {
+    "7": "monsoon",
+    "8": "monsoon"
+   },
+   "highlights": [
+    "Tiger Hill sunrise over Kanchenjunga",
+    "Darjeeling Himalayan Railway joy ride",
+    "Tea estate visit",
+    "Batasia Loop and the zoo"
+   ]
+  },
+  "gangtok": {
+   "name": "Gangtok",
+   "state": "Sikkim",
+   "lat": 27.33,
+   "lon": 88.61,
+   "airport_km": 125,
+   "rail_km": 120,
+   "island": false,
+   "cost_index": 1.2,
+   "sights_per_day": 300,
+   "best_months": [
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "peak_months": [
+    5,
+    10
+   ],
+   "avoid": {
+    "7": "monsoon",
+    "8": "monsoon"
+   },
+   "highlights": [
+    "MG Marg and Enchey Monastery",
+    "Tsomgo Lake and Baba Mandir (permit needed)",
+    "Rumtek Monastery",
+    "Nathula Pass (permit needed)"
+   ]
+  },
+  "leh": {
+   "name": "Leh",
+   "state": "Ladakh",
+   "lat": 34.15,
+   "lon": 77.58,
+   "airport_km": 0,
+   "rail_km": null,
+   "island": false,
+   "cost_index": 1.3,
+   "sights_per_day": 350,
+   "best_months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "peak_months": [
+    6,
+    7
+   ],
+   "avoid": {
+    "12": "snow",
+    "1": "snow",
+    "2": "snow"
+   },
+   "highlights": [
+    "Rest day to get used to the altitude",
+    "Leh Palace and Shanti Stupa",
+    "Nubra Valley via Khardung La",
+    "Pangong Lake"
+   ]
+  },
+  "srinagar": {
+   "name": "Srinagar",
+   "state": "Jammu and Kashmir",
+   "lat": 34.08,
+   "lon": 74.8,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 1.15,
+   "sights_per_day": 250,
+   "best_months": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "peak_months": [
+    5,
+    6
+   ],
+   "avoid": {
+    "1": "snow"
+   },
+   "highlights": [
+    "Dal Lake shikara ride",
+    "Mughal Gardens",
+    "Gulmarg day trip",
+    "Sonamarg day trip"
+   ]
+  },
+  "amritsar": {
+   "name": "Amritsar",
+   "state": "Punjab",
+   "lat": 31.63,
+   "lon": 74.87,
+   "airport_km": 0,
+   "rail_km": 0,
+   "island": false,
+   "cost_index": 0.95,
+   "sights_per_day": 100,
+   "best_months": [
+    10,
+    11,
+    12,
+    2,
+    3
+   ],
+   "peak_months": [],
+   "avoid": {
+    "5": "hot",
+    "6": "hot"
+   },
+   "highlights": [
+    "Golden Temple",
+    "Jallianwala Bagh and the old city",
+    "Wagah border ceremony"
+   ]
+  },
+  "port_blair": {
+   "name": "Port Blair (Andaman)",
+   "state": "Andaman and Nicobar",
+   "lat": 11.62,
+   "lon": 92.73,
+   "airport_km": 0,
+   "rail_km": null,
+   "island": true,
+   "cost_index": 1.4,
+   "sights_per_day": 400,
+   "best_months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "peak_months": [
+    12,
+    1
+   ],
+   "avoid": {
+    "6": "monsoon",
+    "7": "monsoon",
+    "8": "monsoon"
+   },
+   "highlights": [
+    "Cellular Jail and the light and sound show",
+    "Havelock: Radhanagar Beach",
+    "Neil Island",
+    "Snorkelling at North Bay"
+   ]
+  }
+ }
+}

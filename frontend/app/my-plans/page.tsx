@@ -59,7 +59,12 @@ export default function MyPlansPage() {
   const openCode = async () => {
     setCodeErr(false);
     try {
-      const r = await getJSON<{ data: unknown }>(`/api/plan-codes/${encodeURIComponent(code.trim().slice(0, 20))}`);
+      const c = code.trim().slice(0, 20);
+      const r = await getJSON<{ kind: string; code: string; data: unknown }>(`/api/plan-codes/${encodeURIComponent(c)}`);
+      if (r.kind === "trip") {
+        router.push(`/travel?code=${encodeURIComponent(r.code)}`);
+        return;
+      }
       const a = sanitizeAnswers(r.data);
       if (!a) throw new Error("bad");
       track("plan_code_opened");

@@ -10,7 +10,7 @@ one line, and which plan fits you best.
 
 > For education only. Not personalised investment advice. Consult a SEBI-registered adviser before investing.
 
-Built week by week from the project plan. Weeks 1 to 5 are done (see Progress below).
+Built week by week from the project plan. Weeks 1 to 6 are done (see Progress below).
 
 ![RupeeRoute: questions on the left, three plans on the right](docs/screenshot.png)
 
@@ -85,7 +85,11 @@ TypeScript makes sure every language file has every key.
   money-words glossary, saved plans with compare, plan codes (RR-XXXXXX), plan files,
   print / save as PDF with an "Ask your bank" sheet, WhatsApp share, "How we calculate",
   disclaimer / privacy / terms (drafts for legal review), 👍/👎 feedback and anonymous usage counts in the admin page.
-- **Next:** Week 6 travel planner, Week 7 voice and more languages, Week 8 browser and speed checks.
+- **Week 6:** travel planner for 41 places: train / bus / flight options with the best choice per leg, stay,
+  food, local travel, tickets, hidden costs (hotel GST, fees, buffer), totals per place / day / person,
+  group split, day-by-day plan, best-time tips and links to check live prices. Estimates are edited on
+  `/admin/travel` with version history.
+- **Next:** Week 7 save for a trip, voice, read aloud, typing help, guided tour, more languages; Week 8 browser and speed checks.
 
 ## Optional AI (scam checker)
 

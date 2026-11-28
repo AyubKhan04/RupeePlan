@@ -3,7 +3,7 @@
 
 export type EventName =
   | "plan_shown" | "goal_shown" | "plan_saved" | "plan_code_made" | "plan_code_opened" | "plan_file_saved"
-  | "plan_printed" | "plan_shared" | "scam_checked" | "glossary_opened" | "language_changed";
+  | "plan_printed" | "plan_shared" | "scam_checked" | "glossary_opened" | "language_changed" | "trip_planned";
 
 const sent = new Set<string>();
 

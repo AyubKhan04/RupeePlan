@@ -2,9 +2,11 @@
 // (TypeScript checks this). Use {name} for values filled in at run time.
 
 import { en5 } from "./week5/en";
+import { en6 } from "./week6/en";
 
 export const en = {
   ...en5,
+  ...en6,
   app: {
     name: "RupeeRoute",
     tagline: "Clear investment plans in plain words. No sign-up.",

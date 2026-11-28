@@ -52,6 +52,7 @@ export default function TopBar({ textSize, onTextSize, contrast, onContrast, onL
     { href: "/", label: t("menu.plan"), active: path === "/" },
     { href: "/my-plans", label: t("menu5.saved"), active: path.startsWith("/my-plans") },
     { href: "/tools", label: t("menu.tools"), active: path.startsWith("/tools") },
+    { href: "/travel", label: t("travel.menu"), active: path.startsWith("/travel") },
     { href: "/scam-check", label: t("menu5.scam"), active: path.startsWith("/scam-check") },
   ];
 

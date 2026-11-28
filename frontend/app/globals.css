@@ -636,7 +636,7 @@ html[data-contrast="high"] .btn.whatsapp, html[data-contrast="high"] .btn.danger
 
 /* Phone and small-window header: the menu becomes one scrollable row under the logo. */
 .mainnav a { white-space: nowrap; }
-@media (max-width: 1180px) {
+@media (max-width: 1440px) {
   .topbar-inner { flex-wrap: wrap; }
   .mainnav { order: 3; width: 100%; margin: 0; padding: 0.2rem 0 0; border-left: 0; border-top: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
   .mainnav::-webkit-scrollbar { display: none; }
@@ -650,3 +650,60 @@ html[data-contrast="high"] .btn.whatsapp, html[data-contrast="high"] .btn.danger
 .compare-table th[scope="row"] { min-width: 9rem; }
 .myplans-side > * { min-width: 0; }
 .myplans-side input[type="file"] { max-width: 100%; font-size: 0.8rem; }
+
+/* ---------- Week 6: travel planner ---------- */
+
+.travel-layout { grid-template-columns: minmax(18rem, 26rem) 1fr; }
+@media (max-width: 1000px) { .travel-layout { grid-template-columns: 1fr; } }
+.stops { border: 0; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+.stop-row { display: flex; gap: 0.4rem; align-items: center; }
+.stop-row .grow { flex: 1; min-width: 0; }
+.stop-row .days { position: relative; width: 6.5rem; flex: none; }
+.stop-row .days input { padding-right: 2.9rem; }
+.days-suffix { position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); font-size: 0.7rem; color: var(--ink-3); pointer-events: none; }
+.btn.small { min-height: 2.6rem; font-size: 0.85rem; justify-self: start; }
+.stepper { display: inline-flex; align-items: center; gap: 0.8rem; }
+.stepper output { font-size: 1.3rem; font-weight: 700; min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
+.stepper .tool-btn { width: 3rem; justify-content: center; font-size: 1.2rem; }
+.level-options .option { min-height: 3rem; padding: 0.5rem 0.9rem; }
+.trip-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 0.7rem; }
+.trip-summary .stat.win { grid-column: span 2; }
+@media (max-width: 600px) { .trip-summary .stat.win { grid-column: auto; } }
+.season-best { display: block; font-weight: 400; margin-top: 0.2rem; }
+.legs, .place-cards { display: grid; gap: 0.7rem; }
+.place-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.leg, .place-card { border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; background: var(--surface-2); min-width: 0; }
+.leg-head { display: flex; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
+.leg-head span { font-weight: 700; font-variant-numeric: tabular-nums; }
+.leg-options { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.3rem; }
+.leg-options li { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 0 0.8rem; padding: 0.45rem 0.6rem; border-radius: 10px; align-items: center; }
+.leg-options li .small-note:last-child { grid-column: 1 / -1; }
+.leg-options li.chosen { background: var(--brand-soft); outline: 2px solid var(--brand); }
+.leg-options .num { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.best-pill { margin-left: 0.5rem; font-size: 0.7rem; font-weight: 700; color: var(--brand); white-space: nowrap; }
+.place-card .data-table th { font-weight: 500; }
+.place-card .data-table .num { text-align: right; }
+.total-row th, .total-row td { font-weight: 800 !important; border-bottom: 0 !important; }
+.trip-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.2rem; }
+.trip-two .data-table .num { text-align: right; }
+.day-plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.day-plan li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.8rem; padding: 0.55rem 0.8rem; border-left: 4px solid var(--brand); background: var(--surface-2); border-radius: 0 10px 10px 0; }
+.day-n { font-weight: 800; color: var(--brand); white-space: nowrap; }
+.day-what { display: grid; gap: 0.1rem; }
+.day-what span { color: var(--ink-2); font-size: 0.9rem; }
+.link-list.inline { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; }
+@media print {
+  .tool-form { display: none !important; }
+  .tool-layout { display: block; }
+  .leg, .place-card, .day-plan li { break-inside: avoid; }
+}
+
+.tool-btn { white-space: nowrap; }
+.field select, .field input { font: inherit; font-size: 0.9rem; }
+@media (max-width: 600px) {
+  .leg-options li { grid-template-columns: 1fr; }
+  .leg-options .num { text-align: left; }
+  .day-plan li { grid-template-columns: 1fr; gap: 0.2rem; }
+}
+/* On phones the header is tall, so let it scroll away instead of covering the page. */
+@media (max-width: 700px) { .topbar { position: static; } }
