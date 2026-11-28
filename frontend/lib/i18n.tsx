@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useMemo } from "react";
 import { en, type Messages } from "@/messages/en";
 import { fill } from "./format";
+import { withFallback } from "./merge";
 import type { LangCode } from "./languages";
 
 // English ships with every page. Other languages load only when someone picks them,
@@ -21,6 +22,17 @@ const LOADERS: Record<LangCode, () => Promise<Messages>> = {
   pa: () => import("@/messages/pa").then((x) => x.pa),
   as: () => import("@/messages/as").then((x) => x.as),
   ur: () => import("@/messages/ur").then((x) => x.ur),
+  // Stage 4: main screens translated; the rest shows in English until reviewed.
+  brx: () => import("@/messages/stage4/brx").then((x) => withFallback(en, x.brx)),
+  doi: () => import("@/messages/stage4/doi").then((x) => withFallback(en, x.doi)),
+  ks: () => import("@/messages/stage4/ks").then((x) => withFallback(en, x.ks)),
+  kok: () => import("@/messages/stage4/kok").then((x) => withFallback(en, x.kok)),
+  mai: () => import("@/messages/stage4/mai").then((x) => withFallback(en, x.mai)),
+  mni: () => import("@/messages/stage4/mni").then((x) => withFallback(en, x.mni)),
+  ne: () => import("@/messages/stage4/ne").then((x) => withFallback(en, x.ne)),
+  sa: () => import("@/messages/stage4/sa").then((x) => withFallback(en, x.sa)),
+  sat: () => import("@/messages/stage4/sat").then((x) => withFallback(en, x.sat)),
+  sd: () => import("@/messages/stage4/sd").then((x) => withFallback(en, x.sd)),
 };
 const cache: Partial<Record<LangCode, Messages>> = { en };
 

@@ -38,7 +38,7 @@
   --shadow: 0 1px 2px rgba(15, 35, 64, 0.05), 0 10px 30px rgba(15, 35, 64, 0.06);
   --shadow-lift: 0 2px 4px rgba(15, 35, 64, 0.06), 0 18px 40px rgba(15, 35, 64, 0.1);
 
-  --font: "Noto Sans", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Bengali", "Noto Sans Gujarati", "Noto Sans Oriya", "Noto Sans Gurmukhi", "Noto Nastaliq Urdu", system-ui, "Segoe UI", Arial, sans-serif;
+  --font: "Noto Sans", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Bengali", "Noto Sans Gujarati", "Noto Sans Oriya", "Noto Sans Gurmukhi", "Noto Nastaliq Urdu", "Noto Sans Ol Chiki", "Noto Sans Meetei Mayek", system-ui, "Segoe UI", Arial, sans-serif;
   color-scheme: light;
 }
 
@@ -789,3 +789,7 @@ table.simple th, table.simple td, .data-table th, .data-table td { word-break: b
 .ok-note { color: var(--safe); font-weight: 600; margin: 0.6rem 0 0; }
 .btn.quiet.danger { background: transparent; border-color: transparent; color: var(--bad); margin-top: 0.8rem; }
 .live-pill { display: inline-block; margin-inline-start: 0.4rem; font-size: 0.7rem; font-weight: 700; color: var(--safe); white-space: nowrap; }
+/* Sindhi is written in Naskh, not Nastaliq. Kashmiri uses Nastaliq like Urdu. */
+:lang(sd) body { font-family: "Noto Sans", "Noto Naskh Arabic", system-ui, "Segoe UI", Arial, sans-serif; line-height: 1.8; }
+:lang(ks) body { line-height: 2; }
+:lang(ks) h1, :lang(ks) h2, :lang(ks) h3, :lang(ks) .btn, :lang(ks) .option, :lang(ks) .tool-btn { line-height: 1.9; }

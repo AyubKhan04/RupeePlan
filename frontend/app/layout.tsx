@@ -24,12 +24,18 @@ import "@fontsource/noto-sans-gurmukhi/400.css";
 import "@fontsource/noto-sans-gurmukhi/700.css";
 import "@fontsource/noto-nastaliq-urdu/400.css";
 import "@fontsource/noto-nastaliq-urdu/700.css";
+import "@fontsource/noto-sans-ol-chiki/400.css";
+import "@fontsource/noto-sans-ol-chiki/700.css";
+import "@fontsource/noto-sans-meetei-mayek/400.css";
+import "@fontsource/noto-sans-meetei-mayek/700.css";
+import "@fontsource/noto-naskh-arabic/400.css";
+import "@fontsource/noto-naskh-arabic/700.css";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
 
 export const metadata: Metadata = {
   title: "RupeeRoute: simple investment plans, no sign-up",
-  description: "Clear investment plans in plain words, in English and 12 Indian languages. No sign-up, no personal data.",
+  description: "Clear investment plans in plain words, in English and 22 Indian languages. No sign-up, no personal data.",
   icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" },
   appleWebApp: { capable: true, title: "RupeeRoute", statusBarStyle: "default" },
 };

@@ -39,3 +39,17 @@ Once you own `rupeeroute.in` (or another name), add it under **Vercel → Projec
 - Every push to `main` redeploys both parts. Only push when GitHub's checks are green.
 - Back up the database monthly: on Render, open **Shell** and run `cp /var/data/rupeeroute.db /var/data/backup-$(date +%F).db`, or download it with the **Disk** tab.
 - Routine updates (rates, gold price, inflation, travel prices) are in [maintenance.md](maintenance.md).
+
+## Before launch
+
+These need your accounts or people outside the project. The site works without any of them; each feature stays off until its key is set.
+
+1. **Hosting:** a Render account for the API and a Vercel account for the site (steps above).
+2. **Gold price:** a goldapi.io key in `GOLD_API_KEY`. After the first fetch, compare the price with IBJA and adjust `GOLD_PRICE_ADJUST_PCT` if needed.
+3. **WhatsApp bot:** a Meta WhatsApp Business app. Set the four `WHATSAPP_*` values and point the webhook at `https://<api>/api/whatsapp/webhook`.
+4. **Phone login and reminders:** an MSG91 account with DLT-approved OTP and reminder templates (`MSG91_*`). Set `SMS_PROVIDER=msg91`.
+5. **Live flight prices:** a Duffel access token in `DUFFEL_ACCESS_TOKEN`.
+6. **Language review:** a native speaker for each language, most of all Bodo, Kashmiri, Manipuri and Santali, and for the pages that stage 4 languages still show in English.
+7. **Legal:** a SEBI and legal review of the disclaimer, privacy and terms pages.
+8. **Real users:** test with about 10 people from the target audience.
+9. **Name:** check the domain and the RupeeRoute trademark.

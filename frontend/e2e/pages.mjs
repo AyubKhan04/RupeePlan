@@ -8,8 +8,8 @@ const engine = { chromium, firefox, webkit }[process.env.BROWSER || "chromium"];
 const ROUTES = ["/", "/my-plans", "/tools", "/tools/retirement-income", "/tools/rent-or-buy", "/tools/loan-or-invest",
   "/tools/gold", "/tools/tax-tips", "/travel", "/scam-check", "/glossary", "/how-we-calculate",
   "/legal/disclaimer", "/legal/privacy", "/legal/terms"];
-const LANGS = ["en", "ta", "hi", "te", "kn", "ml", "mr", "bn", "gu", "or", "pa", "as", "ur"];
-const RTL = new Set(["ur"]);
+const LANGS = ["en", "ta", "hi", "te", "kn", "ml", "mr", "bn", "gu", "or", "pa", "as", "ur", "ne", "mai", "doi", "kok", "sa", "brx", "ks", "sd", "mni", "sat"];
+const RTL = new Set(["ur", "ks", "sd"]);
 const SIZES = [[1366, 768], [1920, 1080], [768, 1024], [390, 844], [320, 640]];
 
 const problems = [];

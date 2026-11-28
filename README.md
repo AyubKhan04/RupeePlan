@@ -97,7 +97,14 @@ TypeScript makes sure every language file has every key.
   (`npm run check:pages`, run by GitHub in Chrome, Firefox and Safari's engine on each push). Long Tamil and Malayalam words
   now wrap on small phones. On a slow connection with a slow PC, pages show in about 0.6 s and weigh 270 to 400 KB.
 - **Later, stage 3 languages:** Odia, Punjabi, Assamese and Urdu (drafts, need native-speaker review). Urdu reads right to left with the Nastaliq font; amounts can be typed or spoken in all four scripts. Upkeep steps are in [docs/maintenance.md](docs/maintenance.md); going live is in [docs/deploy.md](docs/deploy.md)
-- **Next:** stage 4 languages after review; OTP login, live travel prices and a WhatsApp bot need outside accounts first.
+- **Later, stage 4 languages:** Nepali, Maithili, Dogri, Konkani, Sanskrit, Bodo, Kashmiri, Sindhi, Manipuri (Meetei Mayek) and Santali (Ol Chiki). The question flow, plans and main screens are translated; other pages show in English until a native speaker reviews them. Kashmiri and Sindhi read right to left. All 23 languages are drafts that need native-speaker review, Bodo, Kashmiri, Manipuri and Santali most of all.
+- **Later, built behind keys (off until you add them; see `.env.example`):**
+  - Daily gold price from goldapi.io (`GOLD_API_KEY`), adjusted for import duty.
+  - WhatsApp bot that asks the same questions and links to the full plan (`WHATSAPP_*`).
+  - Phone login by OTP to sync saved plans across devices, with a monthly SMS reminder (`SMS_PROVIDER=msg91`, `MSG91_*`, `ACCOUNT_HASH_SECRET`). Only a keyed hash of the number is stored; reminders keep the number only while they are on.
+  - Live flight prices on trip budgets from Duffel (`DUFFEL_ACCESS_TOKEN`), with the built-in fares as fallback.
+  - Hosting files for Render (API) and Vercel (site): `render.yaml` and [docs/deploy.md](docs/deploy.md). The site also installs as an app on phones.
+- **Before launch:** see the checklist in [docs/deploy.md](docs/deploy.md).
 
 ## Optional AI (scam checker)
 
