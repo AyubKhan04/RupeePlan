@@ -30,7 +30,8 @@ import AppShell from "@/components/AppShell";
 export const metadata: Metadata = {
   title: "RupeeRoute: simple investment plans, no sign-up",
   description: "Clear investment plans in plain words, in English and 12 Indian languages. No sign-up, no personal data.",
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "RupeeRoute", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b5d52" };

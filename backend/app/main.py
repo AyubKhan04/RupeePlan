@@ -11,7 +11,7 @@ from fastapi import FastAPI, File, Form, HTTPException, Request, Response, Uploa
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import ValidationError
 
-from . import admin, ai, voice
+from . import admin, ai, gold_feed, voice, whatsapp
 from .app_store import EVENT_NAMES, AppStore
 from .engine import scam, tools
 from .engine.planner import build_all, solve_goal
@@ -62,6 +62,9 @@ def create_app(store: RatesStore | None = None, app_store: AppStore | None = Non
     origins = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
     app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
     app.add_middleware(SecurityHeadersMiddleware)
+
+    if store is None:  # the real server, not a test
+        gold_feed.start(app.state.rates_store)
 
     @app.get("/api/health")
     def health() -> dict:
@@ -257,6 +260,7 @@ def create_app(store: RatesStore | None = None, app_store: AppStore | None = Non
         return {"rates": doc.model_dump(mode="json"), "ai_scam_check": ai.enabled()}
 
     app.include_router(admin.router)
+    app.include_router(whatsapp.router)
     return app
 
 

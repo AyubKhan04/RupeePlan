@@ -28,6 +28,18 @@ services:
         sync: false          # optional
       - key: SARVAM_API_KEY
         sync: false          # optional
+      - key: GOLD_API_KEY
+        sync: false          # optional: daily gold price
+      - key: PUBLIC_SITE_URL
+        sync: false          # your website address, used in links the WhatsApp bot sends
+      - key: WHATSAPP_TOKEN
+        sync: false          # optional: WhatsApp bot (all four WHATSAPP_ values needed)
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        sync: false
+      - key: WHATSAPP_APP_SECRET
+        sync: false
     disk:
       name: rupeeroute-data
       mountPath: /var/data
