@@ -59,6 +59,17 @@
       <table>
         <tr><td><label for="ppfmax">PPF maximum per year</label></td><td><input id="ppfmax" type="number" step="1" name="limits.ppf_max_per_year" value="{{ doc.limits.ppf_max_per_year }}" style="width:140px" required></td></tr>
         <tr><td><label for="scssmax">SCSS maximum</label></td><td><input id="scssmax" type="number" step="1" name="limits.scss_max" value="{{ doc.limits.scss_max }}" style="width:140px" required></td></tr>
+        <tr><td><label for="pomismax">POMIS maximum (single account)</label></td><td><input id="pomismax" type="number" step="1" name="limits.pomis_max" value="{{ doc.limits.pomis_max }}" style="width:140px" required></td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Gold price (24 carat, ₹ per 10 g)</h2>
+      <p class="muted">Add the IBJA benchmark price. Adding a price for a date that already exists replaces it. Latest:
+        {% if doc.gold.history %}{{ doc.gold.history[-1].price }} on {{ doc.gold.history[-1].date }}{% else %}none yet{% endif %}.</p>
+      <table>
+        <tr><td><label for="gdate">Date</label></td><td><input id="gdate" type="date" name="gold.new_date"></td></tr>
+        <tr><td><label for="gprice">Price</label></td><td><input id="gprice" type="number" step="1" min="1000" name="gold.new_price" style="width:140px" placeholder="e.g. 131505"></td></tr>
       </table>
     </section>
 

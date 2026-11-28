@@ -9,6 +9,7 @@ import "@fontsource/noto-sans-devanagari/400.css";
 import "@fontsource/noto-sans-devanagari/600.css";
 import "@fontsource/noto-sans-devanagari/700.css";
 import "./globals.css";
+import AppShell from "@/components/AppShell";
 
 export const metadata: Metadata = {
   title: "RupeeRoute: simple investment plans, no sign-up",
@@ -30,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript>
           <p style={{ padding: 24, fontSize: 22 }}>Please turn on JavaScript, or open this in Chrome, Edge or Firefox.</p>
         </noscript>
-        {children}
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

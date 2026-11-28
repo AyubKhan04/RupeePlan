@@ -30,3 +30,20 @@ export async function fetchPlans(a: Answers, signal?: AbortSignal): Promise<Plan
   if (!res.ok) throw new ApiError(res.status);
   return (await res.json()) as PlanResponse;
 }
+
+export async function postJSON<T>(url: string, body: unknown, signal?: AbortSignal): Promise<T> {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal,
+  });
+  if (!res.ok) throw new ApiError(res.status);
+  return (await res.json()) as T;
+}
+
+export async function getJSON<T>(url: string, signal?: AbortSignal): Promise<T> {
+  const res = await fetch(url, { signal });
+  if (!res.ok) throw new ApiError(res.status);
+  return (await res.json()) as T;
+}

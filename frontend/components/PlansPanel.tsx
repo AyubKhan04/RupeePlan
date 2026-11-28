@@ -2,6 +2,8 @@
 
 import { useI18n } from "@/lib/i18n";
 import type { Answers, PlanResponse } from "@/lib/types";
+import Link from "next/link";
+import { TOOLS } from "@/lib/tools";
 import InflationCheck from "./InflationCheck";
 import PlanCard from "./PlanCard";
 import WhatIf from "./WhatIf";
@@ -108,6 +110,17 @@ export default function PlansPanel({ answers, data, status, onRetry, onChange }:
           </div>
 
           <InflationCheck data={data} years={answers.years ?? 1} />
+
+          {answers.stage && (
+            <nav className="card tools-for-you" aria-labelledby="tfy">
+              <h2 id="tfy">🧰 {t("tools.forYou")}</h2>
+              {TOOLS.filter((x) => x.stages.includes(answers.stage!) && x.id !== "gold").map((x) => (
+                <Link key={x.id} href={x.href}>
+                  {x.icon} {t(`tools.${x.key}.name`)}
+                </Link>
+              ))}
+            </nav>
+          )}
 
           {data.notes.length > 0 && (
             <div className="page-notes">

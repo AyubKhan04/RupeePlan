@@ -45,6 +45,7 @@ FIXED_LABELS = {
     "ppf": "Public Provident Fund (PPF)",
     "nsc": "National Savings Certificate (NSC)",
     "scss": "Senior Citizens Savings Scheme (SCSS)",
+    "pomis": "Post Office Monthly Income Scheme (POMIS)",
     "savings": "Savings account",
 }
 MARKET_LABELS = {
@@ -227,9 +228,20 @@ async def save_rates(request: Request):  # noqa: ANN201
         if any(new_tax[k] != tax[k] for k in new_tax):
             tax.update(new_tax, updated_on=today)
             changed = True
-        limits = {"ppf_max_per_year": int(num("limits.ppf_max_per_year")), "scss_max": int(num("limits.scss_max"))}
+        limits = {
+            "ppf_max_per_year": int(num("limits.ppf_max_per_year")),
+            "scss_max": int(num("limits.scss_max")),
+            "pomis_max": int(num("limits.pomis_max")),
+        }
         if limits != data["limits"]:
             data["limits"] = limits
+            changed = True
+        gold_price = str(form.get("gold.new_price", "")).strip().replace(",", "")
+        if gold_price:
+            point = {"date": str(form.get("gold.new_date", "")).strip() or today, "price": int(num("gold.new_price"))}
+            history = [h for h in data["gold"]["history"] if str(h["date"]) != point["date"]] + [point]
+            data["gold"]["history"] = sorted(history, key=lambda h: str(h["date"]))[-2000:]
+            data["gold"]["updated_on"] = today
             changed = True
         if not changed:
             return _render(request, csrf, current, message="Nothing changed.")

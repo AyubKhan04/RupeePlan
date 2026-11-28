@@ -12,7 +12,7 @@ InvestType = Literal["monthly", "onetime"]
 Answer = Literal["yes", "no", "unsure"]
 TaxBand = Literal["upto12", "12to16", "16to20", "20to24", "above24", "unsure"]
 
-FIXED_KEYS = ("bank_fd", "bank_rd", "po_rd", "ppf", "nsc", "scss", "savings")
+FIXED_KEYS = ("bank_fd", "bank_rd", "po_rd", "ppf", "nsc", "scss", "pomis", "savings")
 MARKET_KEYS = ("index_fund", "flexi_cap", "hybrid_fund", "debt_fund", "gold_fund")
 HORIZONS = ("1", "3", "5", "10")
 
@@ -91,6 +91,20 @@ class Limits(BaseModel):
     model_config = ConfigDict(extra="forbid")
     ppf_max_per_year: int = Field(ge=500, le=10_00_000)
     scss_max: int = Field(ge=1000, le=1_00_00_000)
+    pomis_max: int = Field(default=900000, ge=1000, le=1_00_00_000)
+
+
+class GoldPoint(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    date: date
+    price: int = Field(ge=1000, le=10_00_000, description="₹ per 10 g, 24 carat")
+
+
+class Gold(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    source: str = Field(default="IBJA 24K benchmark per 10 g", max_length=300)
+    updated_on: date = date(2026, 11, 28)
+    history: list[GoldPoint] = Field(default_factory=list, max_length=2000)
 
 
 class TaxRules(BaseModel):
@@ -115,6 +129,7 @@ class RatesDoc(BaseModel):
     inflation: FixedRate
     limits: Limits
     tax: TaxRules = Field(default_factory=TaxRules)
+    gold: Gold = Field(default_factory=Gold)
 
     @field_validator("fixed")
     @classmethod
@@ -129,3 +144,37 @@ class RatesDoc(BaseModel):
         if set(v) != set(MARKET_KEYS):
             raise ValueError(f"Market rates must be exactly {MARKET_KEYS}")
         return v
+
+
+# ---------- Week 4 tools ----------
+
+
+class RetirementRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    corpus: int = Field(ge=10_000, le=100_00_00_000)
+    monthly_need: int | None = Field(default=None, ge=1000, le=1_00_00_000)
+    tax: TaxBand | None = None
+
+
+class RentBuyRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    price: int = Field(ge=1_00_000, le=100_00_00_000)
+    down_pct: float = Field(default=20, ge=0, le=100)
+    loan_rate: float = Field(default=8.5, ge=0, le=25)
+    loan_years: int = Field(default=20, ge=1, le=30)
+    rent: int = Field(ge=500, le=1_00_00_000)
+    years: int = Field(default=15, ge=1, le=30)
+    rent_growth: float = Field(default=5, ge=0, le=20)
+    price_growth: float = Field(default=5, ge=-10, le=20)
+    invest_return: float = Field(default=10, ge=0, le=20)
+
+
+class LoanInvestRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    balance: int = Field(ge=10_000, le=100_00_00_000)
+    loan_rate: float = Field(ge=0, le=36)
+    months_left: int = Field(ge=1, le=360)
+    extra: int = Field(ge=100, le=100_00_00_000)
+    extra_type: Literal["onetime", "monthly"] = "onetime"
+    risk: Literal[0, 1, 2] = 1
+    tax: TaxBand | None = None

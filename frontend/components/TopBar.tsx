@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { LANGUAGES, type LangCode } from "@/lib/languages";
@@ -44,16 +46,27 @@ export default function TopBar({ textSize, onTextSize, contrast, onContrast, onL
   }, [open]);
 
   const current = LANGUAGES.find((l) => l.code === lang)!;
+  const path = usePathname() || "/";
+  const nav = [
+    { href: "/", label: t("menu.plan"), active: path === "/" },
+    { href: "/tools", label: t("menu.tools"), active: path.startsWith("/tools") },
+  ];
 
   return (
     <header className="topbar">
-      <a className="skip-link" href="#plans">{t("top.skip")}</a>
+      <a className="skip-link" href="#main">{t("top.skip")}</a>
       <div className="topbar-inner">
-        <a className="brand" href="/" aria-label="RupeeRoute">
+        <Link className="brand" href="/" aria-label="RupeeRoute">
           <Logo />
           <span className="brand-name">Rupee<span>Route</span></span>
-        </a>
-        <p className="tagline">{t("app.tagline")}</p>
+        </Link>
+        <nav className="mainnav" aria-label={t("menu.main")}>
+          {nav.map((n) => (
+            <Link key={n.href} href={n.href} aria-current={n.active ? "page" : undefined}>
+              {n.label}
+            </Link>
+          ))}
+        </nav>
 
         <div className="tools">
           <div className="size-group" role="group" aria-label={`${t("top.textSmaller")} / ${t("top.textLarger")}`}>

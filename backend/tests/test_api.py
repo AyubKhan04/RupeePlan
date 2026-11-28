@@ -148,3 +148,22 @@ def test_admin_updates_tax_rules(client):
     fields["tax.equity_ltcg"] = "15"
     assert client.post("/admin/rates", data=fields).status_code == 200
     assert client.get("/api/rates").json()["tax"]["equity_ltcg"] == 15
+
+
+def test_tool_endpoints(client):
+    assert client.post("/api/tools/retirement-income", json={"corpus": 2500000, "monthly_need": 20000}).status_code == 200
+    r = client.post("/api/tools/rent-or-buy", json={"price": 8000000, "rent": 25000})
+    assert r.status_code == 200 and r.json()["verdict"] in {"rent", "buy", "close"}
+    r = client.post("/api/tools/loan-or-invest", json={"balance": 1000000, "loan_rate": 9, "months_left": 120, "extra": 100000})
+    assert r.status_code == 200 and r.json()["product"] == "hybrid_fund"
+    assert client.get("/api/tools/gold").json()["status"] == "ok"
+    assert client.post("/api/tools/rent-or-buy", json={"price": 10, "rent": 25000}).status_code == 422
+
+
+def test_admin_adds_gold_price(client):
+    login(client)
+    fields = form_from_page(client.get("/admin").text)
+    fields["gold.new_date"] = "2026-11-27"
+    fields["gold.new_price"] = "133000"
+    assert client.post("/admin/rates", data=fields).status_code == 200
+    assert client.get("/api/tools/gold").json()["latest"] == {"date": "2026-11-27", "price": 133000}

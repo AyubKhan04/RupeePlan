@@ -36,6 +36,11 @@
       "rate": 2.5,
       "source": "Typical large-bank savings account rate",
       "updated_on": "2026-11-28"
+    },
+    "pomis": {
+      "rate": 7.4,
+      "source": "Post Office Monthly Income Scheme, Ministry of Finance notification for Oct to Dec 2026",
+      "updated_on": "2026-10-01"
     }
   },
   "market": {
@@ -177,7 +182,8 @@
   },
   "limits": {
     "ppf_max_per_year": 150000,
-    "scss_max": 3000000
+    "scss_max": 3000000,
+    "pomis_max": 900000
   },
   "tax": {
     "equity_ltcg": 12.5,
@@ -187,5 +193,35 @@
     "cess": 4.0,
     "source": "Income Tax Act as amended by the Finance Act 2025 (new regime)",
     "updated_on": "2026-11-28"
+  },
+  "gold": {
+    "source": "IBJA 24K benchmark per 10 g, as reported by 5paisa and Business Standard",
+    "updated_on": "2026-11-18",
+    "history": [
+      {
+        "date": "2025-11-10",
+        "price": 122010
+      },
+      {
+        "date": "2026-11-04",
+        "price": 141062
+      },
+      {
+        "date": "2026-11-11",
+        "price": 140805
+      },
+      {
+        "date": "2026-11-13",
+        "price": 135884
+      },
+      {
+        "date": "2026-11-17",
+        "price": 134418
+      },
+      {
+        "date": "2026-11-18",
+        "price": 131505
+      }
+    ]
   }
 }

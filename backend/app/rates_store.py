@@ -56,8 +56,19 @@ class RatesStore:
             if self._cache is None:
                 with self._connect() as con:
                     row = con.execute("SELECT data FROM rate_versions ORDER BY id DESC LIMIT 1").fetchone()
-                self._cache = RatesDoc.model_validate_json(row[0])
+                self._cache = RatesDoc.model_validate(self._fill_missing(json.loads(row[0])))
             return self._cache
+
+    def _fill_missing(self, data: dict) -> dict:
+        """Older saved versions may lack items added later; take those from the seed file."""
+        seed = json.loads(self.seed_file.read_text(encoding="utf-8"))
+        for key, value in seed.items():
+            if key not in data:
+                data[key] = value
+            elif isinstance(value, dict) and isinstance(data[key], dict) and key in ("fixed", "market", "limits"):
+                for sub, sub_value in value.items():
+                    data[key].setdefault(sub, sub_value)
+        return data
 
     def save(self, doc: RatesDoc, note: str) -> int:
         with self._lock:
@@ -83,6 +94,6 @@ class RatesStore:
             row = con.execute("SELECT data FROM rate_versions WHERE id = ?", (version_id,)).fetchone()
         if row is None:
             raise KeyError(version_id)
-        doc = RatesDoc.model_validate(json.loads(row[0]))
+        doc = RatesDoc.model_validate(self._fill_missing(json.loads(row[0])))
         self.save(doc, note=f"Restored version {version_id}")
         return doc

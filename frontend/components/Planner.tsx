@@ -2,24 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, fetchPlans, readyForPlans } from "@/lib/api";
-import { I18nProvider, MESSAGES } from "@/lib/i18n";
-import type { LangCode } from "@/lib/languages";
+import { useI18n } from "@/lib/i18n";
 import { applyAnswer, visibleFields } from "@/lib/questions";
 import { load, remove, save } from "@/lib/storage";
 import type { Answers, PlanResponse } from "@/lib/types";
 import PlansPanel from "./PlansPanel";
 import QuestionPanel from "./QuestionPanel";
-import TopBar, { TEXT_SIZES } from "./TopBar";
-
-const DEFAULT_SIZE = 2; // 20px
 type Saved = { answers: Answers; step: number };
 
 export default function Planner() {
-  // Preferences (remembered in this browser).
-  const [lang, setLang] = useState<LangCode>("en");
-  const [textSize, setTextSize] = useState(DEFAULT_SIZE);
-  const [contrast, setContrast] = useState(false);
-  const [showHint, setShowHint] = useState(false);
+  const { m } = useI18n();
 
   // The plan being built.
   const [answers, setAnswers] = useState<Answers>({});
@@ -32,35 +24,12 @@ export default function Planner() {
   const [announce, setAnnounce] = useState("");
   const abortRef = useRef<AbortController | null>(null);
 
-  // Load saved preferences and answers once, in the browser.
+  // Load saved answers once, in the browser.
   useEffect(() => {
-    const savedLang = load<string>("lang", "en");
-    if (savedLang in MESSAGES) setLang(savedLang as LangCode);
-    const size = load<number>("textSize", DEFAULT_SIZE);
-    if (size >= 0 && size < TEXT_SIZES.length) setTextSize(size);
-    setContrast(load<boolean>("contrast", false));
-    setShowHint(!load<boolean>("hintSeen", false));
     const saved = load<Saved | null>("plan", null);
     if (saved && saved.answers && Object.keys(saved.answers).length > 0) setPending(saved);
     setLoaded(true);
   }, []);
-
-  useEffect(() => {
-    document.documentElement.style.fontSize = `${TEXT_SIZES[textSize]}px`;
-    if (loaded) save("textSize", textSize);
-  }, [textSize, loaded]);
-
-  useEffect(() => {
-    if (contrast) document.documentElement.setAttribute("data-contrast", "high");
-    else document.documentElement.removeAttribute("data-contrast");
-    if (loaded) save("contrast", contrast);
-  }, [contrast, loaded]);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    if (loaded) save("lang", lang);
-  }, [lang, loaded]);
-
   // Auto-save answers as the person goes.
   useEffect(() => {
     if (!loaded || pending) return;
@@ -107,7 +76,6 @@ export default function Planner() {
     remove("plan");
   };
 
-  const m = MESSAGES[lang];
   const total = visibleFields(answers).length;
 
   const welcome = pending && (
@@ -139,20 +107,8 @@ export default function Planner() {
   );
 
   return (
-    <I18nProvider lang={lang}>
-      <TopBar
-        textSize={textSize}
-        onTextSize={(i) => setTextSize(Math.max(0, Math.min(TEXT_SIZES.length - 1, i)))}
-        contrast={contrast}
-        onContrast={setContrast}
-        onLang={setLang}
-        showHint={loaded && showHint}
-        onHintSeen={() => {
-          setShowHint(false);
-          save("hintSeen", true);
-        }}
-      />
-      <main className="layout">
+    <>
+      <main className="layout" id="main">
         <QuestionPanel
           answers={answers}
           step={Math.min(step, total)}
@@ -169,13 +125,9 @@ export default function Planner() {
           onChange={(patch) => setAnswers((a) => ({ ...a, ...patch }))}
         />
       </main>
-      <footer className="footer">
-        <span>🔒 {m.footer.privacy}</span>
-        <span>© {new Date().getFullYear()} RupeeRoute</span>
-      </footer>
       <div className="sr-only" aria-live="polite">
         {announce && <span key={announce}>{m.plans.updated}</span>}
       </div>
-    </I18nProvider>
+    </>
   );
 }

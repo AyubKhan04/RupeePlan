@@ -9,15 +9,28 @@ import type { LangCode } from "./languages";
 
 export const MESSAGES: Record<LangCode, Messages> = { en, ta, hi };
 
-type Ctx = { lang: LangCode; m: Messages; t: (path: string, vars?: Record<string, string | number>) => string };
+type Ctx = {
+  lang: LangCode;
+  m: Messages;
+  t: (path: string, vars?: Record<string, string | number>) => string;
+  setLang: (l: LangCode) => void;
+};
 
-const I18nContext = createContext<Ctx>({ lang: "en", m: en, t: (p) => p });
+const I18nContext = createContext<Ctx>({ lang: "en", m: en, t: (p) => p, setLang: () => {} });
 
 function lookup(obj: unknown, path: string): unknown {
   return path.split(".").reduce<unknown>((o, k) => (o && typeof o === "object" ? (o as Record<string, unknown>)[k] : undefined), obj);
 }
 
-export function I18nProvider({ lang, children }: { lang: LangCode; children: React.ReactNode }) {
+export function I18nProvider({
+  lang,
+  setLang = () => {},
+  children,
+}: {
+  lang: LangCode;
+  setLang?: (l: LangCode) => void;
+  children: React.ReactNode;
+}) {
   const m = MESSAGES[lang];
   const t = useCallback(
     (path: string, vars?: Record<string, string | number>) => {
@@ -26,7 +39,7 @@ export function I18nProvider({ lang, children }: { lang: LangCode; children: Rea
     },
     [m],
   );
-  const value = useMemo(() => ({ lang, m, t }), [lang, m, t]);
+  const value = useMemo(() => ({ lang, m, t, setLang }), [lang, m, t, setLang]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
