@@ -40,3 +40,43 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  browsers:
+    name: Pages in ${{ matrix.browser }}
+    needs: [maths-tests, website]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Start the API
+        working-directory: backend
+        run: |
+          pip install -r requirements.txt
+          RATES_DB_PATH=$RUNNER_TEMP/rr.db nohup uvicorn app.main:app --port 8000 > $RUNNER_TEMP/api.log 2>&1 &
+      - name: Build and start the website
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+          nohup npx next start -p 3000 > $RUNNER_TEMP/web.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf localhost:3000/api/health && break; sleep 2; done
+      - name: Install ${{ matrix.browser }}
+        working-directory: frontend
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Check every page
+        working-directory: frontend
+        run: BROWSER=${{ matrix.browser }} npm run check:pages
+      - name: Server logs
+        if: failure()
+        run: tail -50 $RUNNER_TEMP/api.log $RUNNER_TEMP/web.log

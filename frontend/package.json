@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start -p 3000",
     "typecheck": "tsc --noEmit",
-    "test": "node --test --experimental-strip-types lib/format.test.ts lib/questions.test.ts lib/planfile.test.ts lib/travel.test.ts lib/translit.test.ts lib/messages.test.ts"
+    "test": "node --test --experimental-strip-types lib/format.test.ts lib/questions.test.ts lib/planfile.test.ts lib/travel.test.ts lib/translit.test.ts lib/messages.test.ts",
+    "check:pages": "node e2e/pages.mjs"
   },
   "dependencies": {
     "@fontsource/noto-sans": "5.2.7",
@@ -26,6 +27,7 @@
     "@types/node": "22.10.2",
     "@types/react": "19.1.17",
     "@types/react-dom": "19.1.11",
+    "playwright": "1.63.0",
     "typescript": "5.7.2"
   }
 }

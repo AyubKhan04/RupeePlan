@@ -762,3 +762,14 @@ html[data-contrast="high"] .lang-suggest { border: 2px solid var(--line); }
   .tour { inset: auto 0.8rem 0.8rem 0.8rem; width: auto; }
 }
 @media print { .tour, .lang-suggest, .mic-wrap, .translit-toggle, .read-aloud { display: none !important; } }
+
+/* ---------- Week 8: long words in Tamil / Malayalam on small phones ---------- */
+/* Some words (e.g. compound finance terms) are wider than a 360px screen; let them wrap instead of
+   pushing the page sideways. Grid and flex children may shrink below their content so tables scroll inside. */
+h1, h2, h3, .term, .sub-title, .simple, label, legend { overflow-wrap: anywhere; }
+p, li, dd, td, th { overflow-wrap: anywhere; }
+.how-grid > *, .tools-grid > *, .card, .card > *, .terms > *, .tool-layout > *, .table-wrap { min-width: 0; }
+table.simple th, table.simple td, .data-table th, .data-table td { word-break: break-word; }
+@media (max-width: 480px) { table.simple { table-layout: fixed; } }
+/* Buttons with long labels (Tamil, Malayalam) wrap onto two lines rather than run off a small phone. */
+.row > .btn, .btn { max-width: 100%; overflow-wrap: anywhere; text-align: center; }

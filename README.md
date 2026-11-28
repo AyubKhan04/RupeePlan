@@ -10,7 +10,7 @@ one line, and which plan fits you best.
 
 > For education only. Not personalised investment advice. Consult a SEBI-registered adviser before investing.
 
-Built week by week from the project plan. Weeks 1 to 7 are done (see Progress below).
+Built week by week from the project plan. Weeks 1 to 8 are done (see Progress below).
 
 ![RupeeRoute: questions on the left, three plans on the right](docs/screenshot.png)
 
@@ -93,7 +93,10 @@ TypeScript makes sure every language file has every key.
   type Indian-language words in English letters, a 3-step first-visit tour, an offer to switch language when you type in one,
   a save-for-this-trip calculator (RD or savings), and 6 more languages: Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati
   (drafts that need native-speaker review). Languages load only when chosen, so the page stays small.
-- **Next:** Week 8 browser and speed checks.
+- **Week 8:** every page checked in all 9 languages at phone, tablet and desktop sizes, with a plan and a trip filled in
+  (`npm run check:pages`, run by GitHub in Chrome, Firefox and Safari's engine on each push). Long Tamil and Malayalam words
+  now wrap on small phones. On a slow connection with a slow PC, pages show in about 0.6 s and weigh 270 to 400 KB.
+- **Next:** the Later items from the plan.
 
 ## Optional AI (scam checker)
 

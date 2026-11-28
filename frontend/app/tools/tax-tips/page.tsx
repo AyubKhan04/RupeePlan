@@ -29,6 +29,7 @@ export default function TaxTips() {
         )}
         <section className="card result">
           <h2>{t("tools.taxtips.tableTitle")}</h2>
+          <div className="table-wrap">
           <table className="simple">
             <thead>
               <tr><th scope="col">{t("tools.taxtips.product")}</th><th scope="col">{t("tools.taxtips.howTaxed")}</th></tr>
@@ -42,6 +43,7 @@ export default function TaxTips() {
               ))}
             </tbody>
           </table>
+          </div>
         </section>
         <section className="card result">
           <h2>{t("tools.taxtips.regimeTitle")}</h2>
