@@ -9,6 +9,7 @@ import { useI18n } from "@/lib/i18n";
 import { headline, loadSaved, queueOpen, storeSaved } from "@/lib/myplans";
 import { cleanName, readPlanFile, sanitizeAnswers, type SavedPlan } from "@/lib/planfile";
 import { track } from "@/lib/track";
+import SyncCard from "@/components/SyncCard";
 import type { Answers, PlanResponse } from "@/lib/types";
 
 export default function MyPlansPage() {
@@ -187,6 +188,7 @@ export default function MyPlansPage() {
         </section>
 
         <aside className="myplans-side">
+          <SyncCard onChange={setList} />
           <form
             className="card"
             onSubmit={(e) => {

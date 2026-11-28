@@ -781,3 +781,11 @@ table.simple th, table.simple td, .data-table th, .data-table td { word-break: b
 [dir="rtl"] .arrow, [dir="rtl"] .icon-flip { transform: scaleX(-1); }
 /* Numbers, amounts and inputs read left to right even inside Urdu text. */
 [dir="rtl"] input[type="number"], [dir="rtl"] input[inputmode="numeric"], [dir="rtl"] input[inputmode="decimal"] { direction: ltr; text-align: end; }
+
+/* Later: optional phone sign-in and live fares */
+.sync-card .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.6rem 0; }
+.sync-card .text-input { flex: 1 1 10rem; min-width: 0; }
+.sync-card select.text-input { flex: 0 0 5rem; }
+.ok-note { color: var(--safe); font-weight: 600; margin: 0.6rem 0 0; }
+.btn.quiet.danger { background: transparent; border-color: transparent; color: var(--bad); margin-top: 0.8rem; }
+.live-pill { display: inline-block; margin-inline-start: 0.4rem; font-size: 0.7rem; font-weight: 700; color: var(--safe); white-space: nowrap; }

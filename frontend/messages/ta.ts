@@ -1,11 +1,13 @@
 // தமிழ் (Tamil). Draft translation: needs native-speaker review of the
 // finance terms and the disclaimer before launch (plan section 6).
 import type { Messages } from "./en.ts";
+import { ta9 } from "./later/ta.ts";
 import { ta5 } from "./week5/ta.ts";
 import { ta6 } from "./week6/ta.ts";
 import { ta7 } from "./week7/ta.ts";
 
 export const ta: Messages = {
+  ...ta9,
   ...ta5,
   ...ta6,
   ...ta7,

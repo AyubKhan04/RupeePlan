@@ -1,8 +1,10 @@
 // मराठी (Marathi). Draft translation (rollout stage 2): needs native-speaker review of the
 // finance terms, the disclaimer and the legal pages before launch (plan section 6).
 import type { Messages } from "./en.ts";
+import { mr9 } from "./later/mr.ts";
 
 export const mr: Messages = {
+  ...mr9,
   menu5: {
     saved: "जतन केलेल्या योजना",
     scam: "फसवणूक तपासणी",

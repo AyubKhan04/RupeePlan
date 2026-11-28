@@ -76,3 +76,14 @@ export function fill(template: string, vars: Record<string, string | number>): s
     return /^-?₹/.test(v) ? `\u200E${v}` : v;
   });
 }
+
+/** "15 Jan" in the reader's language, from "2027-01-15". */
+export function shortDate(iso: string, lang: string): string {
+  const d = new Date(`${iso}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return iso;
+  try {
+    return d.toLocaleDateString(lang === "en" ? "en-IN" : `${lang}-IN`, { day: "numeric", month: "short" });
+  } catch {
+    return iso;
+  }
+}

@@ -1,8 +1,10 @@
 // ಕನ್ನಡ (Kannada). Draft translation (rollout stage 2): needs native-speaker review of the
 // finance terms, the disclaimer and the legal pages before launch (plan section 6).
 import type { Messages } from "./en.ts";
+import { kn9 } from "./later/kn.ts";
 
 export const kn: Messages = {
+  ...kn9,
   menu5: {
     saved: "ಉಳಿಸಿದ ಯೋಜನೆಗಳು",
     scam: "ವಂಚನೆ ಪರಿಶೀಲನೆ",

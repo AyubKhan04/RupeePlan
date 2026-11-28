@@ -2,8 +2,10 @@
 // finance terms, the disclaimer and the legal pages before launch (plan section 6).
 // Written right to left; the page sets dir="rtl" for this language.
 import type { Messages } from "./en.ts";
+import { ur9 } from "./later/ur.ts";
 
 export const ur: Messages = {
+  ...ur9,
   menu5: {
     saved: "محفوظ پلان",
     scam: "دھوکہ جانچ",

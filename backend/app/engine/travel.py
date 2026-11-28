@@ -8,6 +8,7 @@ trip booked a few weeks ahead. Live prices come later.
 from __future__ import annotations
 
 import math
+from concurrent.futures import ThreadPoolExecutor
 
 from ..travel_schemas import City, Fares, TravelDoc, TripRequest
 
@@ -92,6 +93,7 @@ def leg_options(frm: City, to: City, level: str, people: int, fares: Fares, fare
             "per_person": round10(fare + transfer + fares.booking_fee_flight),
             "hours": round(straight / fares.flight_kmph + fares.flight_overhead_hours + transfer_km / 40, 1),
             "km": round(straight),
+            "air_fare": round10(fare),
         })
     return _pick(opts, level)
 
@@ -105,7 +107,24 @@ def _pick(opts: list[dict], level: str) -> list[dict]:
     return sorted(opts, key=lambda o: o["per_person"])
 
 
-def plan_trip(req: TripRequest, doc: TravelDoc) -> dict:
+def apply_live_fares(legs_opts: list[tuple[str, str, list[dict]]], month: int, level: str, live_fare) -> None:  # noqa: ANN001
+    """Swap the estimated air fare for a live one where the provider has it (fetched in parallel)."""
+    wanted = [(a, b, o) for a, b, opts in legs_opts for o in opts if o["mode"] == "flight"]
+    if not wanted:
+        return
+    with ThreadPoolExecutor(max_workers=min(6, len(wanted))) as pool:
+        found = list(pool.map(lambda w: live_fare(w[0], w[1], month), wanted))
+    for (_, _, o), live in zip(wanted, found):
+        if live:
+            o["per_person"] = round10(o["per_person"] - o["air_fare"] + live["fare"])
+            o["air_fare"] = live["fare"]
+            o["live"] = {"date": live["date"], "source": live["source"]}
+    for _, _, opts in legs_opts:
+        opts[:] = _pick(opts, level)
+
+
+def plan_trip(req: TripRequest, doc: TravelDoc, live_fare=None) -> dict:  # noqa: ANN001
+    """live_fare(from_id, to_id, month) -> {"fare", "date", "source"} or None, when live prices are on."""
     cities = doc.cities
     for cid in [req.origin] + [s.city for s in req.stops]:
         if cid not in cities:
@@ -119,11 +138,15 @@ def plan_trip(req: TripRequest, doc: TravelDoc) -> dict:
     # ---- getting there, between places, and back home
     route = [req.origin] + [s.city for s in req.stops] + [req.origin]
     legs = []
+    all_opts = []
     for i in range(len(route) - 1):
         a, b = cities[route[i]], cities[route[i + 1]]
         # Fares rise when either end is in its busy season.
         busy = season(a, req.month) == "peak" or season(b, req.month) == "peak"
-        opts = leg_options(a, b, level, people, f, c.peak_stay_multiplier if busy else 1.0)
+        all_opts.append((route[i], route[i + 1], leg_options(a, b, level, people, f, c.peak_stay_multiplier if busy else 1.0)))
+    if live_fare:
+        apply_live_fares(all_opts, req.month, level, live_fare)
+    for i, (_, _, opts) in enumerate(all_opts):
         chosen = next((o for o in opts if o.get("recommended")), None)
         legs.append({
             "from": route[i], "to": route[i + 1], "options": opts,

@@ -1,8 +1,10 @@
 // ଓଡ଼ିଆ (Odia). Draft translation (rollout stage 3): needs native-speaker review of the
 // finance terms, the disclaimer and the legal pages before launch (plan section 6).
 import type { Messages } from "./en.ts";
+import { or9 } from "./later/or.ts";
 
 export const or: Messages = {
+  ...or9,
   menu5: {
     saved: "ସଞ୍ଚିତ ଯୋଜନା",
     scam: "ଠକେଇ ଯାଞ୍ଚ",

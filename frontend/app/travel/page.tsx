@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { ApiError, getJSON, postJSON } from "@/lib/api";
-import { formatINR, formatShort } from "@/lib/format";
+import { formatINR, formatShort, shortDate } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 import { whatsappLink } from "@/lib/planfile";
 import { load, save } from "@/lib/storage";
@@ -253,7 +253,10 @@ export default function TravelPage() {
                               {o.class && <span className="small-note"> · {t(`travel.classes.${o.class}`)}</span>}
                               {o.recommended && <span className="best-pill">★ {t("travel.best")}</span>}
                             </span>
-                            <span className="num">{t("travel.eachWay", { amount: money(o.per_person) })}</span>
+                            <span className="num">
+                              {t("travel.eachWay", { amount: money(o.per_person) })}
+                              {o.live && <span className="live-pill"> {t("later.liveFare", { date: shortDate(o.live.date, lang) })}</span>}
+                            </span>
                             <span className="small-note">{t("travel.hours", { h: o.hours })}{o.connect_km ? ` · ${t("travel.connect", { km: o.connect_km })}` : ""}</span>
                           </li>
                         ))}

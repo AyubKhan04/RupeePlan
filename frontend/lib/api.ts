@@ -47,3 +47,14 @@ export async function getJSON<T>(url: string, signal?: AbortSignal): Promise<T> 
   if (!res.ok) throw new ApiError(res.status);
   return (await res.json()) as T;
 }
+
+/** PUT or DELETE with a JSON body (same-origin, so the sign-in cookie goes along). */
+export async function sendJSON<T>(method: "PUT" | "DELETE", url: string, body?: unknown): Promise<T> {
+  const res = await fetch(url, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (!res.ok) throw new ApiError(res.status);
+  return (await res.json()) as T;
+}

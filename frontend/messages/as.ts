@@ -1,8 +1,10 @@
 // অসমীয়া (Assamese). Draft translation (rollout stage 3): needs native-speaker review of the
 // finance terms, the disclaimer and the legal pages before launch (plan section 6).
 import type { Messages } from "./en.ts";
+import { as9 } from "./later/as.ts";
 
 export const as: Messages = {
+  ...as9,
   menu5: {
     saved: "সংৰক্ষিত পৰিকল্পনা",
     scam: "প্ৰতাৰণা পৰীক্ষা",

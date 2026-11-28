@@ -1,11 +1,13 @@
 // हिन्दी (Hindi). Draft translation: needs native-speaker review of the
 // finance terms and the disclaimer before launch (plan section 6).
 import type { Messages } from "./en.ts";
+import { hi9 } from "./later/hi.ts";
 import { hi5 } from "./week5/hi.ts";
 import { hi6 } from "./week6/hi.ts";
 import { hi7 } from "./week7/hi.ts";
 
 export const hi: Messages = {
+  ...hi9,
   ...hi5,
   ...hi6,
   ...hi7,

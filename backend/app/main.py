@@ -11,7 +11,7 @@ from fastapi import FastAPI, File, Form, HTTPException, Request, Response, Uploa
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import ValidationError
 
-from . import admin, ai, gold_feed, voice, whatsapp
+from . import account, admin, ai, gold_feed, live_fares, voice, whatsapp
 from .app_store import EVENT_NAMES, AppStore
 from .engine import scam, tools
 from .engine.planner import build_all, solve_goal
@@ -50,6 +50,7 @@ def create_app(store: RatesStore | None = None, app_store: AppStore | None = Non
     app.state.rates_store = store or RatesStore()
     app.state.app_store = app_store or AppStore(app.state.rates_store.db_path)
     app.state.travel_store = travel_store or TravelStore(app.state.rates_store.db_path)
+    app.state.account_store = account.AccountStore(app.state.rates_store.db_path)
     app.state.plan_limiter = SlidingWindowLimiter(limit=PLAN_REQUESTS_PER_MINUTE, window=60)
     app.state.code_create_limiter = SlidingWindowLimiter(limit=20, window=60 * 60)
     app.state.code_lookup_limiter = SlidingWindowLimiter(limit=30, window=60)
@@ -65,6 +66,7 @@ def create_app(store: RatesStore | None = None, app_store: AppStore | None = Non
 
     if store is None:  # the real server, not a test
         gold_feed.start(app.state.rates_store)
+        account.start_reminders(app.state.account_store)
 
     @app.get("/api/health")
     def health() -> dict:
@@ -199,7 +201,8 @@ def create_app(store: RatesStore | None = None, app_store: AppStore | None = Non
     def travel_plan(req: TripRequest, request: Request) -> dict:
         limited(request)
         try:
-            return travel.plan_trip(req, request.app.state.travel_store.current())
+            live = live_fares.live_fare if live_fares.enabled() else None
+            return travel.plan_trip(req, request.app.state.travel_store.current(), live_fare=live)
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
 
@@ -261,6 +264,7 @@ def create_app(store: RatesStore | None = None, app_store: AppStore | None = Non
 
     app.include_router(admin.router)
     app.include_router(whatsapp.router)
+    app.include_router(account.router)
     return app
 
 

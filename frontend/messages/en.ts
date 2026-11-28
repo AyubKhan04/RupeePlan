@@ -4,11 +4,13 @@
 import { en5 } from "./week5/en.ts";
 import { en6 } from "./week6/en.ts";
 import { en7 } from "./week7/en.ts";
+import { en9 } from "./later/en.ts";
 
 export const en = {
   ...en5,
   ...en6,
   ...en7,
+  ...en9,
   app: {
     name: "RupeeRoute",
     tagline: "Clear investment plans in plain words. No sign-up.",

@@ -1,8 +1,10 @@
 // ગુજરાતી (Gujarati). Draft translation (rollout stage 2): needs native-speaker review of the
 // finance terms, the disclaimer and the legal pages before launch (plan section 6).
 import type { Messages } from "./en.ts";
+import { gu9 } from "./later/gu.ts";
 
 export const gu: Messages = {
+  ...gu9,
   menu5: {
     saved: "સાચવેલી યોજનાઓ",
     scam: "છેતરપિંડી તપાસ",

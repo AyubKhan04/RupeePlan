@@ -1,8 +1,10 @@
 // తెలుగు (Telugu). Draft translation (rollout stage 2): needs native-speaker review of the
 // finance terms, the disclaimer and the legal pages before launch (plan section 6).
 import type { Messages } from "./en.ts";
+import { te9 } from "./later/te.ts";
 
 export const te: Messages = {
+  ...te9,
   menu5: {
     saved: "సేవ్ చేసిన ప్లాన్లు",
     scam: "మోసం తనిఖీ",

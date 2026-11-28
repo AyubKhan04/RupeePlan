@@ -40,6 +40,18 @@ services:
         sync: false
       - key: WHATSAPP_APP_SECRET
         sync: false
+      - key: ACCOUNT_HASH_SECRET
+        generateValue: true  # hashes phone numbers for the optional login; never change it
+      - key: SMS_PROVIDER
+        sync: false          # optional: "msg91" to switch on phone login
+      - key: MSG91_AUTH_KEY
+        sync: false
+      - key: MSG91_OTP_TEMPLATE_ID
+        sync: false
+      - key: MSG91_REMINDER_TEMPLATE_ID
+        sync: false
+      - key: DUFFEL_ACCESS_TOKEN
+        sync: false          # optional: live flight fares
     disk:
       name: rupeeroute-data
       mountPath: /var/data

@@ -1,8 +1,10 @@
 // മലയാളം (Malayalam). Draft translation (rollout stage 2): needs native-speaker review of the
 // finance terms, the disclaimer and the legal pages before launch (plan section 6).
 import type { Messages } from "./en.ts";
+import { ml9 } from "./later/ml.ts";
 
 export const ml: Messages = {
+  ...ml9,
   menu5: {
     saved: "സേവ് ചെയ്ത പ്ലാനുകൾ",
     scam: "തട്ടിപ്പ് പരിശോധന",

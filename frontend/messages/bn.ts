@@ -1,8 +1,10 @@
 // বাংলা (Bengali). Draft translation (rollout stage 2): needs native-speaker review of the
 // finance terms, the disclaimer and the legal pages before launch (plan section 6).
 import type { Messages } from "./en.ts";
+import { bn9 } from "./later/bn.ts";
 
 export const bn: Messages = {
+  ...bn9,
   menu5: {
     saved: "সংরক্ষিত পরিকল্পনা",
     scam: "প্রতারণা যাচাই",

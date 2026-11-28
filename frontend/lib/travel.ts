@@ -19,6 +19,8 @@ export interface LegOption {
   km: number;
   connect_km?: number;
   recommended: boolean;
+  /** Set when the fare came from a live price service instead of our estimate. */
+  live?: { date: string; source: string };
 }
 
 export interface TripResult {

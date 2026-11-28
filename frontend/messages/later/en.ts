@@ -1,0 +1,35 @@
+// Later items (English): optional phone sign-in with plan sync and reminders, live fares.
+
+export const en9 = {
+  sync: {
+    title: "Your plans on every device (optional)",
+    intro: "Sign in with your mobile number to open your saved plans on any computer or phone. We keep only a coded form of your number and your plans, never PAN, Aadhaar or bank details.",
+    phone: "Mobile number",
+    sendCode: "Send code",
+    code: "6-digit code from the SMS",
+    verify: "Sign in",
+    changeNumber: "Use another number",
+    signedIn: "Signed in as {phone}. Your plans are kept in sync.",
+    syncNow: "Sync now",
+    synced: "Plans synced.",
+    logout: "Sign out",
+    remindTitle: "Monthly reminder by SMS",
+    remindHelp: "Get a short SMS on this day each month to remind you to invest. Type your number again to turn it on. We keep the number only while reminders are on.",
+    remindDay: "Day of the month",
+    remindOn: "Turn on reminder",
+    remindOff: "Turn off",
+    remindSet: "Reminder on: day {day} of every month.",
+    remindOffDone: "Reminder turned off.",
+    deleteAll: "Delete my data",
+    deleteConfirm: "Delete your synced plans and number from our server? Plans in this browser stay.",
+    deleted: "Your data was deleted from our server.",
+    badPhone: "Please type a 10-digit Indian mobile number (the one you signed in with).",
+    badCode: "Wrong or expired code. Please try again.",
+    error: "That didn't work. Please try again.",
+    tooMany: "Too many codes. Please try again in an hour.",
+  },
+  later: {
+    liveFare: "Live fare for {date}",
+    privacyLogin: "If you choose to sign in with your mobile number (optional), we keep a coded form of the number and your saved plans so you can open them on other devices. The number itself is kept only while monthly SMS reminders are on. “Delete my data” on the Saved plans page removes everything, straight away.",
+  },
+};

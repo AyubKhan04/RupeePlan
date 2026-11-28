@@ -1,8 +1,10 @@
 // ਪੰਜਾਬੀ (Punjabi, Gurmukhi). Draft translation (rollout stage 3): needs native-speaker review of the
 // finance terms, the disclaimer and the legal pages before launch (plan section 6).
 import type { Messages } from "./en.ts";
+import { pa9 } from "./later/pa.ts";
 
 export const pa: Messages = {
+  ...pa9,
   menu5: {
     saved: "ਸੰਭਾਲੀਆਂ ਯੋਜਨਾਵਾਂ",
     scam: "ਧੋਖਾਧੜੀ ਜਾਂਚ",
