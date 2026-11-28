@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}RupeeRoute admin · Feedback and usage{% endblock %}
+{% block body %}
+<header>
+  <b>RupeeRoute admin · Feedback and usage</b>
+  <nav style="display:flex;gap:16px;align-items:center">
+    <a href="/admin" style="color:#fff">Rates</a>
+    <form method="post" action="/admin/logout"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button class="ghost" type="submit">Sign out</button></form>
+  </nav>
+</header>
+<main>
+  <p class="muted">No names, phone numbers or IP addresses are stored. Usage is a daily count per action.</p>
+
+  <section>
+    <h2>Usage, last 30 days</h2>
+    {% if usage.totals %}
+    <table>
+      <tr><th>Action</th><th>Count</th></tr>
+      {% for row in usage.totals %}<tr><td>{{ row.name }}</td><td>{{ row.count }}</td></tr>{% endfor %}
+    </table>
+    <h2 style="margin-top:20px">Per day</h2>
+    <table>
+      <tr><th>Day</th><th>All actions</th></tr>
+      {% for row in usage.daily %}<tr><td>{{ row.day }}</td><td>{{ row.count }}</td></tr>{% endfor %}
+    </table>
+    {% else %}<p class="muted">Nothing yet.</p>{% endif %}
+  </section>
+
+  <section>
+    <h2>Helpful or not, by page</h2>
+    {% if summary %}
+    <table>
+      <tr><th>Page</th><th>👍 Yes</th><th>👎 No</th></tr>
+      {% for row in summary %}<tr><td>{{ row.page }}</td><td>{{ row.up }}</td><td>{{ row.down }}</td></tr>{% endfor %}
+    </table>
+    {% else %}<p class="muted">No feedback yet.</p>{% endif %}
+  </section>
+
+  <section>
+    <h2>Latest comments</h2>
+    {% set with_comments = feedback | selectattr("comment") | list %}
+    {% if with_comments %}
+    <table>
+      <tr><th>When (UTC)</th><th>Page</th><th>Vote</th><th>Language</th><th>Comment</th></tr>
+      {% for f in with_comments %}
+      <tr><td class="muted">{{ f.created_at }}</td><td>{{ f.page }}</td><td>{{ "👍" if f.vote == 1 else "👎" }}</td><td>{{ f.lang }}</td><td>{{ f.comment }}</td></tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="muted">No comments yet.</p>{% endif %}
+  </section>
+</main>
+{% endblock %}

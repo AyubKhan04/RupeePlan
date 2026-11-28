@@ -1,8 +1,10 @@
 // हिन्दी (Hindi). Draft translation: needs native-speaker review of the
 // finance terms and the disclaimer before launch (plan section 6).
 import type { Messages } from "./en";
+import { hi5 } from "./week5/hi";
 
 export const hi: Messages = {
+  ...hi5,
   app: {
     name: "RupeeRoute",
     tagline: "आसान शब्दों में साफ़ निवेश योजनाएँ। कोई साइन-अप नहीं।",

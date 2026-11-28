@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { LANGUAGES, type LangCode } from "@/lib/languages";
+import { track } from "@/lib/track";
 import Logo from "./Logo";
 
 export const TEXT_SIZES = [16, 18, 20, 22, 24, 26];
@@ -49,7 +50,9 @@ export default function TopBar({ textSize, onTextSize, contrast, onContrast, onL
   const path = usePathname() || "/";
   const nav = [
     { href: "/", label: t("menu.plan"), active: path === "/" },
+    { href: "/my-plans", label: t("menu5.saved"), active: path.startsWith("/my-plans") },
     { href: "/tools", label: t("menu.tools"), active: path.startsWith("/tools") },
+    { href: "/scam-check", label: t("menu5.scam"), active: path.startsWith("/scam-check") },
   ];
 
   return (
@@ -119,6 +122,7 @@ export default function TopBar({ textSize, onTextSize, contrast, onContrast, onL
                     aria-current={l.code === lang}
                     onClick={() => {
                       onLang(l.code as LangCode);
+                      track("language_changed");
                       setOpen(false);
                       btnRef.current?.focus();
                     }}

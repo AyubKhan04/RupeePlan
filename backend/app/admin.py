@@ -268,3 +268,17 @@ def restore(request: Request, version_id: int, csrf_token: str = Form("")):  # n
     except KeyError:
         return _render(request, csrf, _store(request).current(), error="That version doesn't exist.", status=404)
     return _render(request, csrf, doc, message=f"Restored version {version_id}.")
+
+
+@router.get("/insights", response_class=HTMLResponse)
+def insights(request: Request):  # noqa: ANN201
+    """Feedback and anonymous usage counts. Read only."""
+    if admin_password() is None:
+        return _disabled()
+    csrf = _require(request)
+    st = request.app.state.app_store
+    return templates.TemplateResponse(
+        request,
+        "insights.html",
+        {"csrf": csrf, "feedback": st.feedback(), "summary": st.feedback_summary(), "usage": st.usage(30)},
+    )

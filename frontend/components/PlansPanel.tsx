@@ -4,7 +4,9 @@ import { useI18n } from "@/lib/i18n";
 import type { Answers, PlanResponse } from "@/lib/types";
 import Link from "next/link";
 import { TOOLS } from "@/lib/tools";
+import AskBank from "./AskBank";
 import InflationCheck from "./InflationCheck";
+import PlanActions from "./PlanActions";
 import PlanCard from "./PlanCard";
 import WhatIf from "./WhatIf";
 
@@ -110,6 +112,9 @@ export default function PlansPanel({ answers, data, status, onRetry, onChange }:
           </div>
 
           <InflationCheck data={data} years={answers.years ?? 1} />
+
+          <PlanActions answers={answers} data={data} />
+          <AskBank data={data} />
 
           {answers.stage && (
             <nav className="card tools-for-you" aria-labelledby="tfy">

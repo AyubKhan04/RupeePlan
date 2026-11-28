@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ApiError, fetchPlans, readyForPlans } from "@/lib/api";
+import { ApiError, fetchPlans, getJSON, readyForPlans } from "@/lib/api";
+import { sanitizeAnswers } from "@/lib/planfile";
+import { track } from "@/lib/track";
 import { useI18n } from "@/lib/i18n";
 import { applyAnswer, visibleFields } from "@/lib/questions";
 import { load, remove, save } from "@/lib/storage";
@@ -22,10 +24,40 @@ export default function Planner() {
   const [data, setData] = useState<PlanResponse | null>(null);
   const [status, setStatus] = useState<"idle" | "loading" | "ready" | "error" | "limited">("idle");
   const [announce, setAnnounce] = useState("");
+  const [codeError, setCodeError] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
-  // Load saved answers once, in the browser.
+  const openAnswers = (a: Answers) => {
+    setAnswers(a);
+    setStep(visibleFields(a).length);
+    setPending(null);
+  };
+
+  // Load saved answers once, in the browser. A plan code in the address (?code=RR-XXXXXX)
+  // or a plan opened from Saved plans takes the place of the "welcome back" offer.
   useEffect(() => {
+    const queued = sanitizeAnswers(load<unknown>("openPlan", null));
+    remove("openPlan");
+    const code = new URLSearchParams(window.location.search).get("code");
+    if (queued) {
+      openAnswers(queued);
+      setLoaded(true);
+      return;
+    }
+    if (code && code.length <= 20) {
+      window.history.replaceState(null, "", window.location.pathname);
+      getJSON<{ data: unknown }>(`/api/plan-codes/${encodeURIComponent(code)}`)
+        .then((r) => {
+          const a = sanitizeAnswers(r.data);
+          if (a) {
+            openAnswers(a);
+            track("plan_code_opened");
+          }
+        })
+        .catch(() => setCodeError(true))
+        .finally(() => setLoaded(true));
+      return;
+    }
     const saved = load<Saved | null>("plan", null);
     if (saved && saved.answers && Object.keys(saved.answers).length > 0) setPending(saved);
     setLoaded(true);
@@ -50,6 +82,7 @@ export default function Planner() {
       const res = await fetchPlans(a, ctrl.signal);
       setData(res);
       setStatus("ready");
+      track(a.mode === "goal" ? "goal_shown" : "plan_shown", true);
       setAnnounce(String(Date.now()));
     } catch (e) {
       if ((e as Error).name === "AbortError") return;
@@ -78,7 +111,12 @@ export default function Planner() {
 
   const total = visibleFields(answers).length;
 
-  const welcome = pending && (
+  const welcome = codeError ? (
+    <div className="welcome" role="alert">
+      <p>{m.myplans.codeNotFound}</p>
+      <button className="btn secondary" onClick={() => setCodeError(false)}>OK</button>
+    </div>
+  ) : pending && (
     <div className="welcome" role="region" aria-label={m.welcome.title}>
       <h2>{m.welcome.title}</h2>
       <p>{m.welcome.body}</p>

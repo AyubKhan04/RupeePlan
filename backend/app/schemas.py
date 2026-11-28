@@ -178,3 +178,49 @@ class LoanInvestRequest(BaseModel):
     extra_type: Literal["onetime", "monthly"] = "onetime"
     risk: Literal[0, 1, 2] = 1
     tax: TaxBand | None = None
+
+
+# ---------- Week 5: scam check, plan codes, feedback, usage counts ----------
+
+class ScamCheckRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    text: str = Field(min_length=5, max_length=5000)
+    lang: str = Field(default="en", pattern=r"^[a-z]{2,3}$")
+    use_ai: bool = True
+
+
+class SavedAnswers(BaseModel):
+    """Only the choices made in the planner. Nothing that identifies a person."""
+
+    model_config = ConfigDict(extra="forbid")
+    mode: Literal["invest", "goal"] | None = None
+    stage: Stage | None = None
+    emergency_fund: Answer | None = None
+    health_insurance: Answer | None = None
+    term_insurance: Answer | None = None
+    invest_type: InvestType | None = None
+    amount: int | None = Field(default=None, ge=100, le=10_00_00_000)
+    years: int | None = Field(default=None, ge=1, le=30)
+    risk: Literal[0, 1, 2] | None = None
+    tax: TaxBand | None = None
+    goal: Literal["bike", "laptop", "education", "home", "trip", "wedding", "other"] | None = None
+    target: int | None = Field(default=None, ge=1000, le=100_00_00_000)
+
+
+class PlanCodeRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["plan"] = "plan"
+    data: SavedAnswers
+
+
+class FeedbackRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    page: str = Field(pattern=r"^/[a-z0-9/\-]{0,60}$")
+    vote: Literal[1, -1]
+    comment: str = Field(default="", max_length=500)
+    lang: str = Field(default="en", pattern=r"^[a-z]{2,3}$")
+
+
+class EventRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: str = Field(max_length=40)

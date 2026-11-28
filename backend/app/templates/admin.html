@@ -2,7 +2,10 @@
 {% block body %}
 <header>
   <b>RupeeRoute admin · Rates</b>
-  <form method="post" action="/admin/logout"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button class="ghost" type="submit">Sign out</button></form>
+  <nav style="display:flex;gap:16px;align-items:center">
+    <a href="/admin/insights" style="color:#fff">Feedback and usage</a>
+    <form method="post" action="/admin/logout"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button class="ghost" type="submit">Sign out</button></form>
+  </nav>
 </header>
 <main>
   {% if message %}<p class="msg ok" role="status">{{ message }}</p>{% endif %}

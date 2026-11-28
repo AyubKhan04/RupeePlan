@@ -510,3 +510,143 @@ button { cursor: pointer; }
 table.simple { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 table.simple th, table.simple td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 table.simple th { color: var(--ink-3); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* ---------- Week 5: shared bits ---------- */
+
+.row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.sub-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.6rem; }
+.field-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--ink-2); margin-bottom: 0.35rem; }
+.text-input, .scam-text {
+  width: 100%; min-height: 3rem; padding: 0.6rem 0.9rem; border: 2px solid var(--line-strong); border-radius: 12px;
+  background: var(--surface); color: var(--ink); font: inherit;
+}
+.text-input:focus, .scam-text:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 45%, transparent); }
+.custom-row .text-input { flex: 1; min-width: 0; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; filter: none; }
+.btn.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+.btn.whatsapp { background: #128c4a; border-color: #128c4a; color: #fff; }
+html[data-contrast="high"] .btn.whatsapp, html[data-contrast="high"] .btn.danger { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.tick-list, .check-list, .link-list { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.45rem; }
+.tick-list li::marker { content: "✓  "; color: var(--brand); font-weight: 700; }
+.link-list { list-style: none; padding: 0; }
+.link-list a { color: var(--brand); font-weight: 600; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.print-only { display: none; }
+
+/* ---------- Scam checker ---------- */
+
+.scam-text { min-height: 11rem; resize: vertical; line-height: 1.5; }
+.scam-level { display: flex; gap: 0.7rem; align-items: center; padding: 1rem 1.1rem; border-radius: 14px; font-size: 1.05rem; border-left: 8px solid; }
+.scam-level span { font-size: 1.6rem; }
+.scam-level.red { background: var(--growth-soft); border-color: var(--growth); color: var(--growth); }
+.scam-level.yellow { background: var(--balanced-soft); border-color: var(--balanced); color: var(--balanced); }
+.scam-level.green { background: var(--surface-2); border-color: var(--ink-3); color: var(--ink); }
+.flag-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+.flag-list li { display: grid; gap: 0.2rem; padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.flag-list li > span { color: var(--ink-2); font-size: 0.88rem; }
+.ai-box { padding: 0.9rem 1rem; border-radius: 12px; border: 1px dashed var(--brand); background: var(--brand-soft); }
+.scam-help { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.2rem; margin-top: 1.2rem; }
+.scam-help .card { padding: 1.3rem; }
+.help-card ol { padding-left: 1.3rem; display: grid; gap: 0.45rem; margin: 0 0 0.9rem; }
+.helpline { display: inline-flex; font-size: 1.5rem; font-weight: 800; color: var(--growth); text-decoration: none; padding: 0.3rem 1rem; border: 2px solid var(--growth); border-radius: 12px; }
+
+/* ---------- Glossary ---------- */
+
+.glossary { padding: 1.3rem; max-width: 56rem; }
+.terms { margin: 1rem 0 0; display: grid; gap: 0.6rem; }
+.term { padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); scroll-margin-top: 6rem; }
+.term dt { font-weight: 700; }
+.term dd { margin: 0.2rem 0 0; color: var(--ink-2); }
+.term:target { border: 2px solid var(--brand); background: var(--brand-soft); }
+.term-link { color: var(--brand); font-weight: 600; white-space: nowrap; }
+
+/* ---------- Plan actions and the bank sheet ---------- */
+
+.plan-actions, .ask-bank { padding: 1.2rem 1.3rem; margin-top: 1.2rem; }
+.plan-actions h2, .ask-bank h2 { font-size: 1.05rem; }
+.action-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0 0.6rem; }
+.action-row .btn { min-height: 2.8rem; font-size: 0.85rem; }
+.name-form { margin: 0.6rem 0; max-width: 32rem; }
+.code-box { margin: 0.6rem 0; padding: 0.9rem 1rem; border-radius: 12px; background: var(--brand-soft); display: grid; gap: 0.4rem; }
+.code-row { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+.plan-code { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
+.ask-head { display: flex; justify-content: space-between; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.ask-body { display: grid; gap: 0.6rem; margin-top: 0.6rem; }
+.ask-body h3 { font-size: 0.92rem; margin-top: 0.4rem; }
+.ask-bank.collapsed .ask-body { display: none; }
+
+/* ---------- Saved plans ---------- */
+
+.myplans-layout { display: grid; grid-template-columns: 1fr minmax(16rem, 22rem); gap: 1.4rem; align-items: start; }
+@media (max-width: 1100px) { .myplans-layout { grid-template-columns: 1fr; } }
+.myplans-layout > .card, .myplans-side .card { padding: 1.3rem; }
+.myplans-side { display: grid; gap: 1.2rem; }
+.empty { display: grid; gap: 0.9rem; justify-items: start; }
+.saved-list { list-style: none; padding: 0; margin: 0.6rem 0 1rem; display: grid; gap: 0.6rem; }
+.saved-item { display: flex; gap: 0.8rem; align-items: center; padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); flex-wrap: wrap; }
+.saved-item input[type="checkbox"] { width: 1.4rem; height: 1.4rem; accent-color: var(--brand); flex: none; }
+.saved-main { flex: 1; min-width: 12rem; }
+.saved-name { font-weight: 700; cursor: pointer; }
+.saved-meta { font-size: 0.78rem; color: var(--ink-3); }
+.saved-btns { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.saved-btns .btn { min-height: 2.6rem; font-size: 0.85rem; }
+.compare-box { margin-top: 1.2rem; }
+.compare-table, .data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.compare-table th, .compare-table td, .data-table th, .data-table td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.compare-table thead th, .data-table thead th { font-size: 0.75rem; color: var(--ink-3); }
+.compare-table td, .data-table .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.code-input { text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ---------- How we calculate ---------- */
+
+.how-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); }
+.how-grid .card { padding: 1.3rem; display: grid; gap: 0.7rem; align-content: start; }
+.data-table .src { font-size: 0.75rem; color: var(--ink-2); }
+.range-cell span { display: inline-block; min-width: 2.2rem; }
+.range-cell .b, .legend .b { color: var(--bad); }
+.range-cell .n, .legend .n { font-weight: 700; }
+.range-cell .g, .legend .g { color: var(--good); }
+
+/* ---------- Legal and feedback ---------- */
+
+.legal { padding: 1.6rem 1.8rem; max-width: 48rem; display: grid; gap: 0.8rem; }
+.legal h1 { font-size: 1.5rem; }
+.feedback { max-width: 1480px; margin: 1.2rem auto 0; padding: 0 1.4rem; font-size: 0.85rem; color: var(--ink-2); }
+.fb-row { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
+.fb-row .btn { min-height: 2.6rem; border: 2px solid var(--line-strong); }
+.fb-form { display: grid; gap: 0.4rem; max-width: 36rem; }
+.fb-form textarea { min-height: 3rem; }
+
+/* ---------- Printing: the plans and the bank sheet only ---------- */
+
+@media print {
+  :root { --bg: #fff; --shadow: none; }
+  html { font-size: 12pt !important; }
+  body { background: #fff; }
+  .topbar, .questions, .whatif, .tools-for-you, .plan-actions, .feedback, .footer, .no-print, .welcome, .skip-link, .info-btn { display: none !important; }
+  .layout { display: block; padding: 0; }
+  .plan-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 8pt; }
+  .card { box-shadow: none; break-inside: avoid; }
+  .ask-bank { break-before: page; }
+  .ask-bank.collapsed .ask-body { display: grid; }
+  .print-only { display: block; }
+  .plan.updating { opacity: 1; }
+  a { color: inherit; text-decoration: none; }
+}
+
+/* Phone and small-window header: the menu becomes one scrollable row under the logo. */
+.mainnav a { white-space: nowrap; }
+@media (max-width: 1180px) {
+  .topbar-inner { flex-wrap: wrap; }
+  .mainnav { order: 3; width: 100%; margin: 0; padding: 0.2rem 0 0; border-left: 0; border-top: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+  .mainnav::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 700px) {
+  .mainnav { margin-left: 0; }
+  .mainnav a { padding: 0.4rem 0.7rem; font-size: 0.8rem; }
+}
+/* Let grid columns shrink so wide tables scroll inside their box instead of widening the page. */
+.myplans-layout > *, .how-grid > *, .tool-layout > *, .scam-help > * { min-width: 0; }
+.compare-table th[scope="row"] { min-width: 9rem; }
+.myplans-side > * { min-width: 0; }
+.myplans-side input[type="file"] { max-width: 100%; font-size: 0.8rem; }

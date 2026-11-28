@@ -7,20 +7,31 @@ from __future__ import annotations
 
 import os
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
-from . import admin
+from . import admin, ai
+from .app_store import EVENT_NAMES, AppStore
+from .engine import scam, tools
 from .engine.planner import build_all, solve_goal
 from .rates_store import RatesStore
-from .engine import tools
-from .schemas import GoalRequest, LoanInvestRequest, PlanRequest, RentBuyRequest, RetirementRequest
+from .schemas import (
+    EventRequest,
+    FeedbackRequest,
+    GoalRequest,
+    LoanInvestRequest,
+    PlanCodeRequest,
+    PlanRequest,
+    RentBuyRequest,
+    RetirementRequest,
+    ScamCheckRequest,
+)
 from .security import SecurityHeadersMiddleware, SlidingWindowLimiter, client_ip
 
 PLAN_REQUESTS_PER_MINUTE = int(os.environ.get("PLAN_REQUESTS_PER_MINUTE", "120"))
 
 
-def create_app(store: RatesStore | None = None) -> FastAPI:
+def create_app(store: RatesStore | None = None, app_store: AppStore | None = None) -> FastAPI:
     docs = os.environ.get("ENABLE_API_DOCS") == "1"
     app = FastAPI(
         title="RupeeRoute API",
@@ -30,7 +41,13 @@ def create_app(store: RatesStore | None = None) -> FastAPI:
         openapi_url="/api/openapi.json" if docs else None,
     )
     app.state.rates_store = store or RatesStore()
+    app.state.app_store = app_store or AppStore(app.state.rates_store.db_path)
     app.state.plan_limiter = SlidingWindowLimiter(limit=PLAN_REQUESTS_PER_MINUTE, window=60)
+    app.state.code_create_limiter = SlidingWindowLimiter(limit=20, window=60 * 60)
+    app.state.code_lookup_limiter = SlidingWindowLimiter(limit=30, window=60)
+    app.state.feedback_limiter = SlidingWindowLimiter(limit=10, window=60 * 60)
+    app.state.event_limiter = SlidingWindowLimiter(limit=120, window=60)
+    app.state.ai_counter = ai.make_counter()
 
     origins = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
     app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
@@ -88,6 +105,67 @@ def create_app(store: RatesStore | None = None) -> FastAPI:
     @app.get("/api/tools/gold")
     def gold(request: Request) -> dict:
         return tools.gold_indicator(request.app.state.rates_store.current())
+
+    # ------------------------------------------------------------ Week 5
+
+    @app.post("/api/scam-check")
+    def scam_check(req: ScamCheckRequest, request: Request) -> dict:
+        limited(request)
+        out = scam.check_rules(req.text)
+        out["ai"] = None
+        out["ai_available"] = ai.enabled()
+        if req.use_ai and ai.enabled():
+            if request.app.state.ai_counter.take(client_ip(request)):
+                opinion = ai.scam_opinion(req.text, req.lang)
+                if opinion:
+                    # The AI can only add warning signs or raise the level.
+                    out["flags"] = list(dict.fromkeys(out["flags"] + opinion["flags"]))
+                    out["level"] = scam.higher(scam.level_for(out["flags"]), scam.higher(out["level"], opinion["level"]))
+                    out["ai"] = {"level": opinion["level"], "explanation": opinion["explanation"]}
+            else:
+                out["ai_limited"] = True
+        return out
+
+    @app.post("/api/plan-codes", status_code=201)
+    def make_code(req: PlanCodeRequest, request: Request) -> dict:
+        if not request.app.state.code_create_limiter.hit(client_ip(request)):
+            raise HTTPException(status_code=429, detail="Too many codes. Please try again later.")
+        data = req.data.model_dump(exclude_none=True)
+        code = request.app.state.app_store.create_code(req.kind, data)
+        return request.app.state.app_store.get_code(code)
+
+    @app.get("/api/plan-codes/{code}")
+    def open_code(code: str, request: Request) -> dict:
+        if not request.app.state.code_lookup_limiter.hit(client_ip(request)):
+            raise HTTPException(status_code=429, detail="Too many tries. Please wait a minute.")
+        if len(code) > 20:
+            raise HTTPException(status_code=404, detail="Code not found")
+        found = request.app.state.app_store.get_code(code)
+        if not found:
+            raise HTTPException(status_code=404, detail="Code not found")
+        return found
+
+    @app.post("/api/feedback", status_code=201)
+    def feedback(req: FeedbackRequest, request: Request) -> dict:
+        if not request.app.state.feedback_limiter.hit(client_ip(request)):
+            raise HTTPException(status_code=429, detail="Thank you! You have sent a lot of feedback already.")
+        comment = " ".join(req.comment.split())
+        request.app.state.app_store.add_feedback(req.page, req.vote, comment, req.lang)
+        return {"ok": True}
+
+    @app.post("/api/events", status_code=204, response_class=Response)
+    def event(req: EventRequest, request: Request) -> Response:
+        if req.name not in EVENT_NAMES:
+            raise HTTPException(status_code=422, detail="Unknown event")
+        if request.app.state.event_limiter.hit(client_ip(request)):
+            request.app.state.app_store.count_event(req.name)
+        return Response(status_code=204)
+
+    @app.get("/api/about")
+    def about(request: Request) -> dict:
+        """What the "How we calculate" page shows: live rates, sources and which optional services are on."""
+        doc = request.app.state.rates_store.current()
+        return {"rates": doc.model_dump(mode="json"), "ai_scam_check": ai.enabled()}
 
     app.include_router(admin.router)
     return app

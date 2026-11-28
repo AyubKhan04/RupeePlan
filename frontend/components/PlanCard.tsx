@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { PRODUCT_TERM } from "@/lib/glossary";
 import { formatINR, formatShort } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 import type { Plan, PlanLine } from "@/lib/types";
@@ -47,7 +49,10 @@ function Line({ line, color, monthly }: { line: PlanLine; color: string; monthly
       </div>
       {open && (
         <p className="explain" id={id}>
-          {t(`products.${line.product}.explain`)}
+          {t(`products.${line.product}.explain`)}{" "}
+          {PRODUCT_TERM[line.product] && (
+            <Link className="term-link" href={`/glossary#${PRODUCT_TERM[line.product]}`}>📖 {t("glossary.more")}</Link>
+          )}
         </p>
       )}
     </li>

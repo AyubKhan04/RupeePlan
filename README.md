@@ -10,7 +10,7 @@ one line, and which plan fits you best.
 
 > For education only. Not personalised investment advice. Consult a SEBI-registered adviser before investing.
 
-This is the **Week 1–2 demo** from the project plan.
+Built week by week from the project plan. Weeks 1 to 5 are done (see Progress below).
 
 ![RupeeRoute: questions on the left, three plans on the right](docs/screenshot.png)
 
@@ -19,7 +19,7 @@ This is the **Week 1–2 demo** from the project plan.
 | Part | Folder | What it does |
 |---|---|---|
 | Calculation engine | `backend/app/engine/` | All money maths in plain Python. Never done by AI. |
-| Maths tests | `backend/tests/` | 150+ tests: every formula, every combination of answers, the API and the admin page. Run on every change in GitHub Actions. |
+| Maths tests | `backend/tests/` | 250+ tests: every formula, every combination of answers, the API and the admin page. Run on every change in GitHub Actions. |
 | Rates database | `backend/data/rates.seed.json` + SQLite | Every saved version is kept, so changes can be traced and undone. |
 | Admin page | `/admin` | Password-protected page to update rates without coding, with history and restore. |
 | Website | `frontend/` | Next.js. Desktop layout (questions left, plans right, updating live), A+ / A−, high contrast, keyboard and screen-reader friendly, auto-save, English + Tamil + Hindi, bundled Noto fonts. |
@@ -76,6 +76,22 @@ files are ignored by git.
 native-speaker review of the finance terms and the disclaimer before launch.
 TypeScript makes sure every language file has every key.
 
-## What comes next
+## Progress
 
-Week 3: goal mode, "what if" slider, inflation check, after-tax returns. See the project plan for the full roadmap.
+- **Weeks 1–2:** calculation engine, rates admin, the planner website.
+- **Week 3:** goal mode, "what if" sliders, inflation check, after-tax returns.
+- **Week 4:** retirement income, rent or buy, loan or invest, gold indicator, tax tips.
+- **Week 5:** scam checker (rules in English, Hindi and Tamil, plus an optional AI second opinion),
+  money-words glossary, saved plans with compare, plan codes (RR-XXXXXX), plan files,
+  print / save as PDF with an "Ask your bank" sheet, WhatsApp share, "How we calculate",
+  disclaimer / privacy / terms (drafts for legal review), 👍/👎 feedback and anonymous usage counts in the admin page.
+- **Next:** Week 6 travel planner, Week 7 voice and more languages, Week 8 browser and speed checks.
+
+## Optional AI (scam checker)
+
+Everything works without any API key. To add an AI second opinion to the scam
+checker, set `ANTHROPIC_API_KEY` on the backend (see `.env.example`). The AI can
+only add warnings or raise the risk level, never lower it. Each address gets
+`AI_CHECKS_PER_IP_PER_DAY` checks a day (default 10) and the whole site
+`AI_CHECKS_PER_DAY` (default 500), so costs stay predictable. If the key is
+missing or the call fails, the rules are used on their own.
