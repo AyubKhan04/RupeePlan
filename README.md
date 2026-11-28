@@ -1,0 +1,81 @@
+# RupeeRoute
+
+Clear investment plans in plain words, in English, தமிழ் and हिन्दी. No sign-up, no personal data.
+
+RupeeRoute asks a few simple questions (one at a time, big buttons) and shows
+three plans side by side: 🟢 **Safe**, 🟡 **Balanced** and 🔴 **Growth**. Each
+shows the rupee split, what you could have at the end (a fixed amount for
+fixed products, a bad / normal / good range for market products), the risk in
+one line, and which plan fits you best.
+
+> For education only. Not personalised investment advice. Consult a SEBI-registered adviser before investing.
+
+This is the **Week 1–2 demo** from the project plan.
+
+![RupeeRoute: questions on the left, three plans on the right](docs/screenshot.png)
+
+## What's in it
+
+| Part | Folder | What it does |
+|---|---|---|
+| Calculation engine | `backend/app/engine/` | All money maths in plain Python. Never done by AI. |
+| Maths tests | `backend/tests/` | 150+ tests: every formula, every combination of answers, the API and the admin page. Run on every change in GitHub Actions. |
+| Rates database | `backend/data/rates.seed.json` + SQLite | Every saved version is kept, so changes can be traced and undone. |
+| Admin page | `/admin` | Password-protected page to update rates without coding, with history and restore. |
+| Website | `frontend/` | Next.js. Desktop layout (questions left, plans right, updating live), A+ / A−, high contrast, keyboard and screen-reader friendly, auto-save, English + Tamil + Hindi, bundled Noto fonts. |
+
+## Run it on your computer
+
+You need **Python 3.11+** and **Node.js 20+**.
+
+**1. Backend (terminal 1)**
+
+```bash
+cd backend
+python -m venv .venv
+# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
+pip install -r requirements-dev.txt
+# Windows PowerShell:  $env:ADMIN_PASSWORD="choose-a-long-password"; $env:COOKIE_SECURE="0"
+# macOS/Linux:         export ADMIN_PASSWORD="choose-a-long-password" COOKIE_SECURE=0
+uvicorn app.main:app --reload --port 8000
+```
+
+**2. Website (terminal 2)**
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open <http://localhost:3000>. The admin page is at <http://localhost:3000/admin>.
+
+**Run the tests**
+
+```bash
+cd backend && python -m pytest -q
+cd frontend && npm test && npm run typecheck
+```
+
+## Settings
+
+All settings come from environment variables. See [`.env.example`](.env.example).
+No API keys are needed yet. **Never commit real passwords or keys**: `.env`
+files are ignored by git.
+
+## Security
+
+- HTTPS everywhere when hosted (HSTS header on), plus a strict Content Security Policy, no framing, no sniffing.
+- No personal data is collected. Answers stay in the visitor's browser.
+- Admin: password from an environment variable only, 5 wrong tries locks out for 15 minutes, HttpOnly + SameSite=Strict session cookie, CSRF token on every form.
+- Every API input has strict limits; unknown fields are rejected. Each visitor is limited to 120 plan updates a minute.
+
+## Translations
+
+`frontend/messages/ta.ts` and `hi.ts` are **draft translations** and need a
+native-speaker review of the finance terms and the disclaimer before launch.
+TypeScript makes sure every language file has every key.
+
+## What comes next
+
+Week 3: goal mode, "what if" slider, inflation check, after-tax returns. See the project plan for the full roadmap.

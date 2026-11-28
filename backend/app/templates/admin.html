@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block body %}
+<header>
+  <b>RupeeRoute admin · Rates</b>
+  <form method="post" action="/admin/logout"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button class="ghost" type="submit">Sign out</button></form>
+</header>
+<main>
+  {% if message %}<p class="msg ok" role="status">{{ message }}</p>{% endif %}
+  {% if error %}<p class="msg err" role="alert">{{ error }}</p>{% endif %}
+  <p class="muted">Rates last updated: <b>{{ doc.updated_on }}</b>. Change a number, add a short note, then press Save. Each item's date updates by itself when you change it.</p>
+
+  <form method="post" action="/admin/rates">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+
+    <section>
+      <h2>Fixed products (% per year)</h2>
+      <p class="muted">Update FD and RD monthly, Post Office schemes every quarter after the government's announcement.</p>
+      <table>
+        <tr><th>Product</th><th>Rate %</th><th>Source</th><th>Updated</th></tr>
+        {% for key, item in doc.fixed.items() %}
+        <tr>
+          <td><label for="f-{{ key }}">{{ fixed_labels[key] }}</label></td>
+          <td><input id="f-{{ key }}" type="number" step="0.01" min="0" max="20" name="fixed.{{ key }}.rate" value="{{ item.rate }}" required></td>
+          <td><input class="src" aria-label="Source for {{ fixed_labels[key] }}" name="fixed.{{ key }}.source" value="{{ item.source }}" maxlength="300"></td>
+          <td class="muted">{{ item.updated_on }}</td>
+        </tr>
+        {% endfor %}
+        <tr>
+          <td><label for="inf">Inflation (long-run)</label></td>
+          <td><input id="inf" type="number" step="0.1" min="0" max="20" name="inflation.rate" value="{{ doc.inflation.rate }}" required></td>
+          <td><input class="src" aria-label="Source for inflation" name="inflation.source" value="{{ doc.inflation.source }}" maxlength="300"></td>
+          <td class="muted">{{ doc.inflation.updated_on }}</td>
+        </tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Market products: yearly return ranges (%)</h2>
+      <p class="muted">For each time period: a bad year, a normal year and a good year (average yearly return over that period). Bad ≤ normal ≤ good.</p>
+      {% for key, item in doc.market.items() %}
+      <h3 style="margin:18px 0 6px">{{ market_labels[key] }} <span class="muted">· updated {{ item.updated_on }}</span></h3>
+      <table>
+        <tr><th>Years</th><th>Bad</th><th>Normal</th><th>Good</th></tr>
+        {% for h in horizons %}{% set r = item.returns[h] %}
+        <tr>
+          <td>{{ h }}{% if h == "10" %}+{% endif %}</td>
+          {% for c in ["bad", "normal", "good"] %}
+          <td><input type="number" step="0.1" min="-60" max="80" aria-label="{{ market_labels[key] }}, {{ h }} years, {{ c }}" name="market.{{ key }}.{{ h }}.{{ c }}" value="{{ r[c] }}" required></td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </table>
+      <input class="src" aria-label="Source for {{ market_labels[key] }}" name="market.{{ key }}.source" value="{{ item.source }}" maxlength="300" style="margin-top:8px">
+      {% endfor %}
+    </section>
+
+    <section>
+      <h2>Limits (₹)</h2>
+      <table>
+        <tr><td><label for="ppfmax">PPF maximum per year</label></td><td><input id="ppfmax" type="number" step="1" name="limits.ppf_max_per_year" value="{{ doc.limits.ppf_max_per_year }}" style="width:140px" required></td></tr>
+        <tr><td><label for="scssmax">SCSS maximum</label></td><td><input id="scssmax" type="number" step="1" name="limits.scss_max" value="{{ doc.limits.scss_max }}" style="width:140px" required></td></tr>
+      </table>
+    </section>
+
+    <div class="sticky">
+      <label for="note">Note</label>
+      <input id="note" name="note" maxlength="200" placeholder="e.g. SBI FD rate change, 1 Dec" style="flex:1">
+      <button type="submit">Save rates</button>
+    </div>
+  </form>
+
+  <section>
+    <h2>History</h2>
+    <table>
+      <tr><th>Version</th><th>Saved (UTC)</th><th>Note</th><th></th></tr>
+      {% for v in history %}
+      <tr>
+        <td>{{ v.id }}</td><td>{{ v.saved_at }}</td><td>{{ v.note }}</td>
+        <td>{% if not loop.first %}<form method="post" action="/admin/restore/{{ v.id }}"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button class="link" type="submit">Restore</button></form>{% else %}<span class="muted">current</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </section>
+</main>
+{% endblock %}

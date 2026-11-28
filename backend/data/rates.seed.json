@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "updated_on": "2026-11-28",
+  "fixed": {
+    "bank_fd": {
+      "rate": 6.25,
+      "source": "Typical large public-sector bank FD rate, 1 to 5 years (check SBI, HDFC, ICICI before launch)",
+      "updated_on": "2026-11-28"
+    },
+    "bank_rd": {
+      "rate": 6.25,
+      "source": "Typical large public-sector bank RD rate, 1 to 5 years (check SBI, HDFC, ICICI before launch)",
+      "updated_on": "2026-11-28"
+    },
+    "po_rd": {
+      "rate": 6.7,
+      "source": "Post Office Recurring Deposit, Ministry of Finance notification for Oct to Dec 2026",
+      "updated_on": "2026-10-01"
+    },
+    "ppf": {
+      "rate": 7.1,
+      "source": "Public Provident Fund, Ministry of Finance notification for Oct to Dec 2026",
+      "updated_on": "2026-10-01"
+    },
+    "nsc": {
+      "rate": 7.7,
+      "source": "National Savings Certificate, Ministry of Finance notification for Oct to Dec 2026",
+      "updated_on": "2026-10-01"
+    },
+    "scss": {
+      "rate": 8.2,
+      "source": "Senior Citizens Savings Scheme, Ministry of Finance notification for Oct to Dec 2026",
+      "updated_on": "2026-10-01"
+    },
+    "savings": {
+      "rate": 2.5,
+      "source": "Typical large-bank savings account rate",
+      "updated_on": "2026-11-28"
+    }
+  },
+  "market": {
+    "index_fund": {
+      "source": "Nifty 50 index fund. Rounded from historical rolling yearly returns of the Nifty 50 TRI. Past returns don't guarantee future returns.",
+      "updated_on": "2026-11-28",
+      "returns": {
+        "1": {"bad": -25, "normal": 11, "good": 35},
+        "3": {"bad": -3, "normal": 11, "good": 22},
+        "5": {"bad": 3, "normal": 11, "good": 17},
+        "10": {"bad": 6, "normal": 11, "good": 15}
+      }
+    },
+    "flexi_cap": {
+      "source": "Flexi-cap equity fund category. Rounded from historical category rolling returns. Past returns don't guarantee future returns.",
+      "updated_on": "2026-11-28",
+      "returns": {
+        "1": {"bad": -28, "normal": 12, "good": 40},
+        "3": {"bad": -4, "normal": 12, "good": 25},
+        "5": {"bad": 3, "normal": 12, "good": 19},
+        "10": {"bad": 6, "normal": 12, "good": 16}
+      }
+    },
+    "hybrid_fund": {
+      "source": "Balanced advantage / hybrid fund category. Rounded from historical category rolling returns. Past returns don't guarantee future returns.",
+      "updated_on": "2026-11-28",
+      "returns": {
+        "1": {"bad": -15, "normal": 9, "good": 25},
+        "3": {"bad": 0, "normal": 9, "good": 16},
+        "5": {"bad": 4, "normal": 9, "good": 13},
+        "10": {"bad": 6, "normal": 9, "good": 12}
+      }
+    },
+    "debt_fund": {
+      "source": "Short-duration debt fund category. Rounded from historical category rolling returns. Past returns don't guarantee future returns.",
+      "updated_on": "2026-11-28",
+      "returns": {
+        "1": {"bad": 3, "normal": 6.5, "good": 8},
+        "3": {"bad": 4.5, "normal": 6.5, "good": 7.5},
+        "5": {"bad": 5, "normal": 6.5, "good": 7.5},
+        "10": {"bad": 5.5, "normal": 6.5, "good": 7.5}
+      }
+    },
+    "gold_fund": {
+      "source": "Gold ETF / gold fund. Rounded from historical rolling yearly returns of domestic gold prices. Past returns don't guarantee future returns.",
+      "updated_on": "2026-11-28",
+      "returns": {
+        "1": {"bad": -15, "normal": 9, "good": 25},
+        "3": {"bad": -4, "normal": 9, "good": 18},
+        "5": {"bad": 0, "normal": 9, "good": 15},
+        "10": {"bad": 3, "normal": 9, "good": 13}
+      }
+    }
+  },
+  "inflation": {
+    "rate": 5.0,
+    "source": "Long-run assumption close to the RBI's 4% target plus a margin; check against government CPI data monthly",
+    "updated_on": "2026-11-28"
+  },
+  "limits": {
+    "ppf_max_per_year": 150000,
+    "scss_max": 3000000
+  }
+}

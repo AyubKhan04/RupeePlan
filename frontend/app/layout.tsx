@@ -1,0 +1,37 @@
+import type { Metadata, Viewport } from "next";
+import "@fontsource/noto-sans/400.css";
+import "@fontsource/noto-sans/600.css";
+import "@fontsource/noto-sans/700.css";
+import "@fontsource/noto-sans-tamil/400.css";
+import "@fontsource/noto-sans-tamil/600.css";
+import "@fontsource/noto-sans-tamil/700.css";
+import "@fontsource/noto-sans-devanagari/400.css";
+import "@fontsource/noto-sans-devanagari/600.css";
+import "@fontsource/noto-sans-devanagari/700.css";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "RupeeRoute: simple investment plans, no sign-up",
+  description: "Clear investment plans in plain words, in English, தமிழ் and हिन्दी. No sign-up, no personal data.",
+  icons: { icon: "/favicon.svg" },
+};
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b5d52" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Must run before anything else so Internet Explorer users see a clear message. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/ie-check.js" />
+      </head>
+      <body>
+        <noscript>
+          <p style={{ padding: 24, fontSize: 22 }}>Please turn on JavaScript, or open this in Chrome, Edge or Firefox.</p>
+        </noscript>
+        {children}
+      </body>
+    </html>
+  );
+}

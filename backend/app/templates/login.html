@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body %}
+<header><b>RupeeRoute admin</b></header>
+<main style="max-width:420px">
+  <section>
+    <h2>Sign in</h2>
+    {% if error %}<p class="msg err" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="/admin/login">
+      <label for="pw">Admin password</label><br>
+      <input id="pw" name="password" type="password" autocomplete="current-password" required style="width:100%;margin:8px 0 16px">
+      <button type="submit">Sign in</button>
+    </form>
+  </section>
+</main>
+{% endblock %}
