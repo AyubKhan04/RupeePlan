@@ -8,6 +8,7 @@ import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import db
 from .rates_store import BASE_DIR, default_db_path
 from .travel_schemas import TravelDoc
 
@@ -30,7 +31,7 @@ class TravelStore:
             self.save(TravelDoc.model_validate_json(self.seed_file.read_text(encoding="utf-8")), "Seeded from travel.seed.json")
 
     def _connect(self) -> sqlite3.Connection:
-        return sqlite3.connect(self.db_path)
+        return db.connect(self.db_path)
 
     def _fill_missing(self, data: dict) -> dict:
         """Cities added to the seed file later appear even if the admin saved an older version."""

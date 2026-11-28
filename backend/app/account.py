@@ -32,6 +32,7 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
+from . import db
 from .admin import cookie_secure
 from .schemas import SavedAnswers
 from .security import SlidingWindowLimiter, client_ip
@@ -139,7 +140,7 @@ class AccountStore:
             )
 
     def _connect(self) -> sqlite3.Connection:
-        return sqlite3.connect(self.db_path, timeout=10)
+        return db.connect(self.db_path)
 
     # OTP
     def new_code(self, key: str) -> str:

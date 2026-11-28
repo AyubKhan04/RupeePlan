@@ -103,7 +103,7 @@ TypeScript makes sure every language file has every key.
   - WhatsApp bot that asks the same questions and links to the full plan (`WHATSAPP_*`).
   - Phone login by OTP to sync saved plans across devices, with a monthly SMS reminder (`SMS_PROVIDER=msg91`, `MSG91_*`, `ACCOUNT_HASH_SECRET`). Only a keyed hash of the number is stored; reminders keep the number only while they are on.
   - Live flight prices on trip budgets from Duffel (`DUFFEL_ACCESS_TOKEN`), with the built-in fares as fallback.
-  - Hosting files for Render (API) and Vercel (site): `render.yaml` and [docs/deploy.md](docs/deploy.md). The site also installs as an app on phones.
+  - Free hosting: API on Render's free plan, data in a free Turso database, website on Vercel's free plan (`render.yaml`, [docs/deploy.md](docs/deploy.md)). Nothing needs a card; paid extras stay off unless you add their keys. The site also installs as an app on phones.
 - **Before launch:** see the checklist in [docs/deploy.md](docs/deploy.md).
 
 ## Optional AI (scam checker)

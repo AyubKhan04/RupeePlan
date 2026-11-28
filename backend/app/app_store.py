@@ -15,6 +15,7 @@ import threading
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from . import db
 from .rates_store import default_db_path
 
 # Crockford base32 without I, L, O, U: easy to read out over the phone.
@@ -72,7 +73,7 @@ class AppStore:
             )
 
     def _connect(self) -> sqlite3.Connection:
-        return sqlite3.connect(self.db_path)
+        return db.connect(self.db_path)
 
     # ------------------------------------------------------------ plan codes
 

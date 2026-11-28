@@ -1,11 +1,13 @@
-# Render blueprint for the RupeeRoute API (the website goes on Vercel; see docs/deploy.md).
-# Secrets are not in this file: Render asks for each "sync: false" value when you create the service.
+# Render blueprint for the RupeeRoute API on Render's free plan (the website goes on Vercel's free plan).
+# See docs/deploy.md. Secrets are not in this file: Render asks for each "sync: false" value when you
+# create the service. Leave any optional value empty and that feature stays off.
+# The free plan has no lasting disk, so saved data lives in a free Turso database (TURSO_* below).
 services:
   - type: web
     name: rupeeroute-api
     runtime: python
     rootDir: backend
-    plan: starter            # a persistent disk needs a paid plan
+    plan: free               # sleeps after 15 minutes idle; the first visit after that takes about a minute
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
@@ -13,7 +15,11 @@ services:
       - key: PYTHON_VERSION
         value: "3.12.7"
       - key: RATES_DB_PATH
-        value: /var/data/rupeeroute.db
+        value: /tmp/rupeeroute.db   # local working copy; the real data is in Turso
+      - key: TURSO_DATABASE_URL
+        sync: false          # libsql://<name>-<you>.turso.io (free Turso database)
+      - key: TURSO_AUTH_TOKEN
+        sync: false
       - key: COOKIE_SECURE
         value: "1"
       - key: TRUST_PROXY_HEADERS
@@ -25,15 +31,15 @@ services:
       - key: ADMIN_PASSWORD
         sync: false          # at least 12 characters
       - key: ANTHROPIC_API_KEY
-        sync: false          # optional
+        sync: false          # optional and PAID: leave empty (the scam checker works without it)
       - key: SARVAM_API_KEY
-        sync: false          # optional
+        sync: false          # optional: leave empty (voice input then uses the browser's own)
       - key: GOLD_API_KEY
-        sync: false          # optional: daily gold price
+        sync: false          # optional: daily gold price (goldapi.io free plan is enough: one call a day)
       - key: PUBLIC_SITE_URL
         sync: false          # your website address, used in links the WhatsApp bot sends
       - key: WHATSAPP_TOKEN
-        sync: false          # optional: WhatsApp bot (all four WHATSAPP_ values needed)
+        sync: false          # optional: WhatsApp bot (all four WHATSAPP_ values needed); leave empty to keep it off
       - key: WHATSAPP_PHONE_NUMBER_ID
         sync: false
       - key: WHATSAPP_VERIFY_TOKEN
@@ -43,7 +49,7 @@ services:
       - key: ACCOUNT_HASH_SECRET
         generateValue: true  # hashes phone numbers for the optional login; never change it
       - key: SMS_PROVIDER
-        sync: false          # optional: "msg91" to switch on phone login
+        sync: false          # optional and PAID (SMS costs money): leave empty to keep phone login off
       - key: MSG91_AUTH_KEY
         sync: false
       - key: MSG91_OTP_TEMPLATE_ID
@@ -51,8 +57,4 @@ services:
       - key: MSG91_REMINDER_TEMPLATE_ID
         sync: false
       - key: DUFFEL_ACCESS_TOKEN
-        sync: false          # optional: live flight fares
-    disk:
-      name: rupeeroute-data
-      mountPath: /var/data
-      sizeGB: 1
+        sync: false          # optional and may cost money: leave empty to use the built-in fares
