@@ -96,7 +96,7 @@ TypeScript makes sure every language file has every key.
 - **Week 8:** every page checked in all 9 languages at phone, tablet and desktop sizes, with a plan and a trip filled in
   (`npm run check:pages`, run by GitHub in Chrome, Firefox and Safari's engine on each push). Long Tamil and Malayalam words
   now wrap on small phones. On a slow connection with a slow PC, pages show in about 0.6 s and weigh 270 to 400 KB.
-- **Later, stage 3 languages:** Odia, Punjabi, Assamese and Urdu (drafts, need native-speaker review). Urdu reads right to left with the Nastaliq font; amounts can be typed or spoken in all four scripts. Upkeep steps are in [docs/maintenance.md](docs/maintenance.md)
+- **Later, stage 3 languages:** Odia, Punjabi, Assamese and Urdu (drafts, need native-speaker review). Urdu reads right to left with the Nastaliq font; amounts can be typed or spoken in all four scripts. Upkeep steps are in [docs/maintenance.md](docs/maintenance.md); going live is in [docs/deploy.md](docs/deploy.md)
 - **Next:** stage 4 languages after review; OTP login, live travel prices and a WhatsApp bot need outside accounts first.
 
 ## Optional AI (scam checker)

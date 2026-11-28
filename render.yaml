@@ -1,0 +1,34 @@
+# Render blueprint for the RupeeRoute API (the website goes on Vercel; see docs/deploy.md).
+# Secrets are not in this file: Render asks for each "sync: false" value when you create the service.
+services:
+  - type: web
+    name: rupeeroute-api
+    runtime: python
+    rootDir: backend
+    plan: starter            # a persistent disk needs a paid plan
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: RATES_DB_PATH
+        value: /var/data/rupeeroute.db
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: TRUST_PROXY_HEADERS
+        value: "1"
+      - key: ENABLE_API_DOCS
+        value: "0"
+      - key: ALLOWED_ORIGINS
+        sync: false          # your website address, e.g. https://rupeeroute.vercel.app
+      - key: ADMIN_PASSWORD
+        sync: false          # at least 12 characters
+      - key: ANTHROPIC_API_KEY
+        sync: false          # optional
+      - key: SARVAM_API_KEY
+        sync: false          # optional
+    disk:
+      name: rupeeroute-data
+      mountPath: /var/data
+      sizeGB: 1

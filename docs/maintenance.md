@@ -24,7 +24,7 @@ The "rates last updated" date on every plan comes from these entries, so updatin
 - 10 real users in at least 3 languages: can they finish a plan in under 2 minutes without help?
 - Name check: `rupeeroute.in` / `.com` availability and no clashing trademark in finance or travel.
 - Review by someone who knows SEBI rules, plus a legal read of the disclaimer, privacy and terms pages.
-- Choose hosting. The website suits Vercel or Netlify; the API needs a host with a persistent disk for its SQLite file (for example Render, Railway or a small VPS).
+- Put it online: step-by-step in [deploy.md](deploy.md) (website on Vercel, API on Render with a disk).
 - Optional services: set `ANTHROPIC_API_KEY` (scam checker second opinion) and `SARVAM_API_KEY` (speech in Indian languages). The site works without them.
 
 ## Checking pages yourself
