@@ -22,6 +22,8 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q
+      - name: Same tests through libsql (the driver used with the free Turso database)
+        run: RR_DB_DRIVER=libsql python -m pytest -q
 
   website:
     name: Website type check, tests and build
