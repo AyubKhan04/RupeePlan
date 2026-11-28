@@ -1,5 +1,5 @@
 // Week 6 text, தமிழ் (பயணத் திட்டம்). Draft translation: needs native-speaker review.
-import type { en6 } from "./en";
+import type { en6 } from "./en.ts";
 
 export const ta6: typeof en6 = {
   travel: {

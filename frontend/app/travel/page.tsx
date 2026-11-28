@@ -7,6 +7,8 @@ import { useI18n } from "@/lib/i18n";
 import { whatsappLink } from "@/lib/planfile";
 import { load, save } from "@/lib/storage";
 import { track } from "@/lib/track";
+import { ReadAloud } from "@/components/ReadAloud";
+import { SaveForTrip } from "@/components/SaveForTrip";
 import { LINKS, sanitizeTrip, type Level, type Place, type TripForm, type TripResult } from "@/lib/travel";
 
 const DEFAULT: TripForm = { origin: "chennai", stops: [{ city: "munnar", days: 3 }], people: 2, level: "mid", month: new Date().getMonth() + 1 };
@@ -203,6 +205,17 @@ export default function TravelPage() {
             <p className="small-note">{t("tools.fillIn")}</p>
           ) : (
             <>
+              <ReadAloud
+                text={() =>
+                  [
+                    t("travel.total"),
+                    short(res.totals.total),
+                    t("travel.forPeople", { people: res.people, days: res.days }),
+                    `${t("travel.perPerson")}: ${short(res.totals.per_person)}`,
+                    `${t("travel.perDay")}: ${short(res.totals.per_day)}`,
+                  ].join(". ")
+                }
+              />
               <div className="trip-summary">
                 <div className="stat win">
                   <div className="k" id="trip-total">{t("travel.total")}</div>
@@ -307,6 +320,8 @@ export default function TravelPage() {
                   </li>
                 ))}
               </ol>
+
+              <SaveForTrip target={res.totals.total} month={res.month} />
 
               <div className="row no-print">
                 <button className="btn secondary" onClick={makeCode}>🔢 {t("travel.code")}</button>

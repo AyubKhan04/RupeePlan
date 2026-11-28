@@ -1,12 +1,14 @@
 // English text. Every other language file must have exactly the same keys
 // (TypeScript checks this). Use {name} for values filled in at run time.
 
-import { en5 } from "./week5/en";
-import { en6 } from "./week6/en";
+import { en5 } from "./week5/en.ts";
+import { en6 } from "./week6/en.ts";
+import { en7 } from "./week7/en.ts";
 
 export const en = {
   ...en5,
   ...en6,
+  ...en7,
   app: {
     name: "RupeeRoute",
     tagline: "Clear investment plans in plain words. No sign-up.",

@@ -1,12 +1,14 @@
 // தமிழ் (Tamil). Draft translation: needs native-speaker review of the
 // finance terms and the disclaimer before launch (plan section 6).
-import type { Messages } from "./en";
-import { ta5 } from "./week5/ta";
-import { ta6 } from "./week6/ta";
+import type { Messages } from "./en.ts";
+import { ta5 } from "./week5/ta.ts";
+import { ta6 } from "./week6/ta.ts";
+import { ta7 } from "./week7/ta.ts";
 
 export const ta: Messages = {
   ...ta5,
   ...ta6,
+  ...ta7,
   app: {
     name: "RupeeRoute",
     tagline: "எளிய சொற்களில் தெளிவான முதலீட்டுத் திட்டங்கள். பதிவு தேவையில்லை.",

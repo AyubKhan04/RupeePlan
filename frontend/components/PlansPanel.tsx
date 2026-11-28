@@ -9,6 +9,9 @@ import InflationCheck from "./InflationCheck";
 import PlanActions from "./PlanActions";
 import PlanCard from "./PlanCard";
 import WhatIf from "./WhatIf";
+import { ReadAloud } from "./ReadAloud";
+import { formatShort } from "@/lib/format";
+import { headline } from "@/lib/myplans";
 
 interface Props {
   answers: Answers;
@@ -31,12 +34,21 @@ function formatDate(iso: string, lang: string) {
 }
 
 export default function PlansPanel({ answers, data, status, onRetry, onChange }: Props) {
-  const { t, lang } = useI18n();
+  const { t, lang, m } = useI18n();
+  const years = answers.years ?? 1;
+  const summary = () =>
+    [
+      t("plans.heading"),
+      ...(data?.plans ?? []).map((p) =>
+        t("voice.planLine", { plan: t(`plans.${p.id}`), amount: formatShort(headline(p), m.money), years, invested: formatShort(p.total_invested, m.money) }),
+      ),
+    ].join(". ");
 
   return (
     <section className="plans-area" id="plans" aria-labelledby="plans-heading" tabIndex={-1}>
       <div className="plans-head">
         <h1 id="plans-heading">{t("plans.heading")}</h1>
+        {data && <ReadAloud text={summary} />}
         {data && <p className="rates-date">{t("plans.ratesUpdated", { date: formatDate(data.rates_updated_on, lang) })}</p>}
       </div>
 

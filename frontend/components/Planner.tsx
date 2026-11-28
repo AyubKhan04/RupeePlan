@@ -10,6 +10,7 @@ import { load, remove, save } from "@/lib/storage";
 import type { Answers, PlanResponse } from "@/lib/types";
 import PlansPanel from "./PlansPanel";
 import QuestionPanel from "./QuestionPanel";
+import { Tour } from "./Tour";
 type Saved = { answers: Answers; step: number };
 
 export default function Planner() {
@@ -167,6 +168,7 @@ export default function Planner() {
           onChange={(patch) => setAnswers((a) => ({ ...a, ...patch }))}
         />
       </main>
+      {!welcome && <Tour />}
       <div className="sr-only" aria-live="polite">
         {announce && <span key={announce}>{m.plans.updated}</span>}
       </div>

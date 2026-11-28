@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { formatINR, formatShort, parseAmount } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 import type { Answers } from "@/lib/types";
+import { MicButton } from "./MicButton";
 
 type Field = keyof Answers;
 
@@ -261,6 +262,13 @@ export default function QuestionPanel({ answers, step, onAnswer, onStep, onReset
                 />
                 <button className="btn" type="submit">{t("q.amount.use")}</button>
               </div>
+              <MicButton
+                label={t("voice.sayAmount")}
+                onText={(said) => {
+                  setCustom(said);
+                  setCustomError(parseAmount(said) === null);
+                }}
+              />
               <p className="custom-preview" id="custom-preview" aria-live="polite">
                 {customError ? (
                   <span className="field-error" role="alert">{t("q.amount.invalid")}</span>

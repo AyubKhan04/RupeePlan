@@ -1,5 +1,5 @@
 // Week 5 text, தமிழ். Draft translation: needs native-speaker and legal review before launch.
-import type { en5 } from "./en";
+import type { en5 } from "./en.ts";
 
 export const ta5: typeof en5 = {
   menu5: {

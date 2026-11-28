@@ -138,9 +138,12 @@ def test_ai_daily_limit(store, monkeypatch):
     calls = []
     monkeypatch.setattr(ai, "scam_opinion", lambda text, lang: calls.append(1) or {"level": "yellow", "flags": [], "explanation": ""})
     c = TestClient(create_app(store))
-    for _ in range(3):
-        last = c.post("/api/scam-check", json={"text": "hello friend, how are you"}).json()
+    for i in range(3):
+        last = c.post("/api/scam-check", json={"text": f"hello friend number {i}, how are you"}).json()
     assert len(calls) == 2 and last.get("ai_limited") is True
+    # The same message again is answered from the cache, without using the limit.
+    again = c.post("/api/scam-check", json={"text": "hello friend number 0, how are you"}).json()
+    assert len(calls) == 2 and again["ai"] is not None
 
 
 def test_daily_counter_resets():

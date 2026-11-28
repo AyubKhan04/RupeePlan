@@ -36,17 +36,25 @@ export function formatShort(amount: number, words: { lakh: string; crore: string
   return `${sign}₹${text} ${unit}`;
 }
 
+// Spoken or typed unit words in each supported language. Speech-to-text often gives these back.
+const LAKH = ["lakhs", "lakh", "lacs", "lac", "l", "லட்சம்", "लाख", "లక్షలు", "లక్ష", "ಲಕ್ಷ", "ലക്ഷം", "লাখ", "লক্ষ", "લાખ"];
+const CRORE = ["crores", "crore", "cr", "கோடி", "करोड़", "करोड", "కోట్లు", "కోటి", "ಕೋಟಿ", "കോടി", "কোটি", "કરોડ"];
+const THOUSAND = ["thousand", "k", "ஆயிரம்", "हज़ार", "हजार", "వేలు", "వేల", "ಸಾವಿರ", "ആയിരം", "হাজার", "હજાર"];
+const RUPEE_WORDS = /rupees?|rs\.?|inr|ரூபாய்|ரூ\.?|रुपये|रुपए|रुपया|रु\.?|రూపాయలు|రూపాయి|ರೂಪಾಯಿ|രൂപ|টাকা|রুপি|રૂપિયા|રૂ\.?/g;
+const UNIT_RE = new RegExp(`^(\\d+(?:\\.\\d+)?)(${[...CRORE, ...LAKH, ...THOUSAND].sort((a, b) => b.length - a.length).join("|")})?$`);
+
 /** Read a typed amount like "25,000", "₹ 1,00,000" or "2.5 lakh" into rupees. */
 export function parseAmount(input: string): number | null {
-  const s = input.toLowerCase().replace(/[₹,\s]/g, "").replace(/rs\.?/g, "");
-  const m = s.match(/^(\d+(?:\.\d+)?)(lakh|lac|l|crore|cr|k|thousand|லட்சம்|கோடி|लाख|करोड़)?$/);
+  // Also takes what speech-to-text gives back, such as "25 thousand rupees" or "2 லட்சம் ரூபாய்".
+  const s = input.toLowerCase().replace(RUPEE_WORDS, "").replace(/[₹,\s]/g, "");
+  const m = s.match(UNIT_RE);
   if (!m) return null;
   const num = parseFloat(m[1]);
   const unit = m[2];
   const mult =
     unit === undefined ? 1
-    : ["lakh", "lac", "l", "லட்சம்", "लाख"].includes(unit) ? 1_00_000
-    : ["crore", "cr", "கோடி", "करोड़"].includes(unit) ? 1_00_00_000
+    : LAKH.includes(unit) ? 1_00_000
+    : CRORE.includes(unit) ? 1_00_00_000
     : 1000;
   const value = Math.round(num * mult);
   return Number.isFinite(value) ? value : null;

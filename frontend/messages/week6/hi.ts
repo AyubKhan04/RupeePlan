@@ -1,5 +1,5 @@
 // Week 6 text, हिन्दी (यात्रा योजना). Draft translation: needs native-speaker review.
-import type { en6 } from "./en";
+import type { en6 } from "./en.ts";
 
 export const hi6: typeof en6 = {
   travel: {

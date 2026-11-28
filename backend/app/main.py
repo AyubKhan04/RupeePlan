@@ -7,11 +7,11 @@ from __future__ import annotations
 
 import os
 
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import FastAPI, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import ValidationError
 
-from . import admin, ai
+from . import admin, ai, voice
 from .app_store import EVENT_NAMES, AppStore
 from .engine import scam, tools
 from .engine.planner import build_all, solve_goal
@@ -30,6 +30,8 @@ from .schemas import (
     SavedAnswers,
     RetirementRequest,
     ScamCheckRequest,
+    TripSaveRequest,
+    TtsRequest,
 )
 from .security import SecurityHeadersMiddleware, SlidingWindowLimiter, client_ip
 
@@ -54,6 +56,8 @@ def create_app(store: RatesStore | None = None, app_store: AppStore | None = Non
     app.state.feedback_limiter = SlidingWindowLimiter(limit=10, window=60 * 60)
     app.state.event_limiter = SlidingWindowLimiter(limit=120, window=60)
     app.state.ai_counter = ai.make_counter()
+    app.state.voice_counter = voice.make_counter()
+    app.state.ai_cache = {}  # (lang, sha256 of text) -> opinion; identical messages are only checked once
 
     origins = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
     app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
@@ -121,8 +125,14 @@ def create_app(store: RatesStore | None = None, app_store: AppStore | None = Non
         out["ai"] = None
         out["ai_available"] = ai.enabled()
         if req.use_ai and ai.enabled():
-            if request.app.state.ai_counter.take(client_ip(request)):
-                opinion = ai.scam_opinion(req.text, req.lang)
+            key = voice.cache_key(req.text.strip(), req.lang)
+            cache = request.app.state.ai_cache
+            if key in cache or request.app.state.ai_counter.take(client_ip(request)):
+                opinion = cache[key] if key in cache else ai.scam_opinion(req.text, req.lang)
+                if opinion and key not in cache:
+                    if len(cache) >= 500:
+                        cache.pop(next(iter(cache)))
+                    cache[key] = opinion
                 if opinion:
                     # The AI can only add warning signs or raise the level.
                     out["flags"] = list(dict.fromkeys(out["flags"] + opinion["flags"]))
@@ -189,6 +199,56 @@ def create_app(store: RatesStore | None = None, app_store: AppStore | None = Non
             return travel.plan_trip(req, request.app.state.travel_store.current())
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    @app.post("/api/travel/save")
+    def travel_save(req: TripSaveRequest, request: Request) -> dict:
+        limited(request)
+        fixed = request.app.state.rates_store.current().fixed
+        return travel.save_for_trip(req.target, req.months, fixed["bank_rd"].rate, fixed["savings"].rate)
+
+    # ------------------------------------------------------------ Week 7: voice
+
+    @app.get("/api/voice/status")
+    def voice_status() -> dict:
+        on = voice.enabled()
+        return {"stt": on, "tts_langs": sorted(voice.SARVAM_LANGS) if on else []}
+
+    def voice_allowed(request: Request) -> None:
+        if not voice.enabled():
+            raise HTTPException(status_code=503, detail="Voice service is not switched on")
+        if not request.app.state.voice_counter.take(client_ip(request)):
+            raise HTTPException(status_code=429, detail="Daily voice limit reached")
+
+    @app.post("/api/voice/stt")
+    async def voice_stt(request: Request, file: UploadFile = File(...), lang: str = Form("en")) -> dict:
+        limited(request)
+        if not voice.enabled():
+            raise HTTPException(status_code=503, detail="Voice service is not switched on")
+        audio = await file.read(voice.MAX_AUDIO_BYTES + 1)
+        if len(audio) > voice.MAX_AUDIO_BYTES:
+            raise HTTPException(status_code=413, detail="Recording too long")
+        if not (file.content_type or "").startswith("audio/"):
+            raise HTTPException(status_code=415, detail="Not audio")
+        voice_allowed(request)
+        text = voice.speech_to_text(audio, file.content_type or "audio/webm", lang if lang.isalpha() else "en")
+        if text is None:
+            raise HTTPException(status_code=502, detail="Couldn't understand the recording")
+        return {"text": text}
+
+    @app.post("/api/voice/tts")
+    def voice_tts(req: TtsRequest, request: Request) -> Response:
+        limited(request)
+        if not voice.enabled() or req.lang not in voice.SARVAM_LANGS:
+            raise HTTPException(status_code=503, detail="Read aloud is not available for this language")
+        key = voice.cache_key(req.text, req.lang)
+        audio = voice.tts_cache.get(key)
+        if audio is None:
+            voice_allowed(request)
+            audio = voice.text_to_speech(req.text, req.lang)
+            if audio is None:
+                raise HTTPException(status_code=502, detail="Read aloud failed")
+            voice.tts_cache.put(key, audio)
+        return Response(content=audio, media_type="audio/wav", headers={"Cache-Control": "private, max-age=3600"})
 
     @app.get("/api/about")
     def about(request: Request) -> dict:

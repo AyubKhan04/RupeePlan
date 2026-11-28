@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import { ApiError, getJSON, postJSON } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { track } from "@/lib/track";
+import { MicButton } from "@/components/MicButton";
+import { ReadAloud } from "@/components/ReadAloud";
+import { TypeInScriptToggle, useTypeInScript } from "@/components/TypeInScript";
 
 type Flag = keyof ReturnType<typeof useI18n>["m"]["scam"]["flags"];
 type Result = {
@@ -31,6 +34,7 @@ export default function ScamCheckPage() {
   const [error, setError] = useState<string | null>(null);
   const [res, setRes] = useState<Result | null>(null);
   const [aiOn, setAiOn] = useState(false);
+  const typing = useTypeInScript();
 
   useEffect(() => {
     getJSON<{ ai_scam_check: boolean }>("/api/about").then((a) => setAiOn(a.ai_scam_check)).catch(() => {});
@@ -77,11 +81,20 @@ export default function ScamCheckPage() {
             placeholder={t("scam.placeholder")}
             value={text}
             onChange={(e) => {
-              setText(e.target.value);
+              setText(typing.convert(e.target));
               setError(null);
             }}
             aria-describedby="scam-privacy"
           />
+          <div className="input-tools">
+            <MicButton
+              onText={(said) => {
+                setText((v) => (v ? `${v} ${said}` : said).slice(0, 5000));
+                setError(null);
+              }}
+            />
+            <TypeInScriptToggle />
+          </div>
           <p className="small-note" id="scam-privacy">🔒 {aiOn ? t("scam.privacyAi") : t("scam.privacy")}</p>
           <div className="row">
             <button className="btn" type="submit" disabled={busy}>{busy ? t("scam.checking") : t("scam.check")}</button>
@@ -108,6 +121,16 @@ export default function ScamCheckPage() {
                 <span aria-hidden="true">{ICON[res.level]}</span>
                 <strong>{t(`scam.level_${res.level}`)}</strong>
               </div>
+              <ReadAloud
+                text={() =>
+                  [
+                    t(`scam.level_${res.level}`),
+                    res.level === "green" ? t("scam.green_note") : "",
+                    ...res.flags.map((f) => `${m.scam.flags[f]?.title ?? ""}. ${m.scam.flags[f]?.body ?? ""}`),
+                    res.ai?.explanation ?? "",
+                  ].filter(Boolean).join(". ")
+                }
+              />
               {res.level === "green" && <p>{t("scam.green_note")}</p>}
               {res.flags.length > 0 && (
                 <>

@@ -1,5 +1,5 @@
 // Week 5 text, हिन्दी. Draft translation: needs native-speaker and legal review before launch.
-import type { en5 } from "./en";
+import type { en5 } from "./en.ts";
 
 export const hi5: typeof en5 = {
   menu5: {

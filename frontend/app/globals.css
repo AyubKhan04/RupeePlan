@@ -38,7 +38,7 @@
   --shadow: 0 1px 2px rgba(15, 35, 64, 0.05), 0 10px 30px rgba(15, 35, 64, 0.06);
   --shadow-lift: 0 2px 4px rgba(15, 35, 64, 0.06), 0 18px 40px rgba(15, 35, 64, 0.1);
 
-  --font: "Noto Sans", "Noto Sans Tamil", "Noto Sans Devanagari", system-ui, "Segoe UI", Arial, sans-serif;
+  --font: "Noto Sans", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Bengali", "Noto Sans Gujarati", system-ui, "Segoe UI", Arial, sans-serif;
   color-scheme: light;
 }
 
@@ -707,3 +707,58 @@ html[data-contrast="high"] .btn.whatsapp, html[data-contrast="high"] .btn.danger
 }
 /* On phones the header is tall, so let it scroll away instead of covering the page. */
 @media (max-width: 700px) { .topbar { position: static; } }
+
+/* ---------- Week 7: voice, typing help, tour, save for a trip ---------- */
+.input-tools { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.input-tools .text-input { flex: 1 1 14rem; min-width: 0; }
+.mic-wrap { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.mic-btn { min-height: 2.6rem; font-size: 0.88rem; gap: 0.4rem; }
+.mic-btn.live { background: var(--growth-soft); border-color: var(--growth); color: var(--growth); animation: mic-pulse 1.4s ease-in-out infinite; }
+@keyframes mic-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(180, 35, 24, 0.35); } 50% { box-shadow: 0 0 0 0.45rem rgba(180, 35, 24, 0); } }
+@media (prefers-reduced-motion: reduce) { .mic-btn.live { animation: none; } }
+.mic-live { color: var(--growth); font-weight: 600; }
+.custom-amount .mic-wrap { margin-top: 0.55rem; }
+
+.translit-toggle { display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.82rem; color: var(--ink-2); cursor: pointer; margin-top: 0.2rem; }
+.translit-toggle input { width: 1.15rem; height: 1.15rem; margin-top: 0.1rem; accent-color: var(--brand); flex: none; }
+
+.read-aloud { display: inline-flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.plans-head .read-aloud { margin: 0.25rem 0; }
+.trip-result > .read-aloud { justify-self: start; }
+
+.tour { position: fixed; inset: auto 1.2rem 1.2rem auto; z-index: 60; max-width: 24rem; width: calc(100vw - 2.4rem); }
+.tour-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-lift); padding: 1.3rem 1.4rem 1.2rem; display: grid; gap: 0.6rem;
+  border-top: 4px solid var(--brand); animation: tour-in 0.25s ease-out;
+}
+@keyframes tour-in { from { transform: translateY(0.6rem); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tour-card { animation: none; } }
+.tour-top { display: flex; justify-content: space-between; align-items: center; }
+.tour-icon { font-size: 1.6rem; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; background: var(--brand-soft); border-radius: 50%; }
+.tour-card h2 { font-size: 1.1rem; letter-spacing: -0.01em; }
+.tour-card p { color: var(--ink-2); font-size: 0.92rem; line-height: 1.55; }
+.tour-dots { display: flex; gap: 0.35rem; }
+.tour-dots span { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--line-strong); }
+.tour-dots span.on { background: var(--brand); width: 1.3rem; border-radius: 99px; }
+.tour-card .row { justify-content: flex-end; }
+.tour-card .btn.quiet { margin-right: auto; }
+
+.lang-suggest {
+  position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 61;
+  background: var(--ink); color: var(--surface); border-radius: 14px; box-shadow: var(--shadow-lift);
+  padding: 0.8rem 1rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; max-width: calc(100vw - 2rem);
+}
+.lang-suggest .btn.quiet { color: var(--surface); }
+html[data-contrast="high"] .lang-suggest { border: 2px solid var(--line); }
+
+.save-trip { display: grid; gap: 0.45rem; background: var(--surface-2); box-shadow: none; }
+.months-row { display: flex; align-items: center; gap: 0.8rem; }
+.months-row input[type="range"] { flex: 1; accent-color: var(--brand); min-width: 0; }
+.months-row output { font-weight: 700; min-width: 5.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+.save-big { font-size: 1.35rem; font-weight: 800; color: var(--brand); letter-spacing: -0.01em; }
+
+@media (max-width: 700px) {
+  .tour { inset: auto 0.8rem 0.8rem 0.8rem; width: auto; }
+}
+@media print { .tour, .lang-suggest, .mic-wrap, .translit-toggle, .read-aloud { display: none !important; } }

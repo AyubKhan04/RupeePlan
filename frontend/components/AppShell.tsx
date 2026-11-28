@@ -1,18 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { I18nProvider, MESSAGES } from "@/lib/i18n";
+import { useCallback, useEffect, useState } from "react";
+import { I18nProvider, isLang, loadMessages } from "@/lib/i18n";
+import { en, type Messages } from "@/messages/en";
 import type { LangCode } from "@/lib/languages";
 import { load, save } from "@/lib/storage";
 import Feedback from "./Feedback";
+import { LangSuggest } from "./LangSuggest";
+import { TOUR_DONE_EVENT } from "./Tour";
 import TopBar, { TEXT_SIZES } from "./TopBar";
 
 const DEFAULT_SIZE = 2; // 20px
 
 /** Everything shared by every page: preferences, language, top bar and footer. */
 export default function AppShell({ children }: { children: React.ReactNode }) {
-  const [lang, setLang] = useState<LangCode>("en");
+  const [lang, setLangState] = useState<LangCode>("en");
+  const [messages, setMessages] = useState<Messages>(en);
+  // Switch only once the language file has arrived, so the page never shows a mix.
+  const setLang = useCallback((l: LangCode) => {
+    loadMessages(l)
+      .then((msgs) => {
+        setMessages(msgs);
+        setLangState(l);
+      })
+      .catch(() => {});
+  }, []);
   const [textSize, setTextSize] = useState(DEFAULT_SIZE);
   const [contrast, setContrast] = useState(false);
   const [showHint, setShowHint] = useState(false);
@@ -20,12 +33,16 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const savedLang = load<string>("lang", "en");
-    if (savedLang in MESSAGES) setLang(savedLang as LangCode);
+    if (isLang(savedLang) && savedLang !== "en") setLang(savedLang);
     const size = load<number>("textSize", DEFAULT_SIZE);
     if (size >= 0 && size < TEXT_SIZES.length) setTextSize(size);
     setContrast(load<boolean>("contrast", false));
-    setShowHint(!load<boolean>("hintSeen", false));
+    // The language hint waits until the first-visit tour is closed, so the two don't stack up.
+    const hint = () => setShowHint(!load<boolean>("hintSeen", false) && (load<boolean>("tourDone", false) || window.location.pathname !== "/"));
+    hint();
+    window.addEventListener(TOUR_DONE_EVENT, hint);
     setLoaded(true);
+    return () => window.removeEventListener(TOUR_DONE_EVENT, hint);
   }, []);
 
   useEffect(() => {
@@ -44,10 +61,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     if (loaded) save("lang", lang);
   }, [lang, loaded]);
 
-  const m = MESSAGES[lang];
+  const m = messages;
 
   return (
-    <I18nProvider lang={lang} setLang={setLang}>
+    <I18nProvider lang={lang} messages={messages} setLang={setLang}>
       <TopBar
         textSize={textSize}
         onTextSize={(i) => setTextSize(Math.max(0, Math.min(TEXT_SIZES.length - 1, i)))}
@@ -61,6 +78,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         }}
       />
       {children}
+      <LangSuggest />
       <Feedback />
       <footer className="footer no-print">
         <span>🔒 {m.footer.privacy}</span>

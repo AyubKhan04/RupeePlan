@@ -2,12 +2,32 @@
 
 import { createContext, useCallback, useContext, useMemo } from "react";
 import { en, type Messages } from "@/messages/en";
-import { hi } from "@/messages/hi";
-import { ta } from "@/messages/ta";
 import { fill } from "./format";
 import type { LangCode } from "./languages";
 
-export const MESSAGES: Record<LangCode, Messages> = { en, ta, hi };
+// English ships with every page. Other languages load only when someone picks them,
+// so adding a language doesn't make the site slower for everyone else.
+const LOADERS: Record<LangCode, () => Promise<Messages>> = {
+  en: async () => en,
+  ta: () => import("@/messages/ta").then((x) => x.ta),
+  hi: () => import("@/messages/hi").then((x) => x.hi),
+  te: () => import("@/messages/te").then((x) => x.te),
+  kn: () => import("@/messages/kn").then((x) => x.kn),
+  ml: () => import("@/messages/ml").then((x) => x.ml),
+  mr: () => import("@/messages/mr").then((x) => x.mr),
+  bn: () => import("@/messages/bn").then((x) => x.bn),
+  gu: () => import("@/messages/gu").then((x) => x.gu),
+};
+const cache: Partial<Record<LangCode, Messages>> = { en };
+
+export const isLang = (x: string): x is LangCode => Object.prototype.hasOwnProperty.call(LOADERS, x);
+
+export async function loadMessages(lang: LangCode): Promise<Messages> {
+  if (!cache[lang]) cache[lang] = await LOADERS[lang]();
+  return cache[lang]!;
+}
+
+export const cachedMessages = (lang: LangCode): Messages | undefined => cache[lang];
 
 type Ctx = {
   lang: LangCode;
@@ -24,14 +44,16 @@ function lookup(obj: unknown, path: string): unknown {
 
 export function I18nProvider({
   lang,
+  messages,
   setLang = () => {},
   children,
 }: {
   lang: LangCode;
+  messages?: Messages;
   setLang?: (l: LangCode) => void;
   children: React.ReactNode;
 }) {
-  const m = MESSAGES[lang];
+  const m = messages ?? cache[lang] ?? en;
   const t = useCallback(
     (path: string, vars?: Record<string, string | number>) => {
       const v = lookup(m, path) ?? lookup(en, path); // fall back to English if a key is missing

@@ -24,6 +24,11 @@ test("lakh and crore", () => {
 test("reading typed amounts", () => {
   assert.equal(parseAmount("25,000"), 25000);
   assert.equal(parseAmount("₹ 1,00,000"), 100000);
+  assert.equal(parseAmount("25 thousand rupees"), 25000);
+  assert.equal(parseAmount("2 லட்சம் ரூபாய்"), 200000);
+  assert.equal(parseAmount("5 हज़ार रुपये"), 5000);
+  assert.equal(parseAmount("1.5 crores"), 15000000);
+  assert.equal(parseAmount("10 ஆயிரம்"), 10000);
   assert.equal(parseAmount("2.5 lakh"), 250000);
   assert.equal(parseAmount("1cr"), 10000000);
   assert.equal(parseAmount("5k"), 5000);
@@ -34,4 +39,17 @@ test("reading typed amounts", () => {
 
 test("fill", () => {
   assert.equal(fill("Question {n} of {total}", { n: 2, total: 8 }), "Question 2 of 8");
+});
+
+test("parseAmount reads lakh, crore and thousand words in every supported language", () => {
+  assert.equal(parseAmount("2 లక్షలు"), 200000);
+  assert.equal(parseAmount("3 ಲಕ್ಷ ರೂಪಾಯಿ"), 300000);
+  assert.equal(parseAmount("1.5 ലക്ഷം രൂപ"), 150000);
+  assert.equal(parseAmount("5 লাখ টাকা"), 500000);
+  assert.equal(parseAmount("2 કરોડ રૂપિયા"), 20000000);
+  assert.equal(parseAmount("50 హాజార్"), null);
+  assert.equal(parseAmount("25 હજાર"), 25000);
+  assert.equal(parseAmount("10 ಸಾವಿರ"), 10000);
+  assert.equal(parseAmount("1 కోటి"), 10000000);
+  assert.equal(parseAmount("3 lacs"), 300000);
 });

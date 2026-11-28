@@ -227,3 +227,24 @@ def places_list(doc: TravelDoc) -> list[dict]:
         ({"id": cid, "name": c.name, "state": c.state, "best_months": c.best_months} for cid, c in doc.cities.items()),
         key=lambda x: x["name"],
     )
+
+
+def save_for_trip(target: int, months: int, rd_rate: float, savings_rate: float) -> dict:
+    """Monthly amount to reach a trip budget: a bank RD for 6 months or more, else a savings account.
+
+    Rounded up to the next ₹100 so the goal is always reached.
+    """
+    from .instruments import rd_maturity
+
+    if months >= 6:
+        product, rate = "bank_rd", rd_rate
+        per_rupee = rd_maturity(1, rate, months)
+    else:
+        product, rate = "savings", savings_rate
+        per_rupee = months * (1 + savings_rate / 100 * months / 24)  # simple interest, money in for half the time on average
+    monthly = math.ceil(target / per_rupee / 100) * 100
+    final = rd_maturity(monthly, rate, months) if product == "bank_rd" else monthly * per_rupee
+    return {
+        "product": product, "rate": rate, "months": months, "target": target, "monthly": monthly,
+        "paid_in": monthly * months, "final": round10(final), "interest": round10(final - monthly * months),
+    }

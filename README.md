@@ -10,7 +10,7 @@ one line, and which plan fits you best.
 
 > For education only. Not personalised investment advice. Consult a SEBI-registered adviser before investing.
 
-Built week by week from the project plan. Weeks 1 to 6 are done (see Progress below).
+Built week by week from the project plan. Weeks 1 to 7 are done (see Progress below).
 
 ![RupeeRoute: questions on the left, three plans on the right](docs/screenshot.png)
 
@@ -89,7 +89,11 @@ TypeScript makes sure every language file has every key.
   food, local travel, tickets, hidden costs (hotel GST, fees, buffer), totals per place / day / person,
   group split, day-by-day plan, best-time tips and links to check live prices. Estimates are edited on
   `/admin/travel` with version history.
-- **Next:** Week 7 save for a trip, voice, read aloud, typing help, guided tour, more languages; Week 8 browser and speed checks.
+- **Week 7:** speak instead of typing (browser speech first, optional Sarvam AI fallback with daily limits), read plans aloud,
+  type Indian-language words in English letters, a 3-step first-visit tour, an offer to switch language when you type in one,
+  a save-for-this-trip calculator (RD or savings), and 6 more languages: Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati
+  (drafts that need native-speaker review). Languages load only when chosen, so the page stays small.
+- **Next:** Week 8 browser and speed checks.
 
 ## Optional AI (scam checker)
 

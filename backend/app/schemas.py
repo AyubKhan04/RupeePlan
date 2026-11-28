@@ -226,3 +226,18 @@ class FeedbackRequest(BaseModel):
 class EventRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     name: str = Field(max_length=40)
+
+
+# ---------- Week 7: save for a trip, read aloud ----------
+
+
+class TripSaveRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    target: int = Field(ge=500, le=1_00_00_000)
+    months: int = Field(ge=1, le=60)
+
+
+class TtsRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    text: str = Field(min_length=1, max_length=1500)
+    lang: str = Field(default="en", pattern=r"^[a-z]{2,3}$")

@@ -1,17 +1,17 @@
 // All 22 official Indian languages plus English, each shown in its own script.
-// `ready: true` languages have a full translation file (rollout stage 1).
-export type LangCode = "en" | "ta" | "hi";
+// `ready: true` languages have a full translation file (rollout stages 1 and 2).
+export type LangCode = "en" | "ta" | "hi" | "te" | "kn" | "ml" | "mr" | "bn" | "gu";
 
 export const LANGUAGES: { code: string; native: string; english: string; ready: boolean; dir?: "rtl" }[] = [
   { code: "en", native: "English", english: "English", ready: true },
   { code: "ta", native: "தமிழ்", english: "Tamil", ready: true },
   { code: "hi", native: "हिन्दी", english: "Hindi", ready: true },
-  { code: "te", native: "తెలుగు", english: "Telugu", ready: false },
-  { code: "kn", native: "ಕನ್ನಡ", english: "Kannada", ready: false },
-  { code: "ml", native: "മലയാളം", english: "Malayalam", ready: false },
-  { code: "mr", native: "मराठी", english: "Marathi", ready: false },
-  { code: "bn", native: "বাংলা", english: "Bengali", ready: false },
-  { code: "gu", native: "ગુજરાતી", english: "Gujarati", ready: false },
+  { code: "te", native: "తెలుగు", english: "Telugu", ready: true },
+  { code: "kn", native: "ಕನ್ನಡ", english: "Kannada", ready: true },
+  { code: "ml", native: "മലയാളം", english: "Malayalam", ready: true },
+  { code: "mr", native: "मराठी", english: "Marathi", ready: true },
+  { code: "bn", native: "বাংলা", english: "Bengali", ready: true },
+  { code: "gu", native: "ગુજરાતી", english: "Gujarati", ready: true },
   { code: "or", native: "ଓଡ଼ିଆ", english: "Odia", ready: false },
   { code: "pa", native: "ਪੰਜਾਬੀ", english: "Punjabi", ready: false },
   { code: "as", native: "অসমীয়া", english: "Assamese", ready: false },
