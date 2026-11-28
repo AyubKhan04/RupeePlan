@@ -37,16 +37,21 @@ export function formatShort(amount: number, words: { lakh: string; crore: string
 }
 
 // Spoken or typed unit words in each supported language. Speech-to-text often gives these back.
-const LAKH = ["lakhs", "lakh", "lacs", "lac", "l", "லட்சம்", "लाख", "లక్షలు", "లక్ష", "ಲಕ್ಷ", "ലക്ഷം", "লাখ", "লক্ষ", "લાખ"];
-const CRORE = ["crores", "crore", "cr", "கோடி", "करोड़", "करोड", "కోట్లు", "కోటి", "ಕೋಟಿ", "കോടി", "কোটি", "કરોડ"];
-const THOUSAND = ["thousand", "k", "ஆயிரம்", "हज़ार", "हजार", "వేలు", "వేల", "ಸಾವಿರ", "ആയിരം", "হাজার", "હજાર"];
-const RUPEE_WORDS = /rupees?|rs\.?|inr|ரூபாய்|ரூ\.?|रुपये|रुपए|रुपया|रु\.?|రూపాయలు|రూపాయి|ರೂಪಾಯಿ|രൂപ|টাকা|রুপি|રૂપિયા|રૂ\.?/g;
+const LAKH = ["lakhs", "lakh", "lacs", "lac", "l", "லட்சம்", "लाख", "లక్షలు", "లక్ష", "ಲಕ್ಷ", "ലക്ഷം", "লাখ", "লক্ষ", "લાખ", "ଲକ୍ଷ", "ਲੱਖ", "لاکھ"];
+const CRORE = ["crores", "crore", "cr", "கோடி", "करोड़", "करोड", "కోట్లు", "కోటి", "ಕೋಟಿ", "കോടി", "কোটি", "કરોડ", "କୋଟି", "ਕਰੋੜ", "کروڑ"];
+const THOUSAND = ["thousand", "k", "ஆயிரம்", "हज़ार", "हजार", "వేలు", "వేల", "ಸಾವಿರ", "ആയിരം", "হাজার", "હજાર", "ହଜାର", "ਹਜ਼ਾਰ", "ਹਜਾਰ", "হাজাৰ", "ہزار"];
+const RUPEE_WORDS = /rupees?|rs\.?|inr|ரூபாய்|ரூ\.?|रुपये|रुपए|रुपया|रु\.?|రూపాయలు|రూపాయి|ರೂಪಾಯಿ|രൂപ|টাকা|রুপি|રૂપિયા|રૂ\.?|ଟଙ୍କା|ਰੁਪਏ|ਰੁਪਈਏ|টকা|روپے|روپیہ|روپئے/g;
 const UNIT_RE = new RegExp(`^(\\d+(?:\\.\\d+)?)(${[...CRORE, ...LAKH, ...THOUSAND].sort((a, b) => b.length - a.length).join("|")})?$`);
+
+/** Urdu keyboards and speech can give Arabic-Indic digits (٠١٢ or ۰۱۲); turn them into 0-9. */
+function toAsciiDigits(text: string): string {
+  return text.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (d) => String((d.codePointAt(0)! & 0xf) % 10));
+}
 
 /** Read a typed amount like "25,000", "₹ 1,00,000" or "2.5 lakh" into rupees. */
 export function parseAmount(input: string): number | null {
   // Also takes what speech-to-text gives back, such as "25 thousand rupees" or "2 லட்சம் ரூபாய்".
-  const s = input.toLowerCase().replace(RUPEE_WORDS, "").replace(/[₹,\s]/g, "");
+  const s = toAsciiDigits(input).toLowerCase().replace(RUPEE_WORDS, "").replace(/[₹,٬\s]/g, "");
   const m = s.match(UNIT_RE);
   if (!m) return null;
   const num = parseFloat(m[1]);
@@ -60,6 +65,14 @@ export function parseAmount(input: string): number | null {
   return Number.isFinite(value) ? value : null;
 }
 
+/**
+ * Put values into a sentence. An amount like "₹5,400" gets an invisible left-to-right mark
+ * first, so inside right-to-left text (Urdu) the ₹ stays in front of the number.
+ */
 export function fill(template: string, vars: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`));
+  return template.replace(/\{(\w+)\}/g, (_, k) => {
+    if (!(k in vars)) return `{${k}}`;
+    const v = String(vars[k]);
+    return /^-?₹/.test(v) ? `\u200E${v}` : v;
+  });
 }

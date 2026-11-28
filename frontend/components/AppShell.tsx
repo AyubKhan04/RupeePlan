@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { I18nProvider, isLang, loadMessages } from "@/lib/i18n";
 import { en, type Messages } from "@/messages/en";
-import type { LangCode } from "@/lib/languages";
+import { LANGUAGES, type LangCode } from "@/lib/languages";
 import { load, save } from "@/lib/storage";
 import Feedback from "./Feedback";
 import { LangSuggest } from "./LangSuggest";
@@ -58,6 +58,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    document.documentElement.dir = LANGUAGES.find((l) => l.code === lang)?.dir ?? "ltr";
     if (loaded) save("lang", lang);
   }, [lang, loaded]);
 

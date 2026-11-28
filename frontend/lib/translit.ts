@@ -148,6 +148,11 @@ export function detectScript(text: string): string | null {
       c >= 0x0600 && c <= 0x06ff ? "ur" : null;
     if (lang) counts[lang] = (counts[lang] ?? 0) + 1;
   }
+  // Assamese shares the Bengali block; ৰ and ৱ are used only in Assamese.
+  if (counts.bn && /[\u09F0\u09F1]/.test(text)) {
+    counts.as = counts.bn;
+    delete counts.bn;
+  }
   const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
   return best && best[1] >= 3 ? best[0] : null;
 }

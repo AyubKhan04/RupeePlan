@@ -39,6 +39,7 @@ test("reading typed amounts", () => {
 
 test("fill", () => {
   assert.equal(fill("Question {n} of {total}", { n: 2, total: 8 }), "Question 2 of 8");
+  assert.equal(fill("Save {amount}", { amount: "₹5,400" }), "Save \u200E₹5,400");
 });
 
 test("parseAmount reads lakh, crore and thousand words in every supported language", () => {
@@ -47,6 +48,11 @@ test("parseAmount reads lakh, crore and thousand words in every supported langua
   assert.equal(parseAmount("1.5 ലക്ഷം രൂപ"), 150000);
   assert.equal(parseAmount("5 লাখ টাকা"), 500000);
   assert.equal(parseAmount("2 કરોડ રૂપિયા"), 20000000);
+  assert.equal(parseAmount("5 ଲକ୍ଷ ଟଙ୍କା"), 500000);
+  assert.equal(parseAmount("3 ਲੱਖ ਰੁਪਏ"), 300000);
+  assert.equal(parseAmount("20 হাজাৰ টকা"), 20000);
+  assert.equal(parseAmount("2 لاکھ روپے"), 200000);
+  assert.equal(parseAmount("۲۵٬۰۰۰"), 25000);
   assert.equal(parseAmount("50 హాజార్"), null);
   assert.equal(parseAmount("25 હજાર"), 25000);
   assert.equal(parseAmount("10 ಸಾವಿರ"), 10000);

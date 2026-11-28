@@ -18,12 +18,18 @@ import "@fontsource/noto-sans-bengali/400.css";
 import "@fontsource/noto-sans-bengali/700.css";
 import "@fontsource/noto-sans-gujarati/400.css";
 import "@fontsource/noto-sans-gujarati/700.css";
+import "@fontsource/noto-sans-oriya/400.css";
+import "@fontsource/noto-sans-oriya/700.css";
+import "@fontsource/noto-sans-gurmukhi/400.css";
+import "@fontsource/noto-sans-gurmukhi/700.css";
+import "@fontsource/noto-nastaliq-urdu/400.css";
+import "@fontsource/noto-nastaliq-urdu/700.css";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
 
 export const metadata: Metadata = {
   title: "RupeeRoute: simple investment plans, no sign-up",
-  description: "Clear investment plans in plain words, in English and 8 Indian languages. No sign-up, no personal data.",
+  description: "Clear investment plans in plain words, in English and 12 Indian languages. No sign-up, no personal data.",
   icons: { icon: "/favicon.svg" },
 };
 

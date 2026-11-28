@@ -17,6 +17,10 @@ const LOADERS: Record<LangCode, () => Promise<Messages>> = {
   mr: () => import("@/messages/mr").then((x) => x.mr),
   bn: () => import("@/messages/bn").then((x) => x.bn),
   gu: () => import("@/messages/gu").then((x) => x.gu),
+  or: () => import("@/messages/or").then((x) => x.or),
+  pa: () => import("@/messages/pa").then((x) => x.pa),
+  as: () => import("@/messages/as").then((x) => x.as),
+  ur: () => import("@/messages/ur").then((x) => x.ur),
 };
 const cache: Partial<Record<LangCode, Messages>> = { en };
 

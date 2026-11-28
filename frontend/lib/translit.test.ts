@@ -42,4 +42,6 @@ test("detectScript", () => {
   assert.equal(detectScript("नमस्ते दोस्त"), "hi");
   assert.equal(detectScript("hello"), null);
   assert.equal(detectScript("అమ్మ నాన్న"), "te");
+  assert.equal(detectScript("আমি বাংলায় কথা বলি"), "bn");
+  assert.equal(detectScript("মই অসমীয়াত কথা পাতো, ৰাতিপুৱা"), "as");
 });
