@@ -11,9 +11,9 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from . import admin
-from .engine.planner import build_all
+from .engine.planner import build_all, solve_goal
 from .rates_store import RatesStore
-from .schemas import PlanRequest
+from .schemas import GoalRequest, PlanRequest
 from .security import SecurityHeadersMiddleware, SlidingWindowLimiter, client_ip
 
 PLAN_REQUESTS_PER_MINUTE = int(os.environ.get("PLAN_REQUESTS_PER_MINUTE", "120"))
@@ -48,6 +48,12 @@ def create_app(store: RatesStore | None = None) -> FastAPI:
         if not request.app.state.plan_limiter.hit(client_ip(request)):
             raise HTTPException(status_code=429, detail="Too many requests. Please wait a minute.")
         return build_all(req, request.app.state.rates_store.current())
+
+    @app.post("/api/goal")
+    def goal(req: GoalRequest, request: Request) -> dict:
+        if not request.app.state.plan_limiter.hit(client_ip(request)):
+            raise HTTPException(status_code=429, detail="Too many requests. Please wait a minute.")
+        return solve_goal(req, request.app.state.rates_store.current())
 
     app.include_router(admin.router)
     return app

@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 Stage = Literal["student", "early", "mid", "retired"]
 InvestType = Literal["monthly", "onetime"]
 Answer = Literal["yes", "no", "unsure"]
+TaxBand = Literal["upto12", "12to16", "16to20", "20to24", "above24", "unsure"]
 
 FIXED_KEYS = ("bank_fd", "bank_rd", "po_rd", "ppf", "nsc", "scss", "savings")
 MARKET_KEYS = ("index_fund", "flexi_cap", "hybrid_fund", "debt_fund", "gold_fund")
@@ -28,9 +29,21 @@ class PlanRequest(BaseModel):
     stage: Stage
     invest_type: InvestType
     amount: int = Field(ge=100, le=10_00_00_000, description="Rupees, per month or one time")
-    years: Literal[1, 3, 5, 10]
+    years: int = Field(ge=1, le=30)
     risk: Literal[0, 1, 2] = Field(description="0 = can't lose money, 1 = small ups and downs, 2 = big ups and downs")
     readiness: Readiness = Field(default_factory=Readiness)
+    tax: TaxBand | None = Field(default=None, description="Yearly income band, for after-tax returns")
+
+
+class GoalRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    stage: Stage
+    invest_type: InvestType = "monthly"
+    target: int = Field(ge=1000, le=100_00_00_000, description="Rupees needed at the end")
+    years: int = Field(ge=1, le=30)
+    risk: Literal[0, 1, 2] = 1
+    readiness: Readiness = Field(default_factory=Readiness)
+    tax: TaxBand | None = None
 
 
 # ---------- Rates document (what the admin page edits) ----------
@@ -80,6 +93,19 @@ class Limits(BaseModel):
     scss_max: int = Field(ge=1000, le=1_00_00_000)
 
 
+class TaxRules(BaseModel):
+    """Tax rules as of Budget 2025 (new regime). Editable on the admin page after each Budget."""
+
+    model_config = ConfigDict(extra="forbid")
+    equity_ltcg: float = Field(default=12.5, ge=0, le=50)
+    equity_stcg: float = Field(default=20.0, ge=0, le=50)
+    equity_ltcg_exemption: int = Field(default=125000, ge=0, le=10_00_000)
+    gold_ltcg: float = Field(default=12.5, ge=0, le=50)
+    cess: float = Field(default=4.0, ge=0, le=10)
+    source: str = Field(default="Income Tax Act as amended by the Finance Act 2025 (new regime)", max_length=300)
+    updated_on: date = date(2026, 11, 28)
+
+
 class RatesDoc(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: int = 1
@@ -88,6 +114,7 @@ class RatesDoc(BaseModel):
     market: dict[str, MarketRate]
     inflation: FixedRate
     limits: Limits
+    tax: TaxRules = Field(default_factory=TaxRules)
 
     @field_validator("fixed")
     @classmethod

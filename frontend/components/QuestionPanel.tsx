@@ -23,6 +23,18 @@ interface Question {
 
 const MONTHLY_AMOUNTS = [1000, 5000, 10000, 100000];
 const ONETIME_AMOUNTS = [10000, 50000, 100000, 500000];
+const TARGET_AMOUNTS = [50000, 100000, 300000, 1000000];
+const GOALS = ["bike", "laptop", "education", "home", "trip", "wedding", "other"] as const;
+const TAX_BANDS = [
+  ["upto12", "upto12"],
+  ["12to16", "b12to16"],
+  ["16to20", "b16to20"],
+  ["20to24", "b20to24"],
+  ["above24", "above24"],
+  ["unsure", "unsure"],
+] as const;
+
+const money = (v: number, words: { lakh: string; crore: string }) => (v >= 100000 ? formatShort(v, words) : formatINR(v));
 
 function useQuestions(a: Answers): Question[] {
   const { t, m } = useI18n();
@@ -32,7 +44,17 @@ function useQuestions(a: Answers): Question[] {
     { value: "unsure", label: t("answers.unsure") },
   ];
   const presets = a.invest_type === "onetime" ? ONETIME_AMOUNTS : MONTHLY_AMOUNTS;
+  const goalMode = a.mode === "goal";
   const qs: (Question | false)[] = [
+    {
+      field: "mode",
+      title: t("q.mode.title"),
+      help: t("q.mode.help"),
+      options: [
+        { value: "invest", label: t("q.mode.invest"), sub: t("q.mode.investSub") },
+        { value: "goal", label: t("q.mode.goal"), sub: t("q.mode.goalSub") },
+      ],
+    },
     {
       field: "stage",
       title: t("q.stage.title"),
@@ -51,7 +73,20 @@ function useQuestions(a: Answers): Question[] {
       help: t("q.term.help"),
       options: yesNo,
     },
-    {
+    goalMode && {
+      field: "goal",
+      title: t("q.goal.title"),
+      help: t("q.goal.help"),
+      options: GOALS.map((g) => ({ value: g, label: t(`q.goal.${g}`) })),
+    },
+    goalMode && {
+      field: "target",
+      kind: "amount",
+      title: t("q.target.title"),
+      help: t("q.target.help"),
+      options: TARGET_AMOUNTS.map((v) => ({ value: v, label: money(v, m.money) })),
+    },
+    !goalMode && {
       field: "invest_type",
       title: t("q.type.title"),
       help: t("q.type.help"),
@@ -60,16 +95,16 @@ function useQuestions(a: Answers): Question[] {
         { value: "onetime", label: t("q.type.onetime"), sub: t("q.type.onetimeSub") },
       ],
     },
-    {
+    !goalMode && {
       field: "amount",
       kind: "amount",
       title: a.invest_type === "onetime" ? t("q.amount.titleOnetime") : t("q.amount.titleMonthly"),
       help: t("q.amount.help"),
-      options: presets.map((v) => ({ value: v, label: v >= 100000 ? formatShort(v, m.money) : formatINR(v) })),
+      options: presets.map((v) => ({ value: v, label: money(v, m.money) })),
     },
     {
       field: "years",
-      title: t("q.years.title"),
+      title: goalMode ? t("q.years.goalTitle") : t("q.years.title"),
       help: t("q.years.help"),
       options: [1, 3, 5, 10].map((y) => ({ value: y, label: t(`q.years.y${y}`) })),
     },
@@ -79,14 +114,25 @@ function useQuestions(a: Answers): Question[] {
       help: t("q.risk.help"),
       options: [0, 1, 2].map((r) => ({ value: r, label: t(`q.risk.r${r}`), sub: t(`q.risk.r${r}Sub`) })),
     },
+    {
+      field: "tax",
+      title: t("q.tax.title"),
+      help: t("q.tax.help"),
+      options: TAX_BANDS.map(([value, key]) => ({
+        value,
+        label: t(`q.tax.${key}`),
+        sub: value === "upto12" ? t("q.tax.upto12Sub") : undefined,
+      })),
+    },
   ];
   return qs.filter(Boolean) as Question[];
 }
 
-function answerText(q: Question, value: unknown, m: ReturnType<typeof useI18n>["m"]): string {
+function answerText(q: Question, value: unknown, i18n: ReturnType<typeof useI18n>): string {
   const opt = q.options.find((o) => o.value === value);
   if (opt) return opt.label;
-  if (q.kind === "amount" && typeof value === "number") return value >= 100000 ? formatShort(value, m.money) : formatINR(value);
+  if (q.kind === "amount" && typeof value === "number") return money(value, i18n.m.money);
+  if (q.field === "years" && typeof value === "number") return i18n.t("plans.yearsN", { n: value });
   return "";
 }
 
@@ -100,7 +146,8 @@ interface Props {
 }
 
 export default function QuestionPanel({ answers, step, onAnswer, onStep, onReset, welcome }: Props) {
-  const { t, m } = useI18n();
+  const i18n = useI18n();
+  const { t, m } = i18n;
   const questions = useQuestions(answers);
   const total = questions.length;
   const done = step >= total;
@@ -130,7 +177,7 @@ export default function QuestionPanel({ answers, step, onAnswer, onStep, onReset
       setCustomError(true);
       return;
     }
-    choose("amount", parsed);
+    choose(q.field, parsed);
   };
 
   const pct = Math.round((Math.min(step, total) / total) * 100);
@@ -161,7 +208,7 @@ export default function QuestionPanel({ answers, step, onAnswer, onStep, onReset
                 <span>
                   <span className="s-q">{qq.title}</span>
                   <br />
-                  <span className="s-a">{answerText(qq, answers[qq.field], m)}</span>
+                  <span className="s-a">{answerText(qq, answers[qq.field], i18n)}</span>
                 </span>
                 <button onClick={() => onStep(i)} aria-label={`${t("nav.change")}: ${qq.title}`}>
                   {t("nav.change")}
@@ -174,7 +221,7 @@ export default function QuestionPanel({ answers, step, onAnswer, onStep, onReset
         <div className="fade-in" key={q.field}>
           <h2 id="q-title" ref={titleRef} tabIndex={-1} className="q-title">{q.title}</h2>
           <p className="q-help" id={`help-${q.field}`}>{q.help}</p>
-          <div className={`options${q.kind === "amount" ? " amounts" : ""}`} role="group" aria-labelledby="q-title" aria-describedby={`help-${q.field}`}>
+          <div className={`options${q.kind === "amount" || q.field === "goal" ? " amounts" : ""}`} role="group" aria-labelledby="q-title" aria-describedby={`help-${q.field}`}>
             {q.options.map((o) => {
               const selected = answers[q.field] === o.value;
               return (

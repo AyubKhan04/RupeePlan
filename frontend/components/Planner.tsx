@@ -161,7 +161,13 @@ export default function Planner() {
           onReset={reset}
           welcome={welcome}
         />
-        <PlansPanel answers={answers} data={data} status={status} onRetry={() => runPlans(answers)} />
+        <PlansPanel
+          answers={answers}
+          data={data}
+          status={status}
+          onRetry={() => runPlans(answers)}
+          onChange={(patch) => setAnswers((a) => ({ ...a, ...patch }))}
+        />
       </main>
       <footer className="footer">
         <span>🔒 {m.footer.privacy}</span>

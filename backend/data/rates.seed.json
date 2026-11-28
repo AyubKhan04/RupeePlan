@@ -43,50 +43,130 @@
       "source": "Nifty 50 index fund. Rounded from historical rolling yearly returns of the Nifty 50 TRI. Past returns don't guarantee future returns.",
       "updated_on": "2026-11-28",
       "returns": {
-        "1": {"bad": -25, "normal": 11, "good": 35},
-        "3": {"bad": -3, "normal": 11, "good": 22},
-        "5": {"bad": 3, "normal": 11, "good": 17},
-        "10": {"bad": 6, "normal": 11, "good": 15}
+        "1": {
+          "bad": -25,
+          "normal": 11,
+          "good": 35
+        },
+        "3": {
+          "bad": -3,
+          "normal": 11,
+          "good": 22
+        },
+        "5": {
+          "bad": 3,
+          "normal": 11,
+          "good": 17
+        },
+        "10": {
+          "bad": 6,
+          "normal": 11,
+          "good": 15
+        }
       }
     },
     "flexi_cap": {
       "source": "Flexi-cap equity fund category. Rounded from historical category rolling returns. Past returns don't guarantee future returns.",
       "updated_on": "2026-11-28",
       "returns": {
-        "1": {"bad": -28, "normal": 12, "good": 40},
-        "3": {"bad": -4, "normal": 12, "good": 25},
-        "5": {"bad": 3, "normal": 12, "good": 19},
-        "10": {"bad": 6, "normal": 12, "good": 16}
+        "1": {
+          "bad": -28,
+          "normal": 12,
+          "good": 40
+        },
+        "3": {
+          "bad": -4,
+          "normal": 12,
+          "good": 25
+        },
+        "5": {
+          "bad": 3,
+          "normal": 12,
+          "good": 19
+        },
+        "10": {
+          "bad": 6,
+          "normal": 12,
+          "good": 16
+        }
       }
     },
     "hybrid_fund": {
       "source": "Balanced advantage / hybrid fund category. Rounded from historical category rolling returns. Past returns don't guarantee future returns.",
       "updated_on": "2026-11-28",
       "returns": {
-        "1": {"bad": -15, "normal": 9, "good": 25},
-        "3": {"bad": 0, "normal": 9, "good": 16},
-        "5": {"bad": 4, "normal": 9, "good": 13},
-        "10": {"bad": 6, "normal": 9, "good": 12}
+        "1": {
+          "bad": -15,
+          "normal": 9,
+          "good": 25
+        },
+        "3": {
+          "bad": 0,
+          "normal": 9,
+          "good": 16
+        },
+        "5": {
+          "bad": 4,
+          "normal": 9,
+          "good": 13
+        },
+        "10": {
+          "bad": 6,
+          "normal": 9,
+          "good": 12
+        }
       }
     },
     "debt_fund": {
       "source": "Short-duration debt fund category. Rounded from historical category rolling returns. Past returns don't guarantee future returns.",
       "updated_on": "2026-11-28",
       "returns": {
-        "1": {"bad": 3, "normal": 6.5, "good": 8},
-        "3": {"bad": 4.5, "normal": 6.5, "good": 7.5},
-        "5": {"bad": 5, "normal": 6.5, "good": 7.5},
-        "10": {"bad": 5.5, "normal": 6.5, "good": 7.5}
+        "1": {
+          "bad": 3,
+          "normal": 6.5,
+          "good": 8
+        },
+        "3": {
+          "bad": 4.5,
+          "normal": 6.5,
+          "good": 7.5
+        },
+        "5": {
+          "bad": 5,
+          "normal": 6.5,
+          "good": 7.5
+        },
+        "10": {
+          "bad": 5.5,
+          "normal": 6.5,
+          "good": 7.5
+        }
       }
     },
     "gold_fund": {
       "source": "Gold ETF / gold fund. Rounded from historical rolling yearly returns of domestic gold prices. Past returns don't guarantee future returns.",
       "updated_on": "2026-11-28",
       "returns": {
-        "1": {"bad": -15, "normal": 9, "good": 25},
-        "3": {"bad": -4, "normal": 9, "good": 18},
-        "5": {"bad": 0, "normal": 9, "good": 15},
-        "10": {"bad": 3, "normal": 9, "good": 13}
+        "1": {
+          "bad": -15,
+          "normal": 9,
+          "good": 25
+        },
+        "3": {
+          "bad": -4,
+          "normal": 9,
+          "good": 18
+        },
+        "5": {
+          "bad": 0,
+          "normal": 9,
+          "good": 15
+        },
+        "10": {
+          "bad": 3,
+          "normal": 9,
+          "good": 13
+        }
       }
     }
   },
@@ -98,5 +178,14 @@
   "limits": {
     "ppf_max_per_year": 150000,
     "scss_max": 3000000
+  },
+  "tax": {
+    "equity_ltcg": 12.5,
+    "equity_stcg": 20.0,
+    "equity_ltcg_exemption": 125000,
+    "gold_ltcg": 12.5,
+    "cess": 4.0,
+    "source": "Income Tax Act as amended by the Finance Act 2025 (new regime)",
+    "updated_on": "2026-11-28"
   }
 }

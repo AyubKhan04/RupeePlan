@@ -410,3 +410,33 @@ button { cursor: pointer; }
   .layout { padding: 1rem; }
   .questions { padding: 1.1rem; }
 }
+
+/* ---------- What if + inflation (Week 3) ---------- */
+
+.whatif { padding: 1.1rem 1.3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 2rem; }
+.whatif-head { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
+.whatif-head h2 { font-size: 1rem; }
+.whatif-head p { font-size: 0.78rem; color: var(--ink-3); }
+.whatif-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.2rem 0.8rem; }
+.whatif-row label { font-size: 0.8rem; color: var(--ink-2); font-weight: 600; }
+.whatif-row output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.whatif-row input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--brand); height: 2rem; cursor: pointer; }
+@media (max-width: 800px) { .whatif { grid-template-columns: 1fr; } }
+
+.inflation { padding: 1.1rem 1.3rem; display: flex; gap: 1rem; align-items: flex-start; }
+.inflation h2 { font-size: 1rem; margin-bottom: 0.25rem; }
+.inflation p { font-size: 0.85rem; color: var(--ink-2); }
+.inflation p + p { margin-top: 0.3rem; }
+.inflation .muted { color: var(--ink-3); font-size: 0.8rem; }
+.inflation-icon { font-size: 1.5rem; line-height: 1; }
+
+.need {
+  margin: 0.8rem 0 0; padding: 0.7rem 0.9rem; border-radius: 12px;
+  background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.need-amt { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.need-sub { font-size: 0.75rem; color: var(--ink-2); }
+.after-tax { display: flex; justify-content: space-between; gap: 0.6rem; margin-top: 0.45rem; padding-top: 0.45rem; border-top: 1px dashed var(--line-strong); font-size: 0.8rem; }
+.after-tax .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.today { font-size: 0.72rem; color: var(--ink-3); margin-top: 0.2rem; }
+.page-notes { font-size: 0.75rem; color: var(--ink-3); padding: 0 0.3rem; display: grid; gap: 0.2rem; }

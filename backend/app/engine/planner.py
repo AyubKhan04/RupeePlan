@@ -9,9 +9,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from ..schemas import PlanRequest, RatesDoc
+import math
+
+from ..schemas import GoalRequest, PlanRequest, RatesDoc
 from . import instruments as ins
 from .money import to_rupees
+from .tax import after_tax_total
 
 PLAN_IDS = ("safe", "balanced", "growth")
 
@@ -98,6 +101,17 @@ class Line:
     payout_quarterly: int | None = None
 
 
+def bucket(years: int) -> int:
+    """Market ranges and allocations are set for 1, 3, 5 and 10+ years."""
+    if years >= 10:
+        return 10
+    if years >= 5:
+        return 5
+    if years >= 3:
+        return 3
+    return 1
+
+
 def _resolve(placeholder: str, invest_type: str) -> str:
     monthly = invest_type == "monthly"
     return {
@@ -112,7 +126,7 @@ def _template(req: PlanRequest, plan_id: str) -> list[tuple[str, int]]:
         table = RETIRED_ONETIME if req.invest_type == "onetime" else RETIRED_MONTHLY
     else:
         table = ALLOCATIONS
-    return [(_resolve(p, req.invest_type), w) for p, w in table[plan_id][req.years]]
+    return [(_resolve(p, req.invest_type), w) for p, w in table[plan_id][bucket(req.years)]]
 
 
 def _split(total: int, weights: list[int]) -> list[int]:
@@ -186,7 +200,7 @@ def _fixed_value(product: str, amount: int, req: PlanRequest, rates: RatesDoc) -
 
 
 def _market_value(product: str, amount: int, req: PlanRequest, rates: RatesDoc) -> tuple[dict, dict]:
-    rng = rates.market[product].returns[str(req.years)]
+    rng = rates.market[product].returns[str(bucket(req.years))]
     out = {}
     for case in ("bad", "normal", "good"):
         r = getattr(rng, case)
@@ -225,10 +239,27 @@ def build_plan(req: PlanRequest, rates: RatesDoc, plan_id: str) -> dict:
         totals[case] = fixed_total + sum(line.value[case] for line in lines if line.kind == "market")
     has_market = any(line.kind == "market" for line in lines)
 
+    cases = ("bad", "normal", "good") if has_market else ("fixed",)
+    after_tax = None
+    if req.tax is not None:
+        after_tax = {}
+        for case in cases:
+            key = case if has_market else "fixed"
+            rows = [
+                (line.product, line.invested, line.value["fixed"] if line.kind == "fixed" else line.value[key])
+                for line in lines
+            ]
+            after_tax[case] = to_rupees(after_tax_total(rows, req.years, req.tax, rates.tax))
+
+    inflation = rates.inflation.rate
+    deflator = (1 + inflation / 100) ** req.years
+    reported_pre = {"fixed": fixed_total} if not has_market else totals
+    in_todays_money = {k: to_rupees(v / deflator) for k, v in (after_tax or reported_pre).items()}
+
     plan_notes = list(dict.fromkeys(cap_notes))
     if has_market:
         plan_notes.append("past_returns")
-        if req.years == 1:
+        if req.years < 3:
             plan_notes.append("short_horizon_market")
         if totals["bad"] < total_invested:
             plan_notes.append("bad_year_loss")
@@ -242,6 +273,8 @@ def build_plan(req: PlanRequest, rates: RatesDoc, plan_id: str) -> dict:
         "has_market": has_market,
         "totals": reported,
         "gain": {k: v - total_invested for k, v in reported.items()},
+        "after_tax": after_tax,
+        "in_todays_money": in_todays_money,
         "notes": plan_notes,
     }
 
@@ -255,7 +288,7 @@ def recommend(req: PlanRequest) -> tuple[str, list[str]]:
         choice = "balanced" if req.years >= 3 else "safe"
     else:
         choice = "growth" if req.years >= 5 else ("balanced" if req.years >= 3 else "safe")
-    if req.years == 1 and req.risk > 0:
+    if req.years < 3 and req.risk > 0:
         reasons.append("rec_short_time")
     if req.readiness.emergency_fund in ("no", "unsure") and choice == "growth":
         choice = "balanced"
@@ -279,18 +312,89 @@ def readiness_steps(req: PlanRequest) -> list[str]:
 
 
 def build_all(req: PlanRequest, rates: RatesDoc) -> dict:
-    recommended, reasons = recommend(req)
-    savings_rate = rates.fixed["savings"].rate
+    return _response(req, rates, [build_plan(req, rates, pid) for pid in PLAN_IDS])
+
+
+def _savings(req: PlanRequest, rates: RatesDoc, amount: int) -> dict:
+    rate = rates.fixed["savings"].rate
     if req.invest_type == "monthly":
-        savings_value = ins.rd_maturity(req.amount, savings_rate, req.years * 12)
+        value = ins.rd_maturity(amount, rate, req.years * 12)
+        invested = amount * req.years * 12
     else:
-        savings_value = ins.fd_maturity(req.amount, savings_rate, req.years)
+        value = ins.fd_maturity(amount, rate, req.years)
+        invested = amount
+    if req.tax is not None:
+        value = after_tax_total([("savings", invested, value)], req.years, req.tax, rates.tax)
+    deflator = (1 + rates.inflation.rate / 100) ** req.years
+    return {"value": to_rupees(value), "in_todays_money": to_rupees(value / deflator), "invested": invested}
+
+
+def _response(req: PlanRequest, rates: RatesDoc, plans: list[dict]) -> dict:
+    recommended, reasons = recommend(req)
+    savings = _savings(req, rates, req.amount)
+    notes = []
+    if req.tax == "unsure":
+        notes.append("tax_unsure")
+    if req.tax is not None:
+        notes.append("tax_assumptions")
     return {
         "input": req.model_dump(),
-        "plans": [build_plan(req, rates, pid) for pid in PLAN_IDS],
+        "plans": plans,
         "recommended": recommended,
         "recommended_reasons": reasons,
         "readiness_steps": readiness_steps(req),
-        "savings_account_value": to_rupees(savings_value),
+        "savings_account_value": savings["value"],
+        "savings_account_today": savings["in_todays_money"],
+        "inflation_rate": rates.inflation.rate,
+        "today_value_of_target": None,
+        "notes": notes,
         "rates_updated_on": rates.updated_on.isoformat(),
     }
+
+
+def _goal_metric(plan: dict) -> int:
+    """What a goal is measured against: the normal case, after tax when known."""
+    source = plan["after_tax"] or plan["totals"]
+    return source.get("normal", source.get("fixed"))
+
+
+def solve_goal(goal: GoalRequest, rates: RatesDoc) -> dict:
+    """Find, for each plan, the smallest amount (rounded up to ₹100) that reaches the target."""
+    base = dict(
+        stage=goal.stage, invest_type=goal.invest_type, years=goal.years, risk=goal.risk,
+        readiness=goal.readiness, tax=goal.tax,
+    )
+    plans = []
+    needed: dict[str, int] = {}
+    for pid in PLAN_IDS:
+        trial = 100_000
+        for _ in range(8):
+            plan = build_plan(PlanRequest(amount=trial, **base), rates, pid)
+            got = _goal_metric(plan)
+            if got <= 0:
+                break
+            guess = math.ceil(trial * goal.target / got / 100) * 100
+            guess = max(100, min(guess, 10_00_00_000))
+            if guess == trial:
+                break
+            trial = guess
+        plan = build_plan(PlanRequest(amount=trial, **base), rates, pid)
+        while _goal_metric(plan) < goal.target and trial < 10_00_00_000:
+            trial += 100
+            plan = build_plan(PlanRequest(amount=trial, **base), rates, pid)
+        plan["needed"] = trial
+        needed[pid] = trial
+        plans.append(plan)
+
+    rec_req = PlanRequest(amount=needed["safe"], **base)
+    out = _response(rec_req, rates, plans)
+    rec = out["recommended"]
+    out["input"] = goal.model_dump()
+    out["needed"] = needed
+    out["target"] = goal.target
+    deflator = (1 + rates.inflation.rate / 100) ** goal.years
+    out["today_value_of_target"] = to_rupees(goal.target / deflator)
+    savings = _savings(PlanRequest(amount=needed[rec], **base), rates, needed[rec])
+    out["savings_account_value"] = savings["value"]
+    out["savings_account_today"] = savings["in_todays_money"]
+    return out

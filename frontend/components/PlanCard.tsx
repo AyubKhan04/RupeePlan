@@ -73,15 +73,18 @@ interface Props {
   plan: Plan;
   years: number;
   monthly: boolean;
+  target?: number;
   recommended: boolean;
   reasons: string[];
   updating: boolean;
 }
 
-export default function PlanCard({ plan, years, monthly, recommended, reasons, updating }: Props) {
+export default function PlanCard({ plan, years, monthly, target, recommended, reasons, updating }: Props) {
   const { t, m } = useI18n();
   const short = (n: number) => (Math.abs(n) >= 1_00_000 ? formatShort(n, m.money) : formatINR(n));
-  const yearsText = years === 1 ? t("plans.years1") : t("plans.yearsN", { n: years === 10 ? 10 : years });
+  const yearsText = years === 1 ? t("plans.years1") : t("plans.yearsN", { n: years });
+  const afterTax = plan.after_tax;
+  const today = plan.in_todays_money;
   const name = t(`plans.${plan.id}`);
   const totals = plan.totals as Record<string, number>;
 
@@ -107,6 +110,12 @@ export default function PlanCard({ plan, years, monthly, recommended, reasons, u
       </h2>
       <p className="plan-risk">{t(`plans.${plan.risk_line}`)}</p>
       {recommended && reasons.length > 0 && <p className="rec-reason">{reasons.map((r) => t(`rec.${r}`)).join(" ")}</p>}
+      {plan.needed !== undefined && target !== undefined && (
+        <div className="need">
+          <div className="need-amt">{monthly ? t("plans.needMonthly", { amount: formatINR(plan.needed) }) : t("plans.needOnetime", { amount: formatINR(plan.needed) })}</div>
+          <div className="need-sub">{t("plans.toReach", { target: short(target), years: yearsText })}</div>
+        </div>
+      )}
 
       <div className="figures">
         <div className="fig-label">{t("plans.youPutIn")}</div>
@@ -129,6 +138,13 @@ export default function PlanCard({ plan, years, monthly, recommended, reasons, u
                 <span className="v">{formatINR(totals.good)}</span>
               </div>
               {gainLine(totals.normal)}
+              {afterTax && (
+                <div className="after-tax">
+                  <span>{t("plans.afterTax")} ({t("plans.normalYears")})</span>
+                  <span className="v">{formatINR(afterTax.normal)}</span>
+                </div>
+              )}
+              <div className="today">{t("plans.todayMoney", { amount: short(today.normal) })}</div>
             </div>
           </>
         ) : (
@@ -138,6 +154,13 @@ export default function PlanCard({ plan, years, monthly, recommended, reasons, u
             <div>
               <span className="fixed-pill">✓ {t("plans.fixedNote")}</span>
             </div>
+            {afterTax && (
+              <div className="after-tax">
+                <span>{t("plans.afterTax")}</span>
+                <span className="v">{formatINR(afterTax.fixed)}</span>
+              </div>
+            )}
+            <div className="today">{t("plans.todayMoney", { amount: short(today.fixed) })}</div>
           </>
         )}
       </div>

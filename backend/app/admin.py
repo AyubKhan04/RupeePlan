@@ -216,6 +216,17 @@ async def save_rates(request: Request):  # noqa: ANN201
         if new_inf != inf["rate"] or inf_src != inf["source"]:
             inf.update(rate=new_inf, source=inf_src, updated_on=today)
             changed = True
+        tax = data["tax"]
+        new_tax = {
+            "equity_ltcg": num("tax.equity_ltcg"),
+            "equity_stcg": num("tax.equity_stcg"),
+            "equity_ltcg_exemption": int(num("tax.equity_ltcg_exemption")),
+            "gold_ltcg": num("tax.gold_ltcg"),
+            "cess": num("tax.cess"),
+        }
+        if any(new_tax[k] != tax[k] for k in new_tax):
+            tax.update(new_tax, updated_on=today)
+            changed = True
         limits = {"ppf_max_per_year": int(num("limits.ppf_max_per_year")), "scss_max": int(num("limits.scss_max"))}
         if limits != data["limits"]:
             data["limits"] = limits

@@ -1,10 +1,11 @@
 import type { Answers } from "./types";
 
-/** The questions shown, in order. Term insurance is only asked of working people. */
+/** The questions shown, in order. Depends on earlier answers. */
 export function visibleFields(a: Answers): (keyof Answers)[] {
-  const fields: (keyof Answers)[] = ["stage", "emergency_fund", "health_insurance"];
+  const fields: (keyof Answers)[] = ["mode", "stage", "emergency_fund", "health_insurance"];
   if (a.stage === "early" || a.stage === "mid") fields.push("term_insurance");
-  fields.push("invest_type", "amount", "years", "risk");
+  if (a.mode === "goal") fields.push("goal", "target", "years", "risk", "tax");
+  else fields.push("invest_type", "amount", "years", "risk", "tax");
   return fields;
 }
 
@@ -13,6 +14,7 @@ export function applyAnswer(a: Answers, field: keyof Answers, value: Answers[key
   const next: Answers = { ...a, [field]: value };
   // Switching between monthly and one-time changes what the amount means.
   if (field === "invest_type" && a.invest_type && a.invest_type !== value) delete next.amount;
+  if (field === "mode" && value === "goal") next.invest_type = "monthly";
   const fields = visibleFields(next);
   const after = fields.findIndex((f, i) => i > fromStep && next[f] === undefined);
   const anyMissing = fields.findIndex((f) => next[f] === undefined);

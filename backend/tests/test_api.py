@@ -36,7 +36,9 @@ def test_plan_endpoint(client):
     [
         {"amount": 50},                 # too small
         {"amount": 10**12},             # too big
-        {"years": 7},                   # not an offered period
+        {"years": 31},                  # longer than 30 years
+        {"years": 0},
+        {"tax": "lots"},
         {"risk": 5},
         {"stage": "alien"},
         {"surprise": "field"},          # unknown fields rejected
@@ -130,3 +132,19 @@ def test_admin_csrf_required(client):
     fields = form_from_page(client.get("/admin").text)
     fields["csrf_token"] = "forged"
     assert client.post("/admin/rates", data=fields).status_code == 403
+
+
+def test_goal_endpoint(client):
+    r = client.post("/api/goal", json={"stage": "student", "target": 300000, "years": 3, "risk": 1})
+    assert r.status_code == 200
+    body = r.json()
+    assert set(body["needed"]) == {"safe", "balanced", "growth"}
+    assert client.post("/api/goal", json={"stage": "student", "target": 5, "years": 3}).status_code == 422
+
+
+def test_admin_updates_tax_rules(client):
+    login(client)
+    fields = form_from_page(client.get("/admin").text)
+    fields["tax.equity_ltcg"] = "15"
+    assert client.post("/admin/rates", data=fields).status_code == 200
+    assert client.get("/api/rates").json()["tax"]["equity_ltcg"] == 15

@@ -1,15 +1,17 @@
 "use client";
 
-import { formatINR } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 import type { Answers, PlanResponse } from "@/lib/types";
+import InflationCheck from "./InflationCheck";
 import PlanCard from "./PlanCard";
+import WhatIf from "./WhatIf";
 
 interface Props {
   answers: Answers;
   data: PlanResponse | null;
   status: "idle" | "loading" | "ready" | "error" | "limited";
   onRetry: () => void;
+  onChange: (patch: Partial<Answers>) => void;
 }
 
 function formatDate(iso: string, lang: string) {
@@ -24,7 +26,7 @@ function formatDate(iso: string, lang: string) {
   }
 }
 
-export default function PlansPanel({ answers, data, status, onRetry }: Props) {
+export default function PlansPanel({ answers, data, status, onRetry, onChange }: Props) {
   const { t, lang } = useI18n();
 
   return (
@@ -88,13 +90,16 @@ export default function PlansPanel({ answers, data, status, onRetry }: Props) {
             )
           )}
 
+          <WhatIf answers={answers} onChange={onChange} />
+
           <div className="plan-grid">
             {data.plans.map((p) => (
               <PlanCard
                 key={p.id}
                 plan={p}
                 years={answers.years ?? 1}
-                monthly={answers.invest_type === "monthly"}
+                monthly={answers.mode === "goal" || answers.invest_type === "monthly"}
+                target={data.target}
                 recommended={answers.risk !== undefined && data.recommended === p.id}
                 reasons={data.recommended_reasons}
                 updating={status === "loading"}
@@ -102,10 +107,15 @@ export default function PlansPanel({ answers, data, status, onRetry }: Props) {
             ))}
           </div>
 
-          <p className="card compare">
-            <span aria-hidden="true">🏦</span>
-            {t("plans.savingsCompare", { amount: formatINR(data.savings_account_value) })}
-          </p>
+          <InflationCheck data={data} years={answers.years ?? 1} />
+
+          {data.notes.length > 0 && (
+            <div className="page-notes">
+              {data.notes.map((n) => (
+                <p key={n}>• {t(`notes.${n}`)}</p>
+              ))}
+            </div>
+          )}
         </>
       )}
 
