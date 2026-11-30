@@ -40,7 +40,7 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "RupeeRoute: simple investment plans, no sign-up", template: `%s | ${SITE_NAME}` },
+  title: { default: "RupeePlan: simple investment plans, no sign-up", template: `%s | ${SITE_NAME}` },
   description: DESCRIPTION,
   applicationName: SITE_NAME,
   keywords: ["investment plan", "SIP calculator", "FD vs SIP", "mutual fund for beginners", "Tamil", "Hindi", "personal finance India"],
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "en_IN",
     url: "/",
-    title: "RupeeRoute: simple investment plans, no sign-up",
+    title: "RupeePlan: simple investment plans, no sign-up",
     description: DESCRIPTION,
     images: [OG_IMAGE],
   },
@@ -79,7 +79,7 @@ const structuredData = {
 
 // Internet Explorer can't run this site. Old-style JavaScript on purpose so IE can run it.
 // Kept inline so it costs no extra download before the page shows.
-const IE_CHECK = `(function(){var u=navigator.userAgent;if(document.documentMode||u.indexOf("MSIE ")>-1||u.indexOf("Trident/")>-1){window.onload=function(){document.body.innerHTML='<div style="font:24px/1.5 Segoe UI,Arial,sans-serif;max-width:640px;margin:80px auto;padding:24px;color:#0b1b33"><h1>RupeeRoute</h1><p>Please open this in Chrome, Edge or Firefox.</p></div>'}}})();`;
+const IE_CHECK = `(function(){var u=navigator.userAgent;if(document.documentMode||u.indexOf("MSIE ")>-1||u.indexOf("Trident/")>-1){window.onload=function(){document.body.innerHTML='<div style="font:24px/1.5 Segoe UI,Arial,sans-serif;max-width:640px;margin:80px auto;padding:24px;color:#0b1b33"><h1>RupeePlan</h1><p>Please open this in Chrome, Edge or Firefox.</p></div>'}}})();`;
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b5d52" };
 

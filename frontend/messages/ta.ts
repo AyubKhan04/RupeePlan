@@ -12,7 +12,7 @@ export const ta: Messages = {
   ...ta6,
   ...ta7,
   app: {
-    name: "RupeeRoute",
+    name: "RupeePlan",
     tagline: "எளிய சொற்களில் தெளிவான முதலீட்டுத் திட்டங்கள். பதிவு தேவையில்லை.",
   },
   top: {

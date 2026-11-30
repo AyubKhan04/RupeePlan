@@ -136,7 +136,7 @@ export const en5 = {
     codeLabel: "Plan code (for example RR-7K2M9Q)",
     codeNotFound: "We couldn't find that code. Check the letters and numbers. Codes last one year.",
     openFile: "Open a plan file",
-    fileBad: "That file isn't a RupeeRoute plan.",
+    fileBad: "That file isn't a RupeePlan plan.",
     summaryInvest: "{amount} {how} for {years}",
     summaryGoal: "Goal of {target} in {years}",
     monthly: "a month",
@@ -158,7 +158,7 @@ export const en5 = {
     print: "Print or save as PDF",
     printHint: "In the print window, choose “Save as PDF” to keep a copy.",
     whatsapp: "Share on WhatsApp",
-    shareText: "My RupeeRoute plan for {years} (normal years, before tax): Safe {safe}, Balanced {balanced}, Growth {growth}. For education only. Open it here: {link}",
+    shareText: "My RupeePlan plan for {years} (normal years, before tax): Safe {safe}, Balanced {balanced}, Growth {growth}. For education only. Open it here: {link}",
     error: "That didn't work. Please try again.",
     tooMany: "You've made many codes in a short time. Please try again later.",
     opened: "Plan opened.",
@@ -190,11 +190,11 @@ export const en5 = {
       "Get every promise in writing, on the institution's letterhead or website.",
       "Never pay into a personal account. Pay only the bank, Post Office or fund house in its own name.",
     ],
-    printedOn: "Printed from RupeeRoute on {date}. Rates change. Check them at the time of investing.",
+    printedOn: "Printed from RupeePlan on {date}. Rates change. Check them at the time of investing.",
   },
   how: {
     title: "How we calculate",
-    intro: "Every number on RupeeRoute comes from simple, standard formulas and published rates. Here is what we use today.",
+    intro: "Every number on RupeePlan comes from simple, standard formulas and published rates. Here is what we use today.",
     fixed_title: "Fixed rates we use",
     fixed_note: "Bank FD and RD rates are a typical large-bank rate. Your bank's rate may be a little different.",
     product: "Product",
@@ -232,8 +232,8 @@ export const en5 = {
     disclaimer: {
       title: "Disclaimer",
       body: [
-        "RupeeRoute is a free educational tool. It is not investment, tax or legal advice, and it is not a recommendation to buy or sell any product.",
-        "RupeeRoute is not registered with SEBI as an investment adviser or research analyst. We don't sell any financial product and we earn no commission from any bank, fund or insurer.",
+        "RupeePlan is a free educational tool. It is not investment, tax or legal advice, and it is not a recommendation to buy or sell any product.",
+        "RupeePlan is not registered with SEBI as an investment adviser or research analyst. We don't sell any financial product and we earn no commission from any bank, fund or insurer.",
         "Market amounts are estimates based on past returns. Past returns don't guarantee future returns. You could get back less than you invest.",
         "Rates and tax rules change. We update them regularly, but they may be out of date when you read them. Always confirm with the bank, Post Office or fund house before investing.",
         "The scam checker looks for common warning signs. It can miss new kinds of fraud, and a result without warnings doesn't mean an offer is safe.",
@@ -256,8 +256,8 @@ export const en5 = {
     terms: {
       title: "Terms of use",
       body: [
-        "You may use RupeeRoute free of charge for your own information and learning.",
-        "You are responsible for your own money decisions. RupeeRoute and its makers are not liable for any loss from decisions made using this site.",
+        "You may use RupeePlan free of charge for your own information and learning.",
+        "You are responsible for your own money decisions. RupeePlan and its makers are not liable for any loss from decisions made using this site.",
         "Don't misuse the site: no automated scraping, attempts to break security, or overloading the service.",
         "We may change or stop the site, its calculations or these terms at any time.",
         "These terms are governed by the laws of India.",

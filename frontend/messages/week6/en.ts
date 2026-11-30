@@ -87,6 +87,6 @@ export const en6 = {
     tooManyDays: "A trip can be at most 30 days.",
     code: "Get a trip code",
     codeMade: "Your trip code is {code}. Open it from Saved plans on any computer.",
-    shareText: "My RupeeRoute trip budget: {places}, {days} days, {people} people: about {total} ({perPerson} each). Estimates only. Open it here: {link}",
+    shareText: "My RupeePlan trip budget: {places}, {days} days, {people} people: about {total} ({perPerson} each). Estimates only. Open it here: {link}",
   },
 };

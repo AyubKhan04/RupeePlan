@@ -88,6 +88,6 @@ export const hi6: typeof en6 = {
     tooManyDays: "यात्रा ज़्यादा से ज़्यादा 30 दिन की हो सकती है।",
     code: "ट्रिप कोड पाएँ",
     codeMade: "आपका ट्रिप कोड {code} है। किसी भी कंप्यूटर पर सेव की गई योजनाएँ से खोलें।",
-    shareText: "मेरा RupeeRoute यात्रा बजट: {places}, {days} दिन, {people} लोग: लगभग {total} (हर एक {perPerson})। सिर्फ़ अनुमान। यहाँ खोलें: {link}",
+    shareText: "मेरा RupeePlan यात्रा बजट: {places}, {days} दिन, {people} लोग: लगभग {total} (हर एक {perPerson})। सिर्फ़ अनुमान। यहाँ खोलें: {link}",
   },
 };

@@ -59,7 +59,7 @@ export default function PlanActions({ answers, data }: { answers: Answers; data:
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "rupeeroute-plan.json";
+    a.download = "rupeeplan-plan.json";
     document.body.appendChild(a);
     a.click();
     a.remove();

@@ -23,7 +23,7 @@ from collections import OrderedDict
 
 from .ai import DailyCounter
 
-log = logging.getLogger("rupeeroute.voice")
+log = logging.getLogger("rupeeplan.voice")
 
 STT_URL = "https://api.sarvam.ai/speech-to-text"
 TTS_URL = "https://api.sarvam.ai/text-to-speech"

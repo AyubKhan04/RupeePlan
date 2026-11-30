@@ -1,4 +1,4 @@
-# Render blueprint for the RupeeRoute API on Render's free plan (the website goes on Vercel's free plan).
+# Render blueprint for the RupeePlan API on Render's free plan (the website goes on Vercel's free plan).
 # See docs/deploy.md. Secrets are not in this file: Render asks for each "sync: false" value when you
 # create the service. Leave any optional value empty and that feature stays off.
 # The free plan has no lasting disk, so saved data lives in a free Turso database (TURSO_* below).
@@ -27,7 +27,7 @@ services:
       - key: ENABLE_API_DOCS
         value: "0"
       - key: ALLOWED_ORIGINS
-        sync: false          # your website address, e.g. https://rupeeroute.vercel.app
+        sync: false          # your website address, e.g. https://rupeeplan.vercel.app
       - key: ADMIN_PASSWORD
         sync: false          # at least 12 characters
       - key: ANTHROPIC_API_KEY

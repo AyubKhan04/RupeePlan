@@ -91,7 +91,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           <Link href="/legal/privacy">{m.menu5.privacy}</Link>
           <Link href="/legal/terms">{m.menu5.terms}</Link>
         </nav>
-        <span>© {new Date().getFullYear()} RupeeRoute</span>
+        <span>© {new Date().getFullYear()} RupeePlan</span>
       </footer>
     </I18nProvider>
   );

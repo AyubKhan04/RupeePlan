@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 
-// Lets people add RupeeRoute to their phone's home screen (Android and iPhone) like an app.
+// Lets people add RupeePlan to their phone's home screen (Android and iPhone) like an app.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "RupeeRoute",
-    short_name: "RupeeRoute",
+    name: "RupeePlan",
+    short_name: "RupeePlan",
     description: "Clear investment plans and trip budgets in plain words. No sign-up.",
     start_url: "/",
     scope: "/",

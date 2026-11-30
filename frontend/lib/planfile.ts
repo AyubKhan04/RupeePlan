@@ -41,13 +41,14 @@ export interface SavedPlan {
 }
 
 export const MAX_SAVED = 20;
+// Old name kept on purpose: plan files people saved before the rename to RupeePlan must still open.
 export const FILE_APP = "rupeeroute";
 
 export function planFile(name: string, answers: Answers): string {
   return JSON.stringify({ app: FILE_APP, version: 1, kind: "plan", name, saved_at: new Date().toISOString(), answers }, null, 2);
 }
 
-/** Read a plan file. Returns null if it isn't a RupeeRoute plan. */
+/** Read a plan file. Returns null if it isn't a RupeePlan plan. */
 export function readPlanFile(text: string): { name: string; answers: Answers } | null {
   if (text.length > 20_000) return null;
   try {

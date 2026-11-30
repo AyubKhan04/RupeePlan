@@ -1,8 +1,8 @@
-# Putting RupeeRoute online
+# Putting RupeePlan online
 
 Everything here runs on free plans. Nothing needs a credit card, and nothing costs money unless you switch on one of the paid extras listed at the end.
 
-RupeeRoute has two parts, plus a free database:
+RupeePlan has two parts, plus a free database:
 
 - **The API** (`backend/`): Python, on **Render's free plan** (`render.yaml`). The free plan sleeps after 15 minutes without visitors, and the next visitor waits about a minute while it wakes. The website retries quietly while it wakes, and an optional free GitHub job keeps it awake during the day (step 5).
 - **The database:** rates, plan codes and feedback live in a free **Turso** database. Render's free plan wipes its disk on every restart, so the data can't live there.
@@ -21,7 +21,7 @@ The free plan allows 5 GB and millions of reads a month, far more than this site
 ## 2. The API on Render's free plan (about 10 minutes)
 
 1. Sign in at render.com with your GitHub account.
-2. Choose **New → Blueprint**, then pick the `RupeeRoute` repository. Render reads `render.yaml`, which asks for the free plan.
+2. Choose **New → Blueprint**, then pick the `RupeePlan` repository. Render reads `render.yaml`, which asks for the free plan.
 3. It asks for these values:
    - `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`: from step 1.
    - `ALLOWED_ORIGINS`: leave it as `https://example.com` for now; you change it in step 4.
@@ -32,10 +32,10 @@ The free plan allows 5 GB and millions of reads a month, far more than this site
 
 ## 3. The website on Vercel's free plan (about 5 minutes)
 
-1. Sign in at vercel.com with your GitHub account (choose the free Hobby plan) and choose **Add New → Project → RupeeRoute**.
+1. Sign in at vercel.com with your GitHub account (choose the free Hobby plan) and choose **Add New → Project → RupeePlan**.
 2. Set **Root Directory** to `frontend`. The framework shows as Next.js by itself.
 3. Under **Environment Variables**, add `API_URL` = the Render address from step 2 (no `/` at the end).
-4. Press **Deploy**. You get an address like `https://rupeeroute.vercel.app`.
+4. Press **Deploy**. You get an address like `https://rupeeplan.vercel.app`.
 
 ## 4. Connect the two
 
@@ -49,7 +49,7 @@ On GitHub, open the repository's **Settings → Secrets and variables → Action
 
 ## Your own domain (optional, costs money)
 
-The free `https://<name>.vercel.app` address works fine. If you later buy a name such as `rupeeroute.in`, add it under **Vercel → Project → Settings → Domains**, follow the DNS steps shown there, and add it to `ALLOWED_ORIGINS` on Render (comma-separated).
+The free `https://<name>.vercel.app` address works fine. If you later buy a name such as `rupeeplan.in`, add it under **Vercel → Project → Settings → Domains**, follow the DNS steps shown there, and add it to `ALLOWED_ORIGINS` on Render (comma-separated).
 
 ## After launch
 
@@ -85,4 +85,4 @@ The free `https://<name>.vercel.app` address works fine. If you later buy a name
 - **Language review:** a native speaker for each language, most of all Bodo, Kashmiri, Manipuri and Santali, and for the pages that stage 4 languages still show in English.
 - **Legal:** a SEBI and legal review of the disclaimer, privacy and terms pages. A volunteer or a law-school clinic can do this without charge.
 - **Real users:** test with about 10 people from the target audience.
-- **Name:** search the RupeeRoute name on the IP India trademark search (free) before you publicise it.
+- **Name:** search the RupeePlan name on the IP India trademark search (free) before you publicise it.

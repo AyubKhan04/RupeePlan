@@ -60,9 +60,9 @@ export default function TopBar({ textSize, onTextSize, contrast, onContrast, onL
     <header className="topbar">
       <a className="skip-link" href="#main">{t("top.skip")}</a>
       <div className="topbar-inner">
-        <Link className="brand" href="/" aria-label="RupeeRoute">
+        <Link className="brand" href="/" aria-label="RupeePlan">
           <Logo />
-          <span className="brand-name">Rupee<span>Route</span></span>
+          <span className="brand-name">Rupee<span>Plan</span></span>
         </Link>
         <nav className="mainnav" aria-label={t("menu.main")}>
           {nav.map((n) => (

@@ -1,4 +1,4 @@
-# Keeping RupeeRoute correct
+# Keeping RupeePlan correct
 
 Most of this is done on the admin pages (`/admin`, needs `ADMIN_PASSWORD`), with no code changes. Every save keeps the old version, so a mistake can be undone with Restore.
 
@@ -22,7 +22,7 @@ The "rates last updated" date on every plan comes from these entries, so updatin
 
 - Native-speaker review of every language file in `frontend/messages/` (finance terms, the disclaimer, legal pages). All non-English files are drafts.
 - 10 real users in at least 3 languages: can they finish a plan in under 2 minutes without help?
-- Name check: `rupeeroute.in` / `.com` availability and no clashing trademark in finance or travel.
+- Name check: `rupeeplan.in` / `.com` availability and no clashing trademark in finance or travel.
 - Review by someone who knows SEBI rules, plus a legal read of the disclaimer, privacy and terms pages.
 - Put it online: step-by-step in [deploy.md](deploy.md) (all free: website on Vercel, API on Render, data on Turso).
 - Optional services: set `ANTHROPIC_API_KEY` (scam checker second opinion) and `SARVAM_API_KEY` (speech in Indian languages). The site works without them.

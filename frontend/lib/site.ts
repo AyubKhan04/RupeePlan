@@ -3,20 +3,20 @@ import type { Metadata } from "next";
 /** The public address of the site. Set NEXT_PUBLIC_SITE_URL if it ever moves to its own domain. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://rupee-route.vercel.app").replace(/\/+$/, "");
 
-export const SITE_NAME = "RupeeRoute";
+export const SITE_NAME = "RupeePlan";
 
 /** The picture shown when a link is shared on WhatsApp, Facebook, X and so on. */
 export const OG_IMAGE = {
   url: "/og.png",
   width: 1200,
   height: 630,
-  alt: "RupeeRoute: simple investment plans in plain words, in English and 22 Indian languages",
+  alt: "RupeePlan: simple investment plans in plain words, in English and 22 Indian languages",
 };
 
 /** Search titles and descriptions for every public page. Pages listed here go in the sitemap. */
 export const PAGES: Record<string, { title: string; description: string; priority: number }> = {
   "/": {
-    title: "RupeeRoute: simple investment plans, no sign-up",
+    title: "RupeePlan: simple investment plans, no sign-up",
     description:
       "Answer a few easy questions and get clear investment plans in plain words, in English and 22 Indian languages. Free, no sign-up, no personal data.",
     priority: 1,
@@ -43,7 +43,7 @@ export const PAGES: Record<string, { title: string; description: string; priorit
   },
   "/how-we-calculate": {
     title: "How we calculate",
-    description: "The rates, assumptions and formulas RupeeRoute uses for every plan, shown openly.",
+    description: "The rates, assumptions and formulas RupeePlan uses for every plan, shown openly.",
     priority: 0.5,
   },
   "/tools/gold": {
@@ -76,9 +76,9 @@ export const PAGES: Record<string, { title: string; description: string; priorit
     description: "Plans you saved on this device. Compare them side by side or print one for your bank.",
     priority: 0.3,
   },
-  "/legal/disclaimer": { title: "Disclaimer", description: "What RupeeRoute is and is not. It gives education, not financial advice.", priority: 0.2 },
-  "/legal/privacy": { title: "Privacy", description: "RupeeRoute needs no sign-up and keeps your answers on your own device.", priority: 0.2 },
-  "/legal/terms": { title: "Terms of use", description: "The terms for using RupeeRoute, a free education tool for simple investment and trip plans.", priority: 0.2 },
+  "/legal/disclaimer": { title: "Disclaimer", description: "What RupeePlan is and is not. It gives education, not financial advice.", priority: 0.2 },
+  "/legal/privacy": { title: "Privacy", description: "RupeePlan needs no sign-up and keeps your answers on your own device.", priority: 0.2 },
+  "/legal/terms": { title: "Terms of use", description: "The terms for using RupeePlan, a free education tool for simple investment and trip plans.", priority: 0.2 },
 };
 
 /** Metadata for one page: its title, description, link to itself and share preview. */

@@ -1,8 +1,8 @@
-# RupeeRoute
+# RupeePlan
 
 Clear investment plans in plain words, in English, தமிழ் and हिन्दी. No sign-up, no personal data.
 
-RupeeRoute asks a few simple questions (one at a time, big buttons) and shows
+RupeePlan asks a few simple questions (one at a time, big buttons) and shows
 three plans side by side: 🟢 **Safe**, 🟡 **Balanced** and 🔴 **Growth**. Each
 shows the rupee split, what you could have at the end (a fixed amount for
 fixed products, a bad / normal / good range for market products), the risk in
@@ -12,7 +12,7 @@ one line, and which plan fits you best.
 
 Built week by week from the project plan. Weeks 1 to 8 are done (see Progress below).
 
-![RupeeRoute: questions on the left, three plans on the right](docs/screenshot.png)
+![RupeePlan: questions on the left, three plans on the right](docs/screenshot.png)
 
 ## What's in it
 

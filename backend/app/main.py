@@ -1,4 +1,4 @@
-"""RupeeRoute API.
+"""RupeePlan API.
 
 Run locally:  uvicorn app.main:app --reload --port 8000
 """
@@ -41,7 +41,7 @@ PLAN_REQUESTS_PER_MINUTE = int(os.environ.get("PLAN_REQUESTS_PER_MINUTE", "120")
 def create_app(store: RatesStore | None = None, app_store: AppStore | None = None, travel_store: TravelStore | None = None) -> FastAPI:
     docs = os.environ.get("ENABLE_API_DOCS") == "1"
     app = FastAPI(
-        title="RupeeRoute API",
+        title="RupeePlan API",
         version="0.1.0",
         docs_url="/api/docs" if docs else None,
         redoc_url=None,

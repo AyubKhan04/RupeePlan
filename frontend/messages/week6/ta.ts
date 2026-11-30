@@ -88,6 +88,6 @@ export const ta6: typeof en6 = {
     tooManyDays: "பயணம் அதிகபட்சம் 30 நாட்கள்.",
     code: "பயணக் குறியீடு பெறு",
     codeMade: "உங்கள் பயணக் குறியீடு {code}. எந்தக் கணினியிலும் சேமித்த திட்டங்கள் பகுதியில் திறக்கலாம்.",
-    shareText: "என் RupeeRoute பயணச் செலவு: {places}, {days} நாட்கள், {people} பேர்: சுமார் {total} (ஒருவருக்கு {perPerson}). மதிப்பீடு மட்டுமே. இங்கே திறக்கவும்: {link}",
+    shareText: "என் RupeePlan பயணச் செலவு: {places}, {days} நாட்கள், {people} பேர்: சுமார் {total} (ஒருவருக்கு {perPerson}). மதிப்பீடு மட்டுமே. இங்கே திறக்கவும்: {link}",
   },
 };

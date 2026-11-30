@@ -12,7 +12,7 @@ export const hi: Messages = {
   ...hi6,
   ...hi7,
   app: {
-    name: "RupeeRoute",
+    name: "RupeePlan",
     tagline: "आसान शब्दों में साफ़ निवेश योजनाएँ। कोई साइन-अप नहीं।",
   },
   top: {

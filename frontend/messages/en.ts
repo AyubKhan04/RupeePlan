@@ -12,7 +12,7 @@ export const en = {
   ...en7,
   ...en9,
   app: {
-    name: "RupeeRoute",
+    name: "RupeePlan",
     tagline: "Clear investment plans in plain words. No sign-up.",
   },
   top: {

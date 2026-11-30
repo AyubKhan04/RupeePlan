@@ -1,4 +1,4 @@
-# RupeeRoute backend
+# RupeePlan backend
 
 FastAPI app with the calculation engine, the rates database and the admin page.
 

@@ -54,14 +54,14 @@ def settings() -> dict | None:
 
 
 def site_url() -> str:
-    return os.environ.get("PUBLIC_SITE_URL", "https://rupeeroute.in").rstrip("/")
+    return os.environ.get("PUBLIC_SITE_URL", "https://rupee-route.vercel.app").rstrip("/")
 
 
 # ------------------------------------------------------------------ text
 
 T = {
     "en": {
-        "menu": "Namaste! I'm RupeeRoute. Reply with a number:\n1. Make an investment plan\n2. Check a message for scams\n3. Open a plan code\n\nReply \"lang\" to change language. For education only, not investment advice.",
+        "menu": "Namaste! I'm RupeePlan. Reply with a number:\n1. Make an investment plan\n2. Check a message for scams\n3. Open a plan code\n\nReply \"lang\" to change language. For education only, not investment advice.",
         "type": "How would you like to invest?\n1. Every month\n2. One time",
         "amount_m": "How much can you put in every month? (for example 5000 or 2 lakh)",
         "amount_o": "How much would you like to invest? (for example 50000 or 2 lakh)",
@@ -92,7 +92,7 @@ T = {
         "slow": "You've sent many messages. Please try again in a little while.",
     },
     "hi": {
-        "menu": "नमस्ते! मैं RupeeRoute हूँ। एक नंबर भेजें:\n1. निवेश योजना बनाएँ\n2. किसी संदेश में धोखा जाँचें\n3. प्लान कोड खोलें\n\nभाषा बदलने के लिए \"lang\" भेजें। केवल जानकारी के लिए, निवेश सलाह नहीं।",
+        "menu": "नमस्ते! मैं RupeePlan हूँ। एक नंबर भेजें:\n1. निवेश योजना बनाएँ\n2. किसी संदेश में धोखा जाँचें\n3. प्लान कोड खोलें\n\nभाषा बदलने के लिए \"lang\" भेजें। केवल जानकारी के लिए, निवेश सलाह नहीं।",
         "type": "आप कैसे निवेश करना चाहेंगे?\n1. हर महीने\n2. एक बार",
         "amount_m": "आप हर महीने कितना लगा सकते हैं? (जैसे 5000 या 2 लाख)",
         "amount_o": "आप कितना निवेश करना चाहेंगे? (जैसे 50000 या 2 लाख)",
@@ -123,7 +123,7 @@ T = {
         "slow": "आपने बहुत संदेश भेजे हैं। कृपया थोड़ी देर बाद कोशिश करें।",
     },
     "ta": {
-        "menu": "வணக்கம்! நான் RupeeRoute. ஒரு எண்ணை அனுப்புங்கள்:\n1. முதலீட்டுத் திட்டம் உருவாக்க\n2. ஒரு செய்தியில் மோசடி சரிபார்க்க\n3. திட்டக் குறியீட்டைத் திறக்க\n\nமொழியை மாற்ற \"lang\" அனுப்புங்கள். கல்விக்காக மட்டும், முதலீட்டு ஆலோசனை அல்ல.",
+        "menu": "வணக்கம்! நான் RupeePlan. ஒரு எண்ணை அனுப்புங்கள்:\n1. முதலீட்டுத் திட்டம் உருவாக்க\n2. ஒரு செய்தியில் மோசடி சரிபார்க்க\n3. திட்டக் குறியீட்டைத் திறக்க\n\nமொழியை மாற்ற \"lang\" அனுப்புங்கள். கல்விக்காக மட்டும், முதலீட்டு ஆலோசனை அல்ல.",
         "type": "எப்படி முதலீடு செய்ய விரும்புகிறீர்கள்?\n1. ஒவ்வொரு மாதமும்\n2. ஒரு முறை",
         "amount_m": "ஒவ்வொரு மாதமும் எவ்வளவு போட முடியும்? (எ.கா. 5000 அல்லது 2 லட்சம்)",
         "amount_o": "எவ்வளவு முதலீடு செய்ய விரும்புகிறீர்கள்? (எ.கா. 50000 அல்லது 2 லட்சம்)",

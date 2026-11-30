@@ -5,7 +5,7 @@ fails, times out, or hits a limit) the scam checker uses its rules alone.
 
 * The AI can only add warning signs or raise the level, never lower it,
   so a message written to trick the AI can't turn a red result green.
-* Message text is sent to Anthropic for the check and is not stored by RupeeRoute.
+* Message text is sent to Anthropic for the check and is not stored by RupeePlan.
 * Limits: AI_CHECKS_PER_IP_PER_DAY per address and AI_CHECKS_PER_DAY in total,
   to keep costs predictable.
 """
@@ -20,7 +20,7 @@ from datetime import date
 
 from .engine.scam import CODES
 
-log = logging.getLogger("rupeeroute.ai")
+log = logging.getLogger("rupeeplan.ai")
 
 DEFAULT_MODEL = "claude-opus-5-5"
 MAX_EXPLANATION = 600
