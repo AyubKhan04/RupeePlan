@@ -74,20 +74,22 @@ export default function TopBar({ textSize, onTextSize, contrast, onContrast, onL
 
         <div className="tools">
           <div className="size-group" role="group" aria-label={`${t("top.textSmaller")} / ${t("top.textLarger")}`}>
-            <button className="tool-btn" onClick={() => onTextSize(textSize - 1)} disabled={textSize <= 0} aria-label={t("top.textSmaller")} title={t("top.textSmaller")}>
-              A−
+            <button className="tool-btn" onClick={() => onTextSize(textSize - 1)} disabled={textSize <= 0} title={t("top.textSmaller")}>
+              <span aria-hidden="true">A−</span>
+              <span className="sr-only">{t("top.textSmaller")}</span>
             </button>
-            <button className="tool-btn" onClick={() => onTextSize(textSize + 1)} disabled={textSize >= TEXT_SIZES.length - 1} aria-label={t("top.textLarger")} title={t("top.textLarger")}>
-              A+
+            <button className="tool-btn" onClick={() => onTextSize(textSize + 1)} disabled={textSize >= TEXT_SIZES.length - 1} title={t("top.textLarger")}>
+              <span aria-hidden="true">A+</span>
+              <span className="sr-only">{t("top.textLarger")}</span>
             </button>
           </div>
           <button className="tool-btn" aria-pressed={contrast} onClick={() => onContrast(!contrast)}>
             <svg className="tool-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" /></svg>
-            {t("top.contrast")}
+            <span className="tool-label">{t("top.contrast")}</span>
           </button>
           <button
             ref={btnRef}
-            className="tool-btn"
+            className="tool-btn lang-btn"
             aria-haspopup="dialog"
             aria-expanded={open}
             onClick={() => {

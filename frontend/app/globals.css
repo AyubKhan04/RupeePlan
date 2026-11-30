@@ -7,7 +7,7 @@
   --surface-2: #fbfaf7;
   --ink: #0f2340;
   --ink-2: #3f4d63;
-  --ink-3: #66728a;
+  --ink-3: #5d6880;
   --line: #e4e0d6;
   --line-strong: #cfc9bb;
   --brand: #0b5d52;
@@ -94,7 +94,12 @@ body {
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
+  /* Keep the footer at the bottom of short pages, so it doesn't jump down when results load. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
+body > main { flex: 1 0 auto; width: 100%; }
 
 h1, h2, h3, p { margin: 0; }
 button, input { font: inherit; color: inherit; }
@@ -403,8 +408,9 @@ button { cursor: pointer; }
 @media (max-width: 700px) {
   .topbar-inner { flex-wrap: wrap; padding: 0.5rem 1rem; gap: 0.5rem; }
   .tools { margin-inline-start: 0; width: 100%; flex-wrap: wrap; }
-  .lang-hint { inset-inline-start: 0; inset-inline-end: auto; white-space: normal; }
-  .lang-hint::before { inset-inline-end: auto; inset-inline-start: 2rem; }
+  .lang-hint { white-space: normal; max-width: calc(100vw - 2rem); }
+  /* Language button sits at the end of the row, under the hint's arrow. */
+  .lang-btn { margin-inline-start: auto; }
   .lang-menu { inset-inline-start: 0; inset-inline-end: auto; }
   .lang-grid { grid-template-columns: repeat(2, 1fr); }
   .layout { padding: 1rem; }
@@ -614,6 +620,12 @@ html[data-contrast="high"] .btn.whatsapp, html[data-contrast="high"] .btn.danger
 .feedback { max-width: 1480px; margin: 1.2rem auto 0; padding: 0 1.4rem; font-size: 0.85rem; color: var(--ink-2); }
 .fb-row { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
 .fb-row .btn { min-height: 2.6rem; border: 2px solid var(--line-strong); }
+@media (max-width: 480px) {
+  /* Question on its own line, Yes and No side by side under it. */
+  #fb-q { flex-basis: 100%; }
+  /* Icon only, so the text-size, contrast and language buttons fit on one row. The name stays for screen readers. */
+  .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+}
 .fb-form { display: grid; gap: 0.4rem; max-width: 36rem; }
 .fb-form textarea { min-height: 3rem; }
 
@@ -793,3 +805,10 @@ table.simple th, table.simple td, .data-table th, .data-table td { word-break: b
 :lang(sd) body { font-family: "Noto Sans", "Noto Naskh Arabic", system-ui, "Segoe UI", Arial, sans-serif; line-height: 1.8; }
 :lang(ks) body { line-height: 2; }
 :lang(ks) h1, :lang(ks) h2, :lang(ks) h3, :lang(ks) .btn, :lang(ks) .option, :lang(ks) .tool-btn { line-height: 1.9; }
+
+/* Very small phones (320px): tighter top-bar buttons so they stay on one row. */
+@media (max-width: 360px) {
+  .tools { gap: 0.35rem; }
+  .tools .tool-btn { padding: 0 0.55rem; }
+  .size-group .tool-btn { min-width: 2.3rem; }
+}

@@ -31,7 +31,7 @@ export default function GoldPage() {
         <h1>{t("tools.gold.name")}</h1>
         <p>{t("tools.gold.blurb")}</p>
       </div>
-      <section className="card result" aria-live="polite" style={{ maxWidth: "52rem" }}>
+      <section className="card result" aria-live="polite" aria-busy={!g && !error} style={{ maxWidth: "52rem", minHeight: g || error ? undefined : "16rem" }}>
         {error && <p role="alert">{t("plans.error")}</p>}
         {g?.status === "no_data" && <p>{t("tools.gold.noData")}</p>}
         {g?.latest && (

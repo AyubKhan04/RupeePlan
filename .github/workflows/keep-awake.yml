@@ -4,9 +4,9 @@ name: Keep the free API awake
 # next visitor waits about a minute. This pings it every 10 minutes from early morning to
 # after midnight India time so daytime visitors rarely wait. GitHub Actions is free for
 # public repositories, and one always-on service fits inside Render's 750 free hours.
-# Off until you add a repository variable API_HEALTH_URL
-# (Settings > Secrets and variables > Actions > Variables), for example
-# https://rupeeroute-api.onrender.com/api/health
+# It pings the live API below. If the API ever moves, set a repository variable
+# API_HEALTH_URL (Settings > Secrets and variables > Actions > Variables) to the new
+# /api/health address, or set it to "off" to stop the pings.
 
 on:
   schedule:
@@ -17,10 +17,10 @@ permissions: {}
 
 jobs:
   ping:
-    if: vars.API_HEALTH_URL != ''
+    if: vars.API_HEALTH_URL != 'off'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
       - run: curl -fsS --max-time 120 --retry 2 "$URL" > /dev/null
         env:
-          URL: ${{ vars.API_HEALTH_URL }}
+          URL: ${{ vars.API_HEALTH_URL || 'https://rupeeroute-api-iqzj.onrender.com/api/health' }}

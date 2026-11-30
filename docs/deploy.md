@@ -69,6 +69,9 @@ The free `https://<name>.vercel.app` address works fine. If you later buy a name
 
 4. **Daily gold price:** a free goldapi.io key in `GOLD_API_KEY`. The site asks for one price a day, which fits the free plan. After the first fetch, compare the price with IBJA and adjust `GOLD_PRICE_ADJUST_PCT` if needed. Without a key, you type the gold price in `/admin`.
 
+5. **Google Search Console:** set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in Vercel to the HTML-tag code Search Console gives you, redeploy, verify, then submit `sitemap.xml`. The site already serves `robots.txt`, `sitemap.xml`, page titles and descriptions, and a share preview picture (`frontend/public/og.png`).
+6. **Keep the API awake:** `.github/workflows/keep-awake.yml` pings the live API every 10 minutes during Indian daytime. It is on by default; set the repository variable `API_HEALTH_URL` to a new address if the API moves, or to `off` to stop it.
+
 **Not free; leave these empty and they stay off:**
 
 - Phone login and SMS reminders (`SMS_PROVIDER`, `MSG91_*`): every SMS costs money. Saved plans still work on each device, and plan codes still move a plan between devices.
