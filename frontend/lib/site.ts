@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 /** The public address of the site. Set NEXT_PUBLIC_SITE_URL if it ever moves to its own domain. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://rupee-route.vercel.app").replace(/\/+$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://rupeeplan.vercel.app").replace(/\/+$/, "");
 
 export const SITE_NAME = "RupeePlan";
 

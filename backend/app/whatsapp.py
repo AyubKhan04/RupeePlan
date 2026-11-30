@@ -54,7 +54,7 @@ def settings() -> dict | None:
 
 
 def site_url() -> str:
-    return os.environ.get("PUBLIC_SITE_URL", "https://rupee-route.vercel.app").rstrip("/")
+    return os.environ.get("PUBLIC_SITE_URL", "https://rupeeplan.vercel.app").rstrip("/")
 
 
 # ------------------------------------------------------------------ text
