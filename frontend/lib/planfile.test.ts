@@ -18,6 +18,8 @@ test("plan file round trip", () => {
   assert.equal(readPlanFile("{}"), null);
   assert.equal(readPlanFile("not json"), null);
   assert.equal(readPlanFile(JSON.stringify({ app: "other", kind: "plan", answers })), null);
+  // Files saved before the rename to RupeePlan still open.
+  assert.deepEqual(readPlanFile(JSON.stringify({ app: "rupeeroute", version: 1, kind: "plan", name: "Old", answers })), { name: "Old", answers });
 });
 
 test("cleanName and WhatsApp link", () => {

@@ -22,7 +22,7 @@ SEED_FILE = BASE_DIR / "data" / "rates.seed.json"
 
 
 def default_db_path() -> Path:
-    return Path(os.environ.get("RATES_DB_PATH", BASE_DIR / "data" / "rupeeroute.db"))
+    return Path(os.environ.get("RATES_DB_PATH", BASE_DIR / "data" / "rupeeplan.db"))
 
 
 class RatesStore:

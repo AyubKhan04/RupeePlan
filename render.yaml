@@ -4,7 +4,7 @@
 # The free plan has no lasting disk, so saved data lives in a free Turso database (TURSO_* below).
 services:
   - type: web
-    name: rupeeroute-api
+    name: rupeeroute-api   # matches the existing Render service; renaming here would make Render create a second service
     runtime: python
     rootDir: backend
     plan: free               # sleeps after 15 minutes idle; the first visit after that takes about a minute
@@ -15,7 +15,7 @@ services:
       - key: PYTHON_VERSION
         value: "3.12.7"
       - key: RATES_DB_PATH
-        value: /tmp/rupeeroute.db   # local working copy; the real data is in Turso
+        value: /tmp/rupeeplan.db   # local working copy; the real data is in Turso
       - key: TURSO_DATABASE_URL
         sync: false          # libsql://<name>-<you>.turso.io (free Turso database)
       - key: TURSO_AUTH_TOKEN

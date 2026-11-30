@@ -13,7 +13,7 @@ No secret goes into GitHub. You type each one into the host's settings page.
 ## 1. The free database on Turso (about 5 minutes)
 
 1. Sign up at turso.tech with your GitHub account. Pick the free plan (no card needed).
-2. Create a database named `rupeeroute`. Pick the location closest to India (for example Mumbai, if offered).
+2. Create a database named `rupeeplan`. Pick the location closest to India (for example Mumbai, if offered).
 3. Copy its URL (it starts with `libsql://`) and create a token for it. Keep both for the next step.
 
 The free plan allows 5 GB and millions of reads a month, far more than this site uses. The free plan never charges: if a limit were ever reached, Turso would block the database rather than bill you.
@@ -54,7 +54,7 @@ The free `https://<name>.vercel.app` address works fine. If you later buy a name
 ## After launch
 
 - Every push to `main` redeploys both parts. Only push when GitHub's checks are green.
-- Turso keeps a 1-day restore point on the free plan. For a monthly copy, install the Turso command line tool and run `turso db shell rupeeroute .dump > backup-$(date +%F).sql`.
+- Turso keeps a 1-day restore point on the free plan. For a monthly copy, install the Turso command line tool and run `turso db shell <your-database-name> .dump > backup-$(date +%F).sql`.
 - Routine updates (rates, gold price, inflation, travel prices) are in [maintenance.md](maintenance.md).
 
 ## Before launch

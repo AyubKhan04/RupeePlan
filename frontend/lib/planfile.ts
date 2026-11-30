@@ -41,8 +41,9 @@ export interface SavedPlan {
 }
 
 export const MAX_SAVED = 20;
-// Old name kept on purpose: plan files people saved before the rename to RupeePlan must still open.
-export const FILE_APP = "rupeeroute";
+export const FILE_APP = "rupeeplan";
+// Files saved before the rename carry the old tag; they must still open.
+const OLD_FILE_APPS = ["rupeeroute"];
 
 export function planFile(name: string, answers: Answers): string {
   return JSON.stringify({ app: FILE_APP, version: 1, kind: "plan", name, saved_at: new Date().toISOString(), answers }, null, 2);
@@ -53,7 +54,7 @@ export function readPlanFile(text: string): { name: string; answers: Answers } |
   if (text.length > 20_000) return null;
   try {
     const obj = JSON.parse(text) as Record<string, unknown>;
-    if (obj.app !== FILE_APP || obj.kind !== "plan") return null;
+    if ((obj.app !== FILE_APP && !OLD_FILE_APPS.includes(obj.app as string)) || obj.kind !== "plan") return null;
     const answers = sanitizeAnswers(obj.answers);
     if (!answers) return null;
     const name = typeof obj.name === "string" ? obj.name.slice(0, 60) : "";
