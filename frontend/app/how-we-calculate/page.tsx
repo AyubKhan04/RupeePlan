@@ -16,7 +16,7 @@ type About = {
 };
 
 const HORIZONS = ["1", "3", "5", "10"] as const;
-const REPO = "https://github.com/AyubKhan04/RupeeRoute"; // old address redirects after the repo rename;
+const REPO = "https://github.com/AyubKhan04/RupeePlan";
 
 function sourceLink(source: string) {
   const url = source.match(/https?:\/\/\S+/)?.[0];
