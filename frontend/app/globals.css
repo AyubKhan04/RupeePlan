@@ -812,3 +812,134 @@ table.simple th, table.simple td, .data-table th, .data-table td { word-break: b
   .tools .tool-btn { padding: 0 0.55rem; }
   .size-group .tool-btn { min-width: 2.3rem; }
 }
+
+/* ---------- Brand colour layer: saffron, gold and green around the ₹ ----------
+   Decoration only: text colours keep their checked contrast. Movement is slow, small and
+   switched off by the reduced-motion rule above; high contrast swaps it all for flat colours. */
+:root {
+  --saffron: #f28c28;
+  --gold-bright: #f2c66d;
+  --leaf: #138a4b;
+  --brand-2: #0d6e4f;
+  --tile-a: #0f7a64;
+  --tile-b: #073f3a;
+  --stroke-a: #ffb04d;
+  --stroke-b: #f6d27a;
+  --tricolour: linear-gradient(90deg, var(--saffron), var(--gold-bright) 35%, #2fae7a 65%, var(--brand) 100%);
+  --brand-text: linear-gradient(90deg, var(--brand) 0%, var(--brand-2) 30%, #b4570a 65%, var(--brand) 100%);
+}
+html[data-contrast="high"] {
+  --saffron: #ffd600;
+  --gold-bright: #ffd600;
+  --leaf: #ffd600;
+  --brand-2: #ffd600;
+  --tile-a: #ffd600;
+  --tile-b: #ffd600;
+  --stroke-a: #000000;
+  --stroke-b: #000000;
+  --tricolour: linear-gradient(90deg, #ffd600, #ffd600);
+}
+
+/* A soft saffron glow top right and a green one top left, like the edge of a banknote. */
+body {
+  background:
+    radial-gradient(48rem 26rem at 100% -4rem, rgba(242, 140, 40, 0.14), transparent 70%),
+    radial-gradient(44rem 24rem at -6rem -6rem, rgba(11, 93, 82, 0.11), transparent 70%),
+    var(--bg);
+  background-repeat: no-repeat;
+}
+html[data-contrast="high"] body { background: var(--bg); }
+
+/* Moving tricolour ribbon along the top of every page. */
+.topbar::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 5px;
+  background: var(--tricolour); background-size: 200% 100%;
+  animation: rp-flow 14s linear infinite;
+}
+.topbar { border-bottom-color: color-mix(in srgb, var(--gold-bright) 45%, var(--line)); }
+@keyframes rp-flow { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+
+/* Logo: shine sweeps across the ₹ tile every few seconds. */
+.brand-mark { filter: drop-shadow(0 3px 6px rgba(7, 63, 58, 0.25)); transition: transform 0.25s; }
+.brand:hover .brand-mark { transform: rotate(-6deg) scale(1.05); }
+.brand-shine { animation: rp-shine 7s ease-in-out infinite; }
+@keyframes rp-shine {
+  0%, 62% { transform: translateX(0) skewX(-20deg); }
+  86%, 100% { transform: translateX(130px) skewX(-20deg); }
+}
+html[data-contrast="high"] .brand-mark { filter: none; }
+html[data-contrast="high"] .brand-shine { display: none; }
+
+/* "Plan" in a slowly moving green-to-gold ink (every colour in it passes 4.5:1 on white). */
+.brand-name span {
+  background: var(--brand-text); background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: var(--brand);
+  animation: rp-flow-text 12s ease-in-out infinite alternate;
+}
+@keyframes rp-flow-text { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+html[data-contrast="high"] .brand-name span { background: none; -webkit-text-fill-color: currentColor; color: var(--brand); animation: none; }
+
+/* Navigation and buttons pick up the green-to-teal depth. */
+.mainnav a[aria-current="page"] { background: linear-gradient(135deg, var(--ink), var(--brand)); }
+html[data-contrast="high"] .mainnav a[aria-current="page"] { background: var(--ink); }
+.btn { background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 4px 14px -6px color-mix(in srgb, var(--brand) 70%, transparent); }
+.btn.secondary, .btn.quiet { box-shadow: none; }
+.btn.secondary:hover { background: var(--brand-soft); }
+html[data-contrast="high"] .btn { box-shadow: none; }
+
+/* Page titles get a short tricolour underline. */
+.plans-head h1::after, .page-head h1::after, .legal h1::after {
+  content: ""; display: block; width: 3.4rem; height: 4px; margin-top: 0.4rem;
+  border-radius: 99px; background: var(--tricolour);
+}
+
+/* Progress and choices. */
+.progress-fill { background: linear-gradient(90deg, var(--saffron), var(--gold-bright) 45%, var(--brand)); background-size: 100% 100%; }
+.option[aria-pressed="true"] .option-check { background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+.done-badge { background: linear-gradient(135deg, var(--brand-soft), #fff1dc); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--gold-bright) 60%, transparent); }
+.welcome { background: linear-gradient(135deg, var(--brand-soft), #fff4e4); }
+html[data-contrast="high"] .progress-fill,
+html[data-contrast="high"] .option[aria-pressed="true"] .option-check { background: var(--brand); }
+html[data-contrast="high"] .done-badge, html[data-contrast="high"] .welcome { background: var(--brand-soft); box-shadow: none; }
+
+/* Plan cards: recommended one wears a gold halo; all lift a little on hover. */
+.plan:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+.plan.recommended { box-shadow: var(--shadow-lift), 0 0 0 5px color-mix(in srgb, var(--gold-bright) 35%, transparent); }
+.rec-badge { background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 0 0 2px var(--gold-bright), var(--shadow); }
+html[data-contrast="high"] .plan.recommended { box-shadow: none; }
+html[data-contrast="high"] .rec-badge { background: var(--brand); box-shadow: none; }
+
+/* Empty plan cards shimmer gently while waiting for answers. */
+.ghost-line {
+  background: linear-gradient(90deg, var(--line) 0%, #f3e3c4 45%, var(--line) 90%);
+  background-size: 250% 100%; animation: rp-shimmer 2.8s ease-in-out infinite;
+}
+@keyframes rp-shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+html[data-contrast="high"] .ghost-line { background: var(--line); animation: none; }
+
+/* Tricolour line above the footer. */
+.footer::before { content: ""; flex-basis: 100%; height: 3px; border-radius: 99px; background: var(--tricolour); opacity: 0.55; }
+
+/* Main cards get a tricolour top edge (works with rounded corners). */
+.card.questions, .card.placeholder {
+  border-top: 5px solid transparent;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--tricolour) border-box;
+}
+html[data-contrast="high"] .card.questions, html[data-contrast="high"] .card.placeholder {
+  border-top: 1px solid var(--line); background: var(--surface);
+}
+/* A large, faint ₹ behind the empty plans. */
+.card.placeholder { position: relative; overflow: hidden; }
+.card.placeholder::after {
+  content: ""; position: absolute; inset-inline-end: -2rem; bottom: -4rem; z-index: 0; pointer-events: none;
+  width: 16rem; height: 16rem; opacity: 0.16;
+  /* Drawn as a picture (not the ₹ character) so it doesn't pull in an extra font file. */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M21 19h22M21 28h22M21 19c10 0 14 4 14 9s-4 9-14 9l17 11' stroke='%23e0a42e' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.card.placeholder > * { position: relative; z-index: 1; }
+html[data-contrast="high"] .card.placeholder::after { display: none; }
+/* Choices warm up to saffron-gold on hover. */
+.option:hover { border-color: var(--saffron); background: #fff6ea; }
+.option[aria-pressed="true"] { border-color: var(--brand); background: var(--brand-soft); }
+html[data-contrast="high"] .option:hover { border-color: var(--brand); background: var(--brand-soft); }
