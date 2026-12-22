@@ -8,6 +8,7 @@ import { addSaved, headline } from "@/lib/myplans";
 import { cleanName, planFile, sanitizeAnswers, whatsappLink } from "@/lib/planfile";
 import { track } from "@/lib/track";
 import type { Answers, PlanResponse } from "@/lib/types";
+import Icon from "@/components/Icon";
 
 type Code = { code: string; expires_on: string };
 
@@ -109,12 +110,12 @@ export default function PlanActions({ answers, data }: { answers: Answers; data:
     <section className="card plan-actions" aria-labelledby="pa-title">
       <h2 id="pa-title">{t("actions.title")}</h2>
       <div className="action-row">
-        <button className="btn secondary" onClick={() => setNaming((v) => !v)} aria-expanded={naming}>💾 {t("actions.save")}</button>
-        <button className="btn secondary" onClick={onCode} disabled={busy}>🔢 {t("actions.code")}</button>
-        <button className="btn secondary" onClick={onFile}>⬇️ {t("actions.file")}</button>
-        <button className="btn secondary" onClick={onPrint}>🖨️ {t("actions.print")}</button>
+        <button className="btn secondary" onClick={() => setNaming((v) => !v)} aria-expanded={naming}><Icon name="save" /> {t("actions.save")}</button>
+        <button className="btn secondary" onClick={onCode} disabled={busy}><Icon name="code" /> {t("actions.code")}</button>
+        <button className="btn secondary" onClick={onFile}><Icon name="download" /> {t("actions.file")}</button>
+        <button className="btn secondary" onClick={onPrint}><Icon name="print" /> {t("actions.print")}</button>
         <button className="btn whatsapp" onClick={onWhatsApp}>
-          <span aria-hidden="true">💬</span> {t("actions.whatsapp")}
+          <Icon name="whatsapp" /> {t("actions.whatsapp")}
         </button>
       </div>
       {naming && (
@@ -137,7 +138,7 @@ export default function PlanActions({ answers, data }: { answers: Answers; data:
           <p>{t("actions.codeMade", { code: code.code })}</p>
           <div className="code-row">
             <span className="plan-code" lang="en">{code.code}</span>
-            <button className="btn quiet" onClick={copy}>{copied ? `✓ ${t("actions.copied")}` : t("actions.copy")}</button>
+            <button className="btn quiet" onClick={copy}>{copied ? t("actions.copied") : t("actions.copy")}</button>
           </div>
           <p className="small-note">{t("actions.codeHint")}</p>
         </div>

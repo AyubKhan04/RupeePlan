@@ -6,6 +6,7 @@ import ToolPage from "@/components/ToolPage";
 import { postJSON } from "@/lib/api";
 import { formatINR } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
+import PlanMark from "@/components/PlanMark";
 
 type Part = { product: string; amount: number; monthly: number; monthly_after_tax: number; withdraw_pct?: number };
 type Result = {
@@ -14,8 +15,6 @@ type Result = {
   monthly_need: number | null;
   notes: string[];
 };
-
-const DOT = { safe: "🟢", balanced: "🟡", growth: "🔴" } as const;
 
 export default function RetirementIncome() {
   const { t } = useI18n();
@@ -57,10 +56,12 @@ export default function RetirementIncome() {
           <>
             <div className="plan-grid">
               {res.options.map((o) => (
-                <article key={o.id} className={`card plan ${o.id}`}>
-                  <h3 className="plan-name"><span aria-hidden="true">{DOT[o.id]}</span> {t(`plans.${o.id}`)}</h3>
-                  <p className="plan-risk" style={{ minHeight: 0 }}>{t(`tools.retirement.${o.id}`)}</p>
-                  <div className="figures">
+                <article key={o.id} className={`plan ${o.id}`}>
+                  <div className="plan-head">
+                    <h3 className="plan-name"><PlanMark id={o.id} /> {t(`plans.${o.id}`)}</h3>
+                    <p className="plan-risk">{t(`tools.retirement.${o.id}`)}</p>
+                  </div>
+                  <div className="fig-out">
                     <div className="fig-label">{t("tools.retirement.monthly")}</div>
                     <div className="fig-big">{formatINR(o.monthly)}</div>
                     <div className="after-tax"><span>{t("tools.retirement.afterTax")}</span><span className="v">{formatINR(o.monthly_after_tax)}</span></div>
@@ -70,6 +71,7 @@ export default function RetirementIncome() {
                       </p>
                     )}
                   </div>
+                  <div className="split">
                   <ul className="lines">
                     {o.parts.map((p) => (
                       <li key={p.product}>
@@ -81,6 +83,7 @@ export default function RetirementIncome() {
                       </li>
                     ))}
                   </ul>
+                  </div>
                 </article>
               ))}
             </div>

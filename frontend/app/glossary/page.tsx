@@ -20,7 +20,7 @@ export default function GlossaryPage() {
   return (
     <main className="page" id="main">
       <div className="page-head">
-        <h1>📖 {t("glossary.title")}</h1>
+        <h1>{t("glossary.title")}</h1>
         <p>{t("glossary.intro")}</p>
       </div>
       <div className="card glossary">

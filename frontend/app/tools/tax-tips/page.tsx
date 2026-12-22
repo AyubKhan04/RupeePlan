@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { load } from "@/lib/storage";
 import type { Answers } from "@/lib/types";
+import Icon from "@/components/Icon";
 
 const ROWS = ["ppf", "bank_fd", "nsc", "scss", "index_fund", "debt_fund", "gold_fund"] as const;
 
@@ -16,7 +17,7 @@ export default function TaxTips() {
   return (
     <main className="page" id="main">
       <div className="page-head">
-        <Link className="crumb" href="/tools">← {t("tools.back")}</Link>
+        <Link className="crumb" href="/tools"><Icon name="arrow" /> {t("tools.back")}</Link>
         <h1>{t("tools.taxtips.name")}</h1>
         <p>{t("tools.taxtips.blurb")}</p>
       </div>
@@ -52,7 +53,7 @@ export default function TaxTips() {
           <p className="small-note">{t("tools.taxtips.regimeTip")}</p>
         </section>
         <p className="card disclaimer" role="note">
-          <span aria-hidden="true">ⓘ</span>
+          <Icon name="info" />
           <strong>{t("disclaimer")}</strong>
         </p>
       </div>

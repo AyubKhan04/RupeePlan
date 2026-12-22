@@ -416,6 +416,7 @@ export const te: Messages = {
     name: "RupeePlan",
     tagline: "సులభమైన మాటల్లో స్పష్టమైన పెట్టుబడి ప్లాన్లు. సైన్-అప్ అవసరం లేదు.",
   },
+  look: { dark: "డార్క్ మోడ్" },
   top: {
     language: "భాష",
     textSmaller: "అక్షరాలు చిన్నవి చేయి",

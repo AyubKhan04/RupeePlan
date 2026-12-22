@@ -1,4 +1,14 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/anek-latin";
+import "@fontsource-variable/anek-tamil";
+import "@fontsource-variable/anek-devanagari";
+import "@fontsource-variable/anek-telugu";
+import "@fontsource-variable/anek-kannada";
+import "@fontsource-variable/anek-malayalam";
+import "@fontsource-variable/anek-bangla";
+import "@fontsource-variable/anek-gujarati";
+import "@fontsource-variable/anek-odia";
+import "@fontsource-variable/anek-gurmukhi";
 import "@fontsource/noto-sans/400.css";
 import "@fontsource/noto-sans/600.css";
 import "@fontsource/noto-sans/700.css";
@@ -81,7 +91,11 @@ const structuredData = {
 // Kept inline so it costs no extra download before the page shows.
 const IE_CHECK = `(function(){var u=navigator.userAgent;if(document.documentMode||u.indexOf("MSIE ")>-1||u.indexOf("Trident/")>-1){window.onload=function(){document.body.innerHTML='<div style="font:24px/1.5 Segoe UI,Arial,sans-serif;max-width:640px;margin:80px auto;padding:24px;color:#0b1b33"><h1>RupeePlan</h1><p>Please open this in Chrome, Edge or Firefox.</p></div>'}}})();`;
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b5d52" };
+// Sets light or dark, high contrast and text size before the first paint, so the page never flashes.
+// Keep the keys and text sizes in step with lib/storage.ts, lib/theme.ts and TopBar's TEXT_SIZES.
+const LOOK_SCRIPT = `(function(){var d=document.documentElement,g=function(k){try{return JSON.parse(localStorage.getItem("rr:v1:"+k))}catch(e){return null}},t=g("theme");if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t);if(g("contrast")===true)d.setAttribute("data-contrast","high");var z=[16,18,20,22,24,26][g("textSize")];if(z)d.style.fontSize=z+"px"})();`;
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0f4a38" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -89,6 +103,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Must run before anything else so Internet Explorer users see a clear message. */}
         <script dangerouslySetInnerHTML={{ __html: IE_CHECK }} />
+        <script dangerouslySetInnerHTML={{ __html: LOOK_SCRIPT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       </head>
       <body>

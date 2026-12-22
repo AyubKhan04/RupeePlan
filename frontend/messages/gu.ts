@@ -416,6 +416,7 @@ export const gu: Messages = {
     name: "RupeePlan",
     tagline: "સરળ શબ્દોમાં સ્પષ્ટ રોકાણ યોજનાઓ. સાઇન-અપ નહીં.",
   },
+  look: { dark: "ડાર્ક મોડ" },
   top: {
     language: "ભાષા",
     textSmaller: "અક્ષરો નાના કરો",

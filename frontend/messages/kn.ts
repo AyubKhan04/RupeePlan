@@ -416,6 +416,7 @@ export const kn: Messages = {
     name: "RupeePlan",
     tagline: "ಸರಳ ಮಾತುಗಳಲ್ಲಿ ಸ್ಪಷ್ಟ ಹೂಡಿಕೆ ಯೋಜನೆಗಳು. ಸೈನ್-ಅಪ್ ಬೇಡ.",
   },
+  look: { dark: "ಡಾರ್ಕ್ ಮೋಡ್" },
   top: {
     language: "ಭಾಷೆ",
     textSmaller: "ಅಕ್ಷರ ಚಿಕ್ಕದು ಮಾಡಿ",

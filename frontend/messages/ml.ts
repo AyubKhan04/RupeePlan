@@ -416,6 +416,7 @@ export const ml: Messages = {
     name: "RupeePlan",
     tagline: "ലളിതമായ വാക്കുകളിൽ വ്യക്തമായ നിക്ഷേപ പ്ലാനുകൾ. സൈൻ-അപ്പ് വേണ്ട.",
   },
+  look: { dark: "ഡാർക്ക് മോഡ്" },
   top: {
     language: "ഭാഷ",
     textSmaller: "അക്ഷരം ചെറുതാക്കുക",

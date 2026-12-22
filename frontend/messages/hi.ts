@@ -15,6 +15,7 @@ export const hi: Messages = {
     name: "RupeePlan",
     tagline: "आसान शब्दों में साफ़ निवेश योजनाएँ। कोई साइन-अप नहीं।",
   },
+  look: { dark: "डार्क मोड" },
   top: {
     language: "भाषा",
     textSmaller: "अक्षर छोटे करें",

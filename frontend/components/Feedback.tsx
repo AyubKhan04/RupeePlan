@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { postJSON } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
+import Icon from "@/components/Icon";
 
 /** "Was this page helpful?" with an optional anonymous comment. */
 export default function Feedback() {
@@ -34,11 +35,11 @@ export default function Feedback() {
       {vote === null ? (
         <div className="fb-row">
           <span id="fb-q">{t("feedback.question")}</span>
-          <button className="btn quiet" onClick={() => { setVote(1); send(1); }}>👍 {t("feedback.yes")}</button>
-          <button className="btn quiet" onClick={() => { setVote(-1); send(-1); }}>👎 {t("feedback.no")}</button>
+          <button className="btn quiet" onClick={() => { setVote(1); send(1); }}><Icon name="yes" /> {t("feedback.yes")}</button>
+          <button className="btn quiet" onClick={() => { setVote(-1); send(-1); }}><Icon name="no" /> {t("feedback.no")}</button>
         </div>
       ) : state === "sent" ? (
-        <p role="status" id="fb-q">✓ {t("feedback.sent")}</p>
+        <p role="status" id="fb-q">{t("feedback.sent")}</p>
       ) : (
         <form
           className="fb-form"
@@ -48,7 +49,7 @@ export default function Feedback() {
             setState((await send(vote, comment)) ? "sent" : "error");
           }}
         >
-          <p role="status" id="fb-q">✓ {t("feedback.thanks")}</p>
+          <p role="status" id="fb-q">{t("feedback.thanks")}</p>
           <label className="field-label" htmlFor="fb-c">{t("feedback.commentLabel")}</label>
           <div className="custom-row">
             <textarea id="fb-c" className="text-input" rows={2} maxLength={500} value={comment} onChange={(e) => setComment(e.target.value)} />

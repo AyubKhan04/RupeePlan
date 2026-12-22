@@ -67,11 +67,11 @@ export default function RentOrBuy() {
             <p className={`verdict${res.verdict === "close" ? " warn" : ""}`}>{t(`tools.rentbuy.verdict_${res.verdict}`)}</p>
             <div className="stat-grid">
               <div className={`stat${res.verdict === "buy" ? " win" : ""}`}>
-                <div className="k">🏠 {t("tools.rentbuy.buyer", { years: yrs })}</div>
+                <div className="k">{t("tools.rentbuy.buyer", { years: yrs })}</div>
                 <div className="v">{money(res.buyer_wealth)}</div>
               </div>
               <div className={`stat${res.verdict === "rent" ? " win" : ""}`}>
-                <div className="k">📈 {t("tools.rentbuy.renter", { years: yrs })}</div>
+                <div className="k">{t("tools.rentbuy.renter", { years: yrs })}</div>
                 <div className="v">{money(res.renter_wealth)}</div>
               </div>
               <div className="stat">

@@ -10,7 +10,7 @@ No sign-up and no personal data. It runs on free hosting, so the first plan can 
 
 ![Three investment plans side by side, with what-if sliders for amount and years](docs/screenshot.png)
 
-| The same plans in Tamil | Scam checker |
+| The planner in Tamil | Scam checker |
 |---|---|
 | ![The planner in Tamil](docs/screenshot-tamil.png) | ![A message marked high risk, with the warning signs explained](docs/screenshot-scam-check.png) |
 
@@ -23,7 +23,7 @@ No sign-up and no personal data. It runs on free hosting, so the first plan can 
 - **Money tools:** retirement income, rent or buy, loan or invest, gold and tax tips.
 - **Scam checker:** paste a message and see its warning signs explained.
 - **Trip budget:** travel, stay, food and hidden costs for 41 places.
-- **Built for everyone:** larger text, high contrast, voice input, read-aloud and right-to-left scripts.
+- **Built for everyone:** light and dark themes, larger text, high contrast, voice input, read-aloud and right-to-left scripts.
 
 ## How it works
 

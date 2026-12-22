@@ -416,6 +416,7 @@ export const or: Messages = {
     name: "RupeePlan",
     tagline: "ସରଳ ଶବ୍ଦରେ ସ୍ପଷ୍ଟ ନିବେଶ ଯୋଜନା। ସାଇନ-ଅପ୍ ନାହିଁ।",
   },
+  look: { dark: "ଡାର୍କ ମୋଡ୍" },
   top: {
     language: "ଭାଷା",
     textSmaller: "ଅକ୍ଷର ଛୋଟ କରନ୍ତୁ",

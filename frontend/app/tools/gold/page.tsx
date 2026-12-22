@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { getJSON } from "@/lib/api";
 import { formatINR } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
+import Icon from "@/components/Icon";
 
 type Gold = {
   status: "ok" | "no_data" | "short_history";
@@ -27,7 +28,7 @@ export default function GoldPage() {
   return (
     <main className="page" id="main">
       <div className="page-head">
-        <Link className="crumb" href="/tools">← {t("tools.back")}</Link>
+        <Link className="crumb" href="/tools"><Icon name="arrow" /> {t("tools.back")}</Link>
         <h1>{t("tools.gold.name")}</h1>
         <p>{t("tools.gold.blurb")}</p>
       </div>

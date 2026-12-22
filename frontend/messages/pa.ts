@@ -416,6 +416,7 @@ export const pa: Messages = {
     name: "RupeePlan",
     tagline: "ਸੌਖੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਸਾਫ਼ ਨਿਵੇਸ਼ ਯੋਜਨਾਵਾਂ। ਸਾਈਨ-ਅੱਪ ਨਹੀਂ।",
   },
+  look: { dark: "ਡਾਰਕ ਮੋਡ" },
   top: {
     language: "ਭਾਸ਼ਾ",
     textSmaller: "ਅੱਖਰ ਛੋਟੇ ਕਰੋ",

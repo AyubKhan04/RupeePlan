@@ -416,6 +416,7 @@ export const bn: Messages = {
     name: "RupeePlan",
     tagline: "সহজ কথায় স্পষ্ট বিনিয়োগ পরিকল্পনা। সাইন-আপ লাগে না।",
   },
+  look: { dark: "ডার্ক মোড" },
   top: {
     language: "ভাষা",
     textSmaller: "লেখা ছোট করুন",

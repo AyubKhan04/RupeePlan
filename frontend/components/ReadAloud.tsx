@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { browserVoice, speakable, speechTag, voicesReady, voiceStatus } from "@/lib/voice";
+import Icon from "@/components/Icon";
 
 type Source = "browser" | "server" | null;
 
@@ -81,7 +82,7 @@ export function ReadAloud({ text }: { text: string | (() => string) }) {
   return (
     <span className="read-aloud no-print">
       <button type="button" className="btn secondary small" onClick={play} aria-pressed={playing}>
-        <span aria-hidden="true">{playing ? "⏹" : "🔊"}</span> {playing ? t("voice.stopReading") : t("voice.read")}
+        <Icon name={playing ? "halt" : "speaker"} /> {playing ? t("voice.stopReading") : t("voice.read")}
       </button>
       {note && <span className="small-note" role="alert">{note}</span>}
     </span>

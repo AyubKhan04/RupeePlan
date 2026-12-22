@@ -10,6 +10,8 @@ import { track } from "@/lib/track";
 import { ReadAloud } from "@/components/ReadAloud";
 import { SaveForTrip } from "@/components/SaveForTrip";
 import { LINKS, sanitizeTrip, type Level, type Place, type TripForm, type TripResult } from "@/lib/travel";
+import Icon from "@/components/Icon";
+import HeadArt from "@/components/HeadArt";
 
 const DEFAULT: TripForm = { origin: "chennai", stops: [{ city: "munnar", days: 3 }], people: 2, level: "mid", month: new Date().getMonth() + 1 };
 const LEVELS: Level[] = ["budget", "mid", "comfort"];
@@ -120,9 +122,10 @@ export default function TravelPage() {
 
   return (
     <main className="page" id="main">
-      <div className="page-head">
-        <h1>🧳 {t("travel.title")}</h1>
+      <div className="page-head with-art">
+        <h1>{t("travel.title")}</h1>
         <p>{t("travel.intro")}</p>
+        <HeadArt name="train" />
       </div>
       <div className="tool-layout travel-layout">
         <form
@@ -153,14 +156,14 @@ export default function TravelPage() {
                 </div>
                 {form.stops.length > 1 && (
                   <button type="button" className="btn quiet" aria-label={`${t("travel.remove")}: ${name(s.city)}`}
-                    onClick={() => setForm({ ...form, stops: form.stops.filter((_, j) => j !== i) })}>✕</button>
+                    onClick={() => setForm({ ...form, stops: form.stops.filter((_, j) => j !== i) })}><Icon name="close" /></button>
                 )}
               </div>
             ))}
             {form.stops.length < 5 && (
               <button type="button" className="btn secondary small"
                 onClick={() => setForm({ ...form, stops: [...form.stops, { city: places.find((p) => !form.stops.some((s) => s.city === p.id) && p.id !== form.origin)?.id ?? "goa", days: 2 }] })}>
-                + {t("travel.addPlace")}
+                <Icon name="plus" /> {t("travel.addPlace")}
               </button>
             )}
           </fieldset>
@@ -168,9 +171,9 @@ export default function TravelPage() {
           <div className="field">
             <span className="label" id="t-people-l">{t("travel.people")}</span>
             <div className="stepper" role="group" aria-labelledby="t-people-l">
-              <button type="button" className="tool-btn" aria-label={t("travel.fewer")} disabled={form.people <= 1} onClick={() => setForm({ ...form, people: form.people - 1 })}>−</button>
+              <button type="button" className="tool-btn" aria-label={t("travel.fewer")} disabled={form.people <= 1} onClick={() => setForm({ ...form, people: form.people - 1 })}><Icon name="minus" /></button>
               <output aria-live="polite">{form.people}</output>
-              <button type="button" className="tool-btn" aria-label={t("travel.more")} disabled={form.people >= 20} onClick={() => setForm({ ...form, people: form.people + 1 })}>+</button>
+              <button type="button" className="tool-btn" aria-label={t("travel.more")} disabled={form.people >= 20} onClick={() => setForm({ ...form, people: form.people + 1 })}><Icon name="plus" /></button>
             </div>
           </div>
 
@@ -183,7 +186,7 @@ export default function TravelPage() {
                     <span className="option-label">{t(`travel.${l}`)}</span>
                     <span className="option-sub">{t(`travel.${l}Sub`)}</span>
                   </span>
-                  <span className="option-check" aria-hidden="true">✓</span>
+                  <Icon name="check" className="option-check" />
                 </button>
               ))}
             </div>
@@ -236,7 +239,7 @@ export default function TravelPage() {
                 </p>
               ))}
 
-              <h2 className="sub-title">🚆 {t("travel.gettingThere")}</h2>
+              <h2 className="sub-title">{t("travel.gettingThere")}</h2>
               <div className="legs">
                 {res.legs.map((l, i) => (
                   <div className="leg" key={i}>
@@ -249,9 +252,9 @@ export default function TravelPage() {
                         {l.options.map((o) => (
                           <li key={o.mode} className={o.recommended ? "chosen" : undefined}>
                             <span className="mode">
-                              {o.mode === "train" ? "🚆" : o.mode === "bus" ? "🚌" : o.mode === "flight" ? "✈️" : "🚕"} {t(`travel.modes.${o.mode}`)}
+                              <Icon name={o.mode === "train" || o.mode === "bus" || o.mode === "flight" ? o.mode : "taxi"} /> {t(`travel.modes.${o.mode}`)}
                               {o.class && <span className="small-note"> · {t(`travel.classes.${o.class}`)}</span>}
-                              {o.recommended && <span className="best-pill">★ {t("travel.best")}</span>}
+                              {o.recommended && <span className="best-pill">{t("travel.best")}</span>}
                             </span>
                             <span className="num">
                               {t("travel.eachWay", { amount: money(o.per_person) })}
@@ -266,7 +269,7 @@ export default function TravelPage() {
                 ))}
               </div>
 
-              <h2 className="sub-title">🏨 {t("travel.atPlace")}</h2>
+              <h2 className="sub-title">{t("travel.atPlace")}</h2>
               <div className="place-cards">
                 {res.places.map((p) => (
                   <div className="place-card" key={p.city}>
@@ -288,7 +291,7 @@ export default function TravelPage() {
 
               <div className="trip-two">
                 <div>
-                  <h2 className="sub-title">🔍 {t("travel.hidden")}</h2>
+                  <h2 className="sub-title">{t("travel.hidden")}</h2>
                   <table className="data-table">
                     <tbody>
                       <tr><th scope="row">{t("travel.hiddenItems.hotel_tax", { low: 5, high: 18 })}</th><td className="num">{money(res.hidden.hotel_tax)}</td></tr>
@@ -301,7 +304,7 @@ export default function TravelPage() {
                 </div>
                 {res.people > 1 && (
                   <div>
-                    <h2 className="sub-title">👥 {t("travel.split")}</h2>
+                    <h2 className="sub-title">{t("travel.split")}</h2>
                     <p>{t("travel.splitEach", { amount: money(res.split.per_person) })}</p>
                     <p className="small-note">{t("travel.splitShared", { amount: money(res.split.shared_per_person), own: money(res.split.own_per_person) })}</p>
                     {res.split.per_room && <p className="small-note">{t("travel.splitRoom", { amount: money(res.split.per_room) })}</p>}
@@ -309,7 +312,7 @@ export default function TravelPage() {
                 )}
               </div>
 
-              <h2 className="sub-title">🗓️ {t("travel.dayPlan")}</h2>
+              <h2 className="sub-title">{t("travel.dayPlan")}</h2>
               <ol className="day-plan">
                 {res.day_plan.map((d) => (
                   <li key={d.day}>
@@ -327,9 +330,9 @@ export default function TravelPage() {
               <SaveForTrip target={res.totals.total} month={res.month} />
 
               <div className="row no-print">
-                <button className="btn secondary" onClick={makeCode}>🔢 {t("travel.code")}</button>
-                <button className="btn secondary" onClick={() => window.print()}>🖨️ {t("actions.print")}</button>
-                <button className="btn whatsapp" onClick={share}>💬 {t("actions.whatsapp")}</button>
+                <button className="btn secondary" onClick={makeCode}><Icon name="code" /> {t("travel.code")}</button>
+                <button className="btn secondary" onClick={() => window.print()}><Icon name="print" /> {t("actions.print")}</button>
+                <button className="btn whatsapp" onClick={share}><Icon name="whatsapp" /> {t("actions.whatsapp")}</button>
               </div>
               {code && (
                 <div className="code-box" role="status">
@@ -341,13 +344,13 @@ export default function TravelPage() {
               <div>
                 <h2 className="sub-title">{t("travel.checkLive")}</h2>
                 <ul className="link-list inline">
-                  <li><a href={LINKS.train} target="_blank" rel="noopener noreferrer">{t("travel.linkTrain")} ↗</a></li>
-                  <li><a href={LINKS.bus} target="_blank" rel="noopener noreferrer">{t("travel.linkBus")} ↗</a></li>
-                  <li><a href={LINKS.flight} target="_blank" rel="noopener noreferrer">{t("travel.linkFlight")} ↗</a></li>
-                  <li><a href={LINKS.hotel} target="_blank" rel="noopener noreferrer">{t("travel.linkHotel")} ↗</a></li>
+                  <li><a href={LINKS.train} target="_blank" rel="noopener noreferrer">{t("travel.linkTrain")}<Icon name="out" /></a></li>
+                  <li><a href={LINKS.bus} target="_blank" rel="noopener noreferrer">{t("travel.linkBus")}<Icon name="out" /></a></li>
+                  <li><a href={LINKS.flight} target="_blank" rel="noopener noreferrer">{t("travel.linkFlight")}<Icon name="out" /></a></li>
+                  <li><a href={LINKS.hotel} target="_blank" rel="noopener noreferrer">{t("travel.linkHotel")}<Icon name="out" /></a></li>
                 </ul>
               </div>
-              <p className="small-note">ⓘ {t("travel.estimate")} {t("travel.updated", { date: new Date(res.updated_on + "T00:00:00").toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" }) })}</p>
+              <p className="small-note">{t("travel.estimate")} {t("travel.updated", { date: new Date(res.updated_on + "T00:00:00").toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" }) })}</p>
             </>
           )}
         </section>

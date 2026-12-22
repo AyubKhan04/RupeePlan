@@ -7,6 +7,8 @@ import { track } from "@/lib/track";
 import { MicButton } from "@/components/MicButton";
 import { ReadAloud } from "@/components/ReadAloud";
 import { TypeInScriptToggle, useTypeInScript } from "@/components/TypeInScript";
+import Icon from "@/components/Icon";
+import HeadArt from "@/components/HeadArt";
 
 type Flag = keyof ReturnType<typeof useI18n>["m"]["scam"]["flags"];
 type Result = {
@@ -18,7 +20,7 @@ type Result = {
   ai_limited?: boolean;
 };
 
-const ICON = { red: "⛔", yellow: "⚠️", green: "🔎" } as const;
+const ICON = { red: "stop", yellow: "warning", green: "search" } as const;
 
 const LINKS = [
   { key: "link_cyber", href: "https://cybercrime.gov.in" },
@@ -60,9 +62,10 @@ export default function ScamCheckPage() {
 
   return (
     <main className="page" id="main">
-      <div className="page-head">
-        <h1>🛡️ {t("scam.title")}</h1>
+      <div className="page-head with-art">
+        <h1>{t("scam.title")}</h1>
         <p>{t("scam.intro")}</p>
+        <HeadArt name="hook" />
       </div>
       <div className="tool-layout scam-layout">
         <form
@@ -95,7 +98,7 @@ export default function ScamCheckPage() {
             />
             <TypeInScriptToggle />
           </div>
-          <p className="small-note" id="scam-privacy">🔒 {aiOn ? t("scam.privacyAi") : t("scam.privacy")}</p>
+          <p className="small-note" id="scam-privacy"><Icon name="lock" /> {aiOn ? t("scam.privacyAi") : t("scam.privacy")}</p>
           <div className="row">
             <button className="btn" type="submit" disabled={busy}>{busy ? t("scam.checking") : t("scam.check")}</button>
             {text && (
@@ -118,7 +121,7 @@ export default function ScamCheckPage() {
           {res ? (
             <>
               <div className={`scam-level ${res.level}`} id="scam-result">
-                <span aria-hidden="true">{ICON[res.level]}</span>
+                <Icon name={ICON[res.level]} />
                 <strong>{t(`scam.level_${res.level}`)}</strong>
               </div>
               <ReadAloud
@@ -150,7 +153,7 @@ export default function ScamCheckPage() {
               )}
               {res.ai?.explanation && (
                 <div className="ai-box">
-                  <h2 className="sub-title">✨ {t("scam.ai_title")}</h2>
+                  <h2 className="sub-title">{t("scam.ai_title")}</h2>
                   <p>{res.ai.explanation}</p>
                 </div>
               )}
@@ -177,25 +180,25 @@ export default function ScamCheckPage() {
           </section>
         )}
         <section className="card help-card">
-          <h2 className="sub-title">📞 {t("scam.help_title")}</h2>
+          <h2 className="sub-title">{t("scam.help_title")}</h2>
           <ol>
             {m.scam.help.map((s) => <li key={s}>{s}</li>)}
           </ol>
-          <a className="helpline" href="tel:1930">📞 1930</a>
+          <a className="helpline" href="tel:1930"><Icon name="phone" /> 1930</a>
         </section>
         <section className="card">
           <h2 className="sub-title">{t("scam.links_title")}</h2>
           <ul className="link-list">
             {LINKS.map((l) => (
               <li key={l.key}>
-                <a href={l.href} target="_blank" rel="noopener noreferrer">{t(`scam.${l.key}`)} ↗</a>
+                <a href={l.href} target="_blank" rel="noopener noreferrer">{t(`scam.${l.key}`)}<Icon name="out" /></a>
               </li>
             ))}
           </ul>
         </section>
       </div>
-      <p className="card disclaimer" role="note" style={{ marginTop: "1.2rem" }}>
-        <span aria-hidden="true">ⓘ</span>
+      <p className="card disclaimer" role="note">
+        <Icon name="info" />
         <strong>{t("disclaimer")}</strong>
       </p>
     </main>
