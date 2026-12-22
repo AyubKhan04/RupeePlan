@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
+import Icon from "@/components/Icon";
 
 export default function ToolPage({
   title, intro, form, result, onSubmit,
@@ -12,7 +13,7 @@ export default function ToolPage({
   return (
     <main className="page" id="main">
       <div className="page-head">
-        <Link className="crumb" href="/tools">← {t("tools.back")}</Link>
+        <Link className="crumb" href="/tools"><Icon name="arrow" /> {t("tools.back")}</Link>
         <h1>{title}</h1>
         <p>{intro}</p>
       </div>
@@ -32,8 +33,8 @@ export default function ToolPage({
           {result ?? <p className="small-note">{t("tools.fillIn")}</p>}
         </section>
       </div>
-      <p className="card disclaimer" role="note" style={{ marginTop: "1.2rem" }}>
-        <span aria-hidden="true">ⓘ</span>
+      <p className="card disclaimer" role="note">
+        <Icon name="info" />
         <strong>{t("disclaimer")}</strong>
       </p>
     </main>

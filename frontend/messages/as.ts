@@ -416,6 +416,7 @@ export const as: Messages = {
     name: "RupeePlan",
     tagline: "সহজ শব্দত স্পষ্ট বিনিয়োগ পৰিকল্পনা। চাইন-আপ নালাগে।",
   },
+  look: { dark: "ডাৰ্ক ম'ড" },
   top: {
     language: "ভাষা",
     textSmaller: "আখৰ সৰু কৰক",

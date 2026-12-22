@@ -143,7 +143,7 @@ export default function SyncCard({ onChange }: { onChange: (list: SavedPlan[]) =
 
   return (
     <section className="card sync-card" aria-labelledby="sync-h">
-      <h2 id="sync-h" className="sub-title">📱 {t("sync.title")}</h2>
+      <h2 id="sync-h" className="sub-title">{t("sync.title")}</h2>
       {!status.signed_in ? (
         <>
           <p className="small-note">{t("sync.intro")}</p>
@@ -169,7 +169,7 @@ export default function SyncCard({ onChange }: { onChange: (list: SavedPlan[]) =
             <button className="btn" onClick={sync} disabled={busy}>{t("sync.syncNow")}</button>
             <button className="btn quiet" onClick={signOut} disabled={busy}>{t("sync.logout")}</button>
           </div>
-          <h3 className="sub-title">⏰ {t("sync.remindTitle")}</h3>
+          <h3 className="sub-title">{t("sync.remindTitle")}</h3>
           <p className="small-note">{t("sync.remindHelp")}</p>
           {status.remind_day ? (
             <div className="row">

@@ -15,6 +15,7 @@ export const ta: Messages = {
     name: "RupeePlan",
     tagline: "எளிய சொற்களில் தெளிவான முதலீட்டுத் திட்டங்கள். பதிவு தேவையில்லை.",
   },
+  look: { dark: "இருள் பயன்முறை" },
   top: {
     language: "மொழி",
     textSmaller: "எழுத்தைச் சிறிதாக்கு",

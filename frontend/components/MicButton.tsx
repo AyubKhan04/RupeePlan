@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { browserRecognition, canRecord, speechTag, voiceStatus } from "@/lib/voice";
+import Icon from "@/components/Icon";
 
 type Mode = "browser" | "server" | null;
 const MAX_SECONDS = 30;
@@ -108,7 +109,7 @@ export function MicButton({ onText, label }: { onText: (text: string) => void; l
         aria-pressed={state === "listening"}
         title={t("voice.hint")}
       >
-        <span aria-hidden="true">{state === "listening" ? "⏹" : "🎙️"}</span> {text}
+        <Icon name={state === "listening" ? "halt" : "mic"} /> {text}
       </button>
       {state === "listening" && <span className="small-note mic-live" role="status">{t("voice.listening")}</span>}
       {note && <span className="small-note" role="alert">{note}</span>}

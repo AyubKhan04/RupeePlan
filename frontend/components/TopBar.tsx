@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { LANGUAGES, type LangCode } from "@/lib/languages";
 import { track } from "@/lib/track";
+import Icon from "./Icon";
 import Logo from "./Logo";
 
 export const TEXT_SIZES = [16, 18, 20, 22, 24, 26];
@@ -15,12 +16,14 @@ interface Props {
   onTextSize: (i: number) => void;
   contrast: boolean;
   onContrast: (v: boolean) => void;
+  dark: boolean;
+  onDark: (v: boolean) => void;
   onLang: (l: LangCode) => void;
   showHint: boolean;
   onHintSeen: () => void;
 }
 
-export default function TopBar({ textSize, onTextSize, contrast, onContrast, onLang, showHint, onHintSeen }: Props) {
+export default function TopBar({ textSize, onTextSize, contrast, onContrast, dark, onDark, onLang, showHint, onHintSeen }: Props) {
   const { t, lang } = useI18n();
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -62,7 +65,7 @@ export default function TopBar({ textSize, onTextSize, contrast, onContrast, onL
       <div className="topbar-inner">
         <Link className="brand" href="/" aria-label="RupeePlan">
           <Logo />
-          <span className="brand-name">Rupee<span>Plan</span></span>
+          <span className="brand-name">RupeePlan</span>
         </Link>
         <nav className="mainnav" aria-label={t("menu.main")}>
           {nav.map((n) => (
@@ -83,9 +86,13 @@ export default function TopBar({ textSize, onTextSize, contrast, onContrast, onL
               <span className="sr-only">{t("top.textLarger")}</span>
             </button>
           </div>
-          <button className="tool-btn" aria-pressed={contrast} onClick={() => onContrast(!contrast)}>
-            <svg className="tool-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" /></svg>
-            <span className="tool-label">{t("top.contrast")}</span>
+          <button className="tool-btn" aria-pressed={contrast} onClick={() => onContrast(!contrast)} title={t("top.contrast")}>
+            <Icon name="contrast" className="tool-icon" />
+            <span className="sr-only">{t("top.contrast")}</span>
+          </button>
+          <button className="tool-btn" aria-pressed={dark} onClick={() => onDark(!dark)} title={t("look.dark")}>
+            <Icon name={dark ? "sun" : "moon"} className="tool-icon" />
+            <span className="sr-only">{t("look.dark")}</span>
           </button>
           <button
             ref={btnRef}
@@ -97,22 +104,23 @@ export default function TopBar({ textSize, onTextSize, contrast, onContrast, onL
               onHintSeen();
             }}
           >
-            <span aria-hidden="true">🌐</span> {current.native}
+            <Icon name="globe" /> {current.native}
             <span className="sr-only">, {t("top.language")}</span>
           </button>
 
           {showHint && !open && (
             <div className="lang-hint" role="note">
-              {t("top.langHint")}
-              <button onClick={onHintSeen} aria-label={t("top.close")}>×</button>
+              <span>{t("top.langHint").replace(/\s*🌐\s*/u, " ").trim()}</span>
+              <Icon name="globe" />
+              <button onClick={onHintSeen} aria-label={t("top.close")}><Icon name="close" /></button>
             </div>
           )}
 
           {open && (
-            <div ref={menuRef} className="lang-menu" role="dialog" aria-label={t("top.language")}>
+            <div ref={menuRef} className="lang-menu" data-lenis-prevent role="dialog" aria-label={t("top.language")}>
               <div className="lang-menu-head">
-                <h2>🌐 {t("top.language")}</h2>
-                <button className="icon-btn" onClick={() => setOpen(false)} aria-label={t("top.close")}>×</button>
+                <h2>{t("top.language")}</h2>
+                <button className="icon-btn" onClick={() => setOpen(false)} aria-label={t("top.close")}><Icon name="close" /></button>
               </div>
               <div className="lang-grid">
                 {LANGUAGES.map((l) => (

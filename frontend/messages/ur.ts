@@ -417,6 +417,7 @@ export const ur: Messages = {
     name: "RupeePlan",
     tagline: "آسان الفاظ میں واضح سرمایہ کاری پلان۔ کوئی سائن اپ نہیں۔",
   },
+  look: { dark: "ڈارک موڈ" },
   top: {
     language: "زبان",
     textSmaller: "متن چھوٹا کریں",

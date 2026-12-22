@@ -3,6 +3,7 @@
 import { formatINR, formatShort } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 import type { PlanResponse } from "@/lib/types";
+import Icon from "@/components/Icon";
 
 export default function InflationCheck({ data, years }: { data: PlanResponse; years: number }) {
   const { t, m } = useI18n();
@@ -16,7 +17,7 @@ export default function InflationCheck({ data, years }: { data: PlanResponse; ye
 
   return (
     <section className="card inflation" aria-labelledby="inflation-title">
-      <span className="inflation-icon" aria-hidden="true">🛒</span>
+      <Icon name="basket" className="inflation-icon" />
       <div>
         <h2 id="inflation-title">{t("inflation.title")}</h2>
         {data.target && data.today_value_of_target ? (

@@ -116,6 +116,9 @@ export default function Planner() {
 
   const total = visibleFields(answers).length;
 
+  // Until the first plans arrive the page is the shopfront: headline, first question, money pots.
+  const starting = !data && status !== "error" && status !== "limited";
+
   const welcome = codeError ? (
     <div className="welcome" role="alert">
       <p>{m.myplans.codeNotFound}</p>
@@ -151,7 +154,13 @@ export default function Planner() {
 
   return (
     <>
-      <main className="layout" id="main">
+      <main className={starting ? "layout start" : "layout"} id="main">
+        {starting && (
+          <div className="start-head">
+            <h1>{m.app.tagline}</h1>
+            <p>{m.plans.placeholderTitle}</p>
+          </div>
+        )}
         <QuestionPanel
           answers={answers}
           step={Math.min(step, total)}
@@ -164,6 +173,7 @@ export default function Planner() {
           answers={answers}
           data={data}
           status={status}
+          step={step}
           onRetry={() => runPlans(answers)}
           onChange={(patch) => setAnswers((a) => ({ ...a, ...patch }))}
         />

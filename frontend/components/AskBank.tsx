@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import type { PlanResponse } from "@/lib/types";
+import Icon from "@/components/Icon";
 
 /** Questions to take to the bank. Always printed; on screen it opens with a button. */
 export default function AskBank({ data }: { data: PlanResponse }) {
@@ -19,7 +20,7 @@ export default function AskBank({ data }: { data: PlanResponse }) {
   return (
     <section className={`card ask-bank${open ? "" : " collapsed"}`} aria-labelledby="ask-title">
       <div className="ask-head">
-        <h2 id="ask-title">🏦 {t("askBank.title")}</h2>
+        <h2 id="ask-title"><Icon name="bank" /> {t("askBank.title")}</h2>
         <button className="btn quiet no-print" aria-expanded={open} aria-controls="ask-body" onClick={() => setOpen((v) => !v)}>
           {open ? t("askBank.hide") : t("askBank.show")}
         </button>

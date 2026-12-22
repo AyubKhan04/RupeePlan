@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { formatINR, formatShort, parseAmount } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 import type { Answers } from "@/lib/types";
+import { gsapNow } from "@/lib/motion";
+import Icon from "./Icon";
 import { MicButton } from "./MicButton";
 
 type Field = keyof Answers;
@@ -155,6 +157,23 @@ export default function QuestionPanel({ answers, step, onAnswer, onStep, onReset
   const q = questions[Math.min(step, total - 1)];
   const titleRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const lastStep = useRef(step);
+
+  // The next question comes in from the reading direction, the previous one from the other side
+  // (the idea behind the React Bits Stepper).
+  useLayoutEffect(() => {
+    const back = step < lastStep.current;
+    const same = step === lastStep.current;
+    lastStep.current = step;
+    const gsap = gsapNow();
+    if (same || !gsap || !bodyRef.current) return;
+    const side = (back ? -1 : 1) * (document.documentElement.dir === "rtl" ? -1 : 1);
+    const tween = gsap.from(bodyRef.current, { x: 28 * side, opacity: 0, duration: 0.32, ease: "power3.out", clearProps: "all" });
+    return () => {
+      tween.progress(1).kill();
+    };
+  }, [step]);
 
   const [custom, setCustom] = useState("");
   const [customError, setCustomError] = useState(false);
@@ -181,8 +200,6 @@ export default function QuestionPanel({ answers, step, onAnswer, onStep, onReset
     choose(q.field, parsed);
   };
 
-  const pct = Math.round((Math.min(step, total) / total) * 100);
-
   return (
     <section className="card questions" aria-labelledby="q-title">
       {welcome}
@@ -195,12 +212,11 @@ export default function QuestionPanel({ answers, step, onAnswer, onStep, onReset
         )}
       </div>
       <div className="progress-track" aria-hidden="true">
-        <div className="progress-fill" style={{ width: `${pct}%` }} />
+        {questions.map((qq, i) => <span key={qq.field} className={i < step ? "on" : i === step ? "now" : undefined} />)}
       </div>
 
       {done ? (
-        <div className="fade-in">
-          <div className="done-badge" aria-hidden="true">✓</div>
+        <div ref={bodyRef}>
           <h2 id="q-title" ref={titleRef} tabIndex={-1} className="q-title">{t("done.title")}</h2>
           <p className="q-help">{t("done.body")}</p>
           <ul className="summary">
@@ -219,7 +235,7 @@ export default function QuestionPanel({ answers, step, onAnswer, onStep, onReset
           </ul>
         </div>
       ) : (
-        <div className="fade-in" key={q.field}>
+        <div ref={bodyRef} key={q.field}>
           <h2 id="q-title" ref={titleRef} tabIndex={-1} className="q-title">{q.title}</h2>
           <p className="q-help" id={`help-${q.field}`}>{q.help}</p>
           <div className={`options${q.kind === "amount" || q.field === "goal" ? " amounts" : ""}`} role="group" aria-labelledby="q-title" aria-describedby={`help-${q.field}`}>
@@ -231,7 +247,7 @@ export default function QuestionPanel({ answers, step, onAnswer, onStep, onReset
                     <span className="option-label">{o.label}</span>
                     {o.sub && <span className="option-sub">{o.sub}</span>}
                   </span>
-                  <span className="option-check" aria-hidden="true">✓</span>
+                  <Icon name={selected ? "check" : "arrow"} className="option-check" />
                 </button>
               );
             })}
@@ -282,7 +298,7 @@ export default function QuestionPanel({ answers, step, onAnswer, onStep, onReset
           <div className="q-nav">
             {step > 0 ? (
               <button className="btn quiet" onClick={() => onStep(step - 1)}>
-                ← {t("nav.back")}
+                <Icon name="arrow" className="back-icon" /> {t("nav.back")}
               </button>
             ) : (
               <span />

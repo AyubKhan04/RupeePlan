@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ApiError, postJSON } from "@/lib/api";
 import { formatINR } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
+import Icon from "@/components/Icon";
 
 type Saving = {
   product: "bank_rd" | "savings";
@@ -42,7 +43,7 @@ export function SaveForTrip({ target, month }: { target: number; month: number }
 
   return (
     <div className="card save-trip">
-      <h2 className="sub-title">🐷 {t("saveTrip.title")}</h2>
+      <h2 className="sub-title"><Icon name="coins" /> {t("saveTrip.title")}</h2>
       <label className="field-label" htmlFor="save-months">{t("saveTrip.months")}</label>
       <div className="months-row">
         <input id="save-months" type="range" min={1} max={24} value={months} onChange={(e) => setMonths(Number(e.target.value))} aria-valuetext={t("saveTrip.monthsValue", { n: months })} />

@@ -15,6 +15,7 @@ export const en = {
     name: "RupeePlan",
     tagline: "Clear investment plans in plain words. No sign-up.",
   },
+  look: { dark: "Dark mode" },
   top: {
     language: "Language",
     textSmaller: "Make text smaller",

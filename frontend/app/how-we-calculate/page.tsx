@@ -21,7 +21,7 @@ const REPO = "https://github.com/AyubKhan04/RupeePlan";
 function sourceLink(source: string) {
   const url = source.match(/https?:\/\/\S+/)?.[0];
   return url ? (
-    <a href={url} target="_blank" rel="noopener noreferrer">{source.replace(url, "").replace(/[\s(:·-]+$/, "") || url} ↗</a>
+    <a href={url} target="_blank" rel="noopener noreferrer">{source.replace(url, "").replace(/[\s(:·-]+$/, "") || url}</a>
   ) : (
     source
   );
@@ -40,7 +40,7 @@ export default function HowPage() {
   return (
     <main className="page" id="main">
       <div className="page-head">
-        <h1>🧮 {t("how.title")}</h1>
+        <h1>{t("how.title")}</h1>
         <p>{t("how.intro")}</p>
         {r && <p className="rates-date">{t("how.lastUpdated", { date: day(r.updated_on) })}</p>}
       </div>
@@ -112,7 +112,7 @@ export default function HowPage() {
           <p>{t("how.tax_body")}</p>
           <h2 className="sub-title">{t("how.scam_title")}</h2>
           <p>{t("how.scam_rules")} {about && (about.ai_scam_check ? t("how.scam_ai_on") : t("how.scam_ai_off"))}</p>
-          <p><a href={`${REPO}/blob/main/docs/maths-references.md`} target="_blank" rel="noopener noreferrer">{t("how.code_link")} ↗</a></p>
+          <p><a href={`${REPO}/blob/main/docs/maths-references.md`} target="_blank" rel="noopener noreferrer">{t("how.code_link")}</a></p>
         </section>
       </div>
     </main>

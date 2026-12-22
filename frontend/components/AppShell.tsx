@@ -1,17 +1,28 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { I18nProvider, isLang, loadMessages } from "@/lib/i18n";
 import { en, type Messages } from "@/messages/en";
 import { LANGUAGES, type LangCode } from "@/lib/languages";
 import { load, save } from "@/lib/storage";
+import { applyTheme, currentTheme, type Theme } from "@/lib/theme";
 import Feedback from "./Feedback";
+import SmoothScroll from "./SmoothScroll";
 import { LangSuggest } from "./LangSuggest";
 import { TOUR_DONE_EVENT } from "./Tour";
 import TopBar, { TEXT_SIZES } from "./TopBar";
 
 const DEFAULT_SIZE = 2; // 20px
+
+/** Which painted band the page heading gets. */
+function sectionOf(path: string) {
+  if (path.startsWith("/tools")) return "tools";
+  if (path.startsWith("/travel")) return "travel";
+  if (path.startsWith("/scam-check")) return "scam";
+  return "home";
+}
 
 /** Everything shared by every page: preferences, language, top bar and footer. */
 export default function AppShell({ children }: { children: React.ReactNode }) {
@@ -28,6 +39,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   }, []);
   const [textSize, setTextSize] = useState(DEFAULT_SIZE);
   const [contrast, setContrast] = useState(false);
+  const [theme, setTheme] = useState<Theme>("light");
+  const section = sectionOf(usePathname() || "/");
   const [showHint, setShowHint] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
@@ -45,15 +58,30 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener(TOUR_DONE_EVENT, hint);
   }, []);
 
+  // Follow the computer's light or dark setting until the person picks one here.
   useEffect(() => {
+    const sync = () => {
+      const now = currentTheme();
+      setTheme(now);
+      applyTheme(now);
+    };
+    sync();
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (!loaded) return; // the script in layout.tsx has already set the saved size
     document.documentElement.style.fontSize = `${TEXT_SIZES[textSize]}px`;
-    if (loaded) save("textSize", textSize);
+    save("textSize", textSize);
   }, [textSize, loaded]);
 
   useEffect(() => {
+    if (!loaded) return;
     if (contrast) document.documentElement.setAttribute("data-contrast", "high");
     else document.documentElement.removeAttribute("data-contrast");
-    if (loaded) save("contrast", contrast);
+    save("contrast", contrast);
   }, [contrast, loaded]);
 
   useEffect(() => {
@@ -66,11 +94,19 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <I18nProvider lang={lang} messages={messages} setLang={setLang}>
+      <SmoothScroll />
+      <div className="site" data-section={section}>
       <TopBar
         textSize={textSize}
         onTextSize={(i) => setTextSize(Math.max(0, Math.min(TEXT_SIZES.length - 1, i)))}
         contrast={contrast}
         onContrast={setContrast}
+        dark={theme === "dark"}
+        onDark={(on) => {
+          const next = on ? "dark" : "light";
+          setTheme(next);
+          applyTheme(next, true);
+        }}
         onLang={setLang}
         showHint={loaded && showHint}
         onHintSeen={() => {
@@ -82,7 +118,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <LangSuggest />
       <Feedback />
       <footer className="footer no-print">
-        <span>🔒 {m.footer.privacy}</span>
+        <p className="privacy">{m.footer.privacy}</p>
+        <div className="footer-base">
         <nav className="footer-links" aria-label="Footer">
           <Link href="/tools">{m.menu.tools}</Link>
           <Link href="/glossary">{m.menu5.glossary}</Link>
@@ -92,7 +129,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           <Link href="/legal/terms">{m.menu5.terms}</Link>
         </nav>
         <span>© {new Date().getFullYear()} RupeePlan</span>
+        </div>
       </footer>
+      </div>
     </I18nProvider>
   );
 }

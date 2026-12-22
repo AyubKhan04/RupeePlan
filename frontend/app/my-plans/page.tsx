@@ -11,6 +11,9 @@ import { cleanName, readPlanFile, sanitizeAnswers, type SavedPlan } from "@/lib/
 import { track } from "@/lib/track";
 import SyncCard from "@/components/SyncCard";
 import type { Answers, PlanResponse } from "@/lib/types";
+import Icon from "@/components/Icon";
+import PlanMark from "@/components/PlanMark";
+import HeadArt from "@/components/HeadArt";
 
 export default function MyPlansPage() {
   const { t, m, lang } = useI18n();
@@ -88,9 +91,10 @@ export default function MyPlansPage() {
 
   return (
     <main className="page" id="main">
-      <div className="page-head">
-        <h1>💾 {t("myplans.title")}</h1>
+      <div className="page-head with-art">
+        <h1>{t("myplans.title")}</h1>
         <p>{t("myplans.intro")}</p>
+        <HeadArt name="passbook" />
       </div>
 
       <div className="myplans-layout">
@@ -151,7 +155,7 @@ export default function MyPlansPage() {
                   </li>
                 ))}
               </ul>
-              <button className="btn secondary" disabled={picked.length < 2} onClick={runCompare}>⚖️ {t("myplans.compare")}</button>
+              <button className="btn secondary" disabled={picked.length < 2} onClick={runCompare}><Icon name="columns" /> {t("myplans.compare")}</button>
             </>
           )}
 
@@ -164,9 +168,9 @@ export default function MyPlansPage() {
                     <tr>
                       <th scope="col">{t("myplans.compareCol")}</th>
                       <th scope="col">{t("myplans.invested")}</th>
-                      <th scope="col">🟢 {t("plans.safe")}</th>
-                      <th scope="col">🟡 {t("plans.balanced")}</th>
-                      <th scope="col">🔴 {t("plans.growth")}</th>
+                      <th scope="col"><PlanMark id="safe" /> {t("plans.safe")}</th>
+                      <th scope="col"><PlanMark id="balanced" /> {t("plans.balanced")}</th>
+                      <th scope="col"><PlanMark id="growth" /> {t("plans.growth")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -196,7 +200,7 @@ export default function MyPlansPage() {
               openCode();
             }}
           >
-            <h2 className="sub-title">🔢 {t("myplans.openCode")}</h2>
+            <h2 className="sub-title">{t("myplans.openCode")}</h2>
             <label className="field-label" htmlFor="code-in">{t("myplans.codeLabel")}</label>
             <div className="custom-row">
               <input id="code-in" className="text-input code-input" value={code} onChange={(e) => setCode(e.target.value)} maxLength={12} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
@@ -205,7 +209,7 @@ export default function MyPlansPage() {
             {codeErr && <p className="field-error" role="alert">{t("myplans.codeNotFound")}</p>}
           </form>
           <div className="card">
-            <h2 className="sub-title">📄 {t("myplans.openFile")}</h2>
+            <h2 className="sub-title">{t("myplans.openFile")}</h2>
             <input type="file" accept=".json,application/json" aria-label={t("myplans.openFile")} onChange={(e) => openFile(e.target.files?.[0])} />
             {fileErr && <p className="field-error" role="alert">{t("myplans.fileBad")}</p>}
           </div>

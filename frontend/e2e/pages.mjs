@@ -1,5 +1,6 @@
 // Browser check (Week 8): opens every page in every language at phone, tablet and desktop sizes,
 // fills in a plan and a trip, and fails on script errors or pages wider than the screen.
+// LANGS=ta,hi checks only those languages, so runs can be split.
 // Run with the site on http://localhost:3000:  BROWSER=firefox node e2e/pages.mjs
 import { chromium, firefox, webkit } from "playwright";
 
@@ -8,7 +9,8 @@ const engine = { chromium, firefox, webkit }[process.env.BROWSER || "chromium"];
 const ROUTES = ["/", "/my-plans", "/tools", "/tools/retirement-income", "/tools/rent-or-buy", "/tools/loan-or-invest",
   "/tools/gold", "/tools/tax-tips", "/travel", "/scam-check", "/glossary", "/how-we-calculate",
   "/legal/disclaimer", "/legal/privacy", "/legal/terms"];
-const LANGS = ["en", "ta", "hi", "te", "kn", "ml", "mr", "bn", "gu", "or", "pa", "as", "ur", "ne", "mai", "doi", "kok", "sa", "brx", "ks", "sd", "mni", "sat"];
+const ALL_LANGS = ["en", "ta", "hi", "te", "kn", "ml", "mr", "bn", "gu", "or", "pa", "as", "ur", "ne", "mai", "doi", "kok", "sa", "brx", "ks", "sd", "mni", "sat"];
+const LANGS = process.env.LANGS ? ALL_LANGS.filter((l) => process.env.LANGS.split(",").includes(l)) : ALL_LANGS;
 const RTL = new Set(["ur", "ks", "sd"]);
 const SIZES = [[1366, 768], [1920, 1080], [768, 1024], [390, 844], [320, 640]];
 
